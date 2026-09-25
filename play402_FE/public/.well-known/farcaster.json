@@ -1,0 +1,42 @@
+{
+  "frame": {
+    "name": "Play402",
+    "version": "1",
+    "iconUrl": "https://play402.fun/Play402logo.png",
+    "homeUrl": "https://play402.fun",
+    "imageUrl": "https://play402.fun/Play402logo.png",
+    "splashImageUrl": "https://play402.fun/Play402logo.png",
+    "splashBackgroundColor": "#00167a",
+    "webhookUrl": "https://play402.fun/api/webhook",
+    "subtitle": "lottery with x402 protocal",
+    "description": "lottery with x402 protocal",
+    "primaryCategory": "games",
+    "tags": ["lottery", "game", "x402", "play402"]
+  },
+  "miniapp": {
+    "name": "Play402",
+    "version": "1",
+    "iconUrl": "https://play402.fun/Play402logo.png",
+    "homeUrl": "https://play402.fun",
+    "imageUrl": "https://play402.fun/Play402logo.png",
+    "splashImageUrl": "https://play402.fun/Play402logo.png",
+    "splashBackgroundColor": "#00167a",
+    "webhookUrl": "https://play402.fun/api/webhook",
+    "subtitle": "lottery with x402 protocal",
+    "description": "lottery with x402 protocal",
+    "primaryCategory": "games",
+    "tags": ["lottery", "game", "x402", "play402"],
+    "tagline": "lottery with x402 protocal",
+    "ogTitle": "Play402",
+    "ogDescription": "lottery with x402 protocal",
+    "ogImageUrl": "https://play402.fun/Play402logo.png"
+  },
+  "accountAssociation": {
+    "header": "eyJmaWQiOjE0NDAyNDQsInR5cGUiOiJjdXN0b2R5Iiwia2V5IjoiMHhCNjJkODZmNmU2YzI2RTVjYTMzMmE5QWQ4NThlQmUxNUUxNUM2NmMwIn0",
+    "payload": "eyJkb21haW4iOiJwbGF5NDAyLmZ1biJ9",
+    "signature": "WPlHfI8pMkg6c/RlTQYMfRuBNj7cDq/dDsg0nrLJZcshiD+n4fxdPkTMga0VYKD9GbCqMVIxId1PwCEDCjF9ghs="
+  },
+  "baseBuilder": {
+    "ownerAddress": "0x83dd5934a6072318Af048BAC34D40e6304a05bcb"
+  }
+}

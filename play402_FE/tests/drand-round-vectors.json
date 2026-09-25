@@ -1,0 +1,181 @@
+{
+ "schemaVersion": 1,
+ "beaconId": "evmnet",
+ "genesisTime": 1727521075,
+ "period": 3,
+ "generator": "Independent Python 3 reference written from the chain info; does not import or mirror the Solidity or TypeScript modules.",
+ "roundAt": [
+  {
+   "timestamp": 0,
+   "round": 0
+  },
+  {
+   "timestamp": 1727521074,
+   "round": 0
+  },
+  {
+   "timestamp": 1727521075,
+   "round": 1
+  },
+  {
+   "timestamp": 1727521076,
+   "round": 1
+  },
+  {
+   "timestamp": 1727521077,
+   "round": 1
+  },
+  {
+   "timestamp": 1727521078,
+   "round": 2
+  },
+  {
+   "timestamp": 1727521079,
+   "round": 2
+  },
+  {
+   "timestamp": 1727521080,
+   "round": 2
+  },
+  {
+   "timestamp": 1727524072,
+   "round": 1000
+  },
+  {
+   "timestamp": 1727524074,
+   "round": 1000
+  },
+  {
+   "timestamp": 1789222249,
+   "round": 20567059
+  },
+  {
+   "timestamp": 1789222251,
+   "round": 20567059
+  },
+  {
+   "timestamp": 1789222399,
+   "round": 20567109
+  },
+  {
+   "timestamp": 1789222401,
+   "round": 20567109
+  },
+  {
+   "timestamp": 1789222519,
+   "round": 20567149
+  },
+  {
+   "timestamp": 1789222521,
+   "round": 20567149
+  },
+  {
+   "timestamp": 1789222546,
+   "round": 20567158
+  },
+  {
+   "timestamp": 1789222548,
+   "round": 20567158
+  },
+  {
+   "timestamp": 1789222574,
+   "round": 20567167
+  }
+ ],
+ "timeOf": [
+  {
+   "round": 1,
+   "timestamp": 1727521075
+  },
+  {
+   "round": 2,
+   "timestamp": 1727521078
+  },
+  {
+   "round": 1000,
+   "timestamp": 1727524072
+  },
+  {
+   "round": 20567059,
+   "timestamp": 1789222249
+  },
+  {
+   "round": 20567109,
+   "timestamp": 1789222399
+  },
+  {
+   "round": 20567149,
+   "timestamp": 1789222519
+  },
+  {
+   "round": 20567158,
+   "timestamp": 1789222546
+  },
+  {
+   "round": 3,
+   "timestamp": 1727521081
+  },
+  {
+   "round": 100,
+   "timestamp": 1727521372
+  }
+ ],
+ "plan": [
+  {
+   "freezeTimestamp": 1727521075,
+   "marginRounds": 1,
+   "currentRound": 1,
+   "targetRound": 2,
+   "targetTime": 1727521078
+  },
+  {
+   "freezeTimestamp": 1727521075,
+   "marginRounds": 20,
+   "currentRound": 1,
+   "targetRound": 21,
+   "targetTime": 1727521135
+  },
+  {
+   "freezeTimestamp": 1727524012,
+   "marginRounds": 20,
+   "currentRound": 980,
+   "targetRound": 1000,
+   "targetTime": 1727524072
+  },
+  {
+   "freezeTimestamp": 1727524011,
+   "marginRounds": 20,
+   "currentRound": 979,
+   "targetRound": 999,
+   "targetTime": 1727524069
+  },
+  {
+   "freezeTimestamp": 1727524013,
+   "marginRounds": 20,
+   "currentRound": 980,
+   "targetRound": 1000,
+   "targetTime": 1727524072
+  },
+  {
+   "freezeTimestamp": 1789222574,
+   "marginRounds": 20,
+   "currentRound": 20567167,
+   "targetRound": 20567187,
+   "targetTime": 1789222633
+  },
+  {
+   "freezeTimestamp": 1789222574,
+   "marginRounds": 1200,
+   "currentRound": 20567167,
+   "targetRound": 20568367,
+   "targetTime": 1789226173
+  },
+  {
+   "freezeTimestamp": 1789222546,
+   "marginRounds": 20,
+   "currentRound": 20567158,
+   "targetRound": 20567178,
+   "targetTime": 1789222606
+  }
+ ]
+}

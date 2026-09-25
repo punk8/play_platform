@@ -1,0 +1,169 @@
+{
+  "_proposal": "MAINNET-PARAMS-PROPOSAL.md sections 7, 9 and 11, not decisions. The market price below is the worked example of section 7 (0.0003 ETH x 2,678.08 USD); at the sale-terms freeze it and its evidence hash are replaced by the signed record. Null values are supplied by people. The PLAY price stays \"none\" until the PLAY pool and its pricing exist (section 10). The example evidence hash is keccak256 of the text \"MAINNET-PARAMS-PROPOSAL.md section 7 worked example: 0.0003 ETH x 2678.08 USD per ETH = 803424 USDG atoms per POT. Replace with the signed record at the sale-terms freeze.\" The RPC endpoint comes from MAINNET_RPC_URL: a dedicated provider that keeps historical state, whose endpoint carries its key.",
+  "rpcUrlEnv": "MAINNET_RPC_URL",
+  "manifest": "manifest.json",
+  "artifacts": "../../x402/out",
+  "stateDir": "operator-state",
+  "intervalSeconds": 20,
+  "alertAfter": 3,
+  "keys": {
+    "operator": "MAINNET_OPERATOR_KEY",
+    "publisher": "MAINNET_PUBLISHER_KEY",
+    "volumeReporter": "MAINNET_VOLUME_KEY",
+    "buybackExecutor": "MAINNET_BUYBACK_KEY"
+  },
+  "jobs": {
+    "dailypot": {
+      "enabled": true,
+      "lookBack": 3,
+      "protocolId": 1
+    },
+    "beacon": {
+      "enabled": true,
+      "relays": [
+        "https://api.drand.sh",
+        "https://api2.drand.sh",
+        "https://api3.drand.sh"
+      ],
+      "relayTimeoutMs": 10000,
+      "lookBack": 3
+    },
+    "play": {
+      "enabled": true,
+      "batch": 50,
+      "price": { "kind": "adapter" }, "retrySeconds": 3600
+    },
+    "epochRewards": {
+      "enabled": true,
+      "logChunk": 9000,
+      "market": {
+        "kind": "fixed",
+        "priceScaled": "803424",
+        "evidenceHash": "0x916dc1aac8d251719f62f22628e3df121b159841f24e72c8d7c5cfa15ca08af9"
+      },
+      "nav": {
+        "kind": "nav-registry",
+        "maxAgeSeconds": 3024000,
+        "scaleDivisor": "1"
+      },
+      "policy": {
+        "protocols": [
+          {
+            "protocolId": 1,
+            "label": "dailypot",
+            "affiliated": true,
+            "userShareBps": 7000,
+            "operator": null
+          }
+        ],
+        "scheduleId": 2,
+        "tranchesBps": [
+          5000,
+          2500,
+          2500
+        ],
+        "rightsVersion": "dailypot-user-rules-v1",
+        "eligibilityVersion": "pol-eligibility-v1",
+        "units": {
+          "potUnit": "1000000000000000000",
+          "stablecoinUnit": "1000000",
+          "priceScale": "1000000"
+        },
+        "caps": {
+          "marketCapBps": 5000,
+          "navCapBps": 2500,
+          "singleDappCapBps": 2500,
+          "affiliatedCapBps": 2000
+        },
+        "launchApp": {
+          "protocolId": 1,
+          "perEpochAtoms": "20000000000000000000000",
+          "deadlineEpoch": 6
+        },
+        "maxAgeBlocks": 50000000,
+        "graceSeconds": 345600
+      },
+      "publish": {
+        "kind": "postgres",
+        "databaseUrlEnv": "MAINNET_DATABASE_URL"
+      }
+    },
+    "indexer": {
+      "enabled": true,
+      "url": null,
+      "secretEnv": "MAINNET_INDEXER_SECRET"
+    },
+    "oracle": {
+      "enabled": true
+    },
+    "bondQuotes": {
+      "enabled": false,
+      "refreshBeforeSeconds": 600,
+      "leadSeconds": 0
+    },
+    "volume": {
+      "enabled": true,
+      "logChunk": 9000,
+      "maxBlocksPerStep": 400000,
+      "minReportIntervalSeconds": 3600
+    },
+    "buyback": {
+      "enabled": true,
+      "rules": [
+        {
+          "destination": "Burn",
+          "maxSpendAtoms": "1000000000",
+          "minIntervalSeconds": 3600,
+          "slippageBps": 250
+        }
+      ]
+    },
+    "nav": {
+      "enabled": true,
+      "algorithmVersion": "nav-simplified-v1",
+      "holders": [
+        "treasury",
+        "buyback",
+        "marketVault"
+      ],
+      "assets": [
+        {
+          "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+          "symbol": "USDG",
+          "decimals": 6,
+          "price": "unit"
+        },
+        {
+          "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+          "symbol": "WETH",
+          "decimals": 18,
+          "price": "weth"
+        }
+      ],
+      "includePol": true,
+      "strategies": [],
+      "liabilities": [],
+      "graceSeconds": 3600
+    },
+    "partner": {
+      "enabled": true,
+      "assets": [
+        "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+      ],
+      "scheduleId": 1,
+      "tranchesBps": [
+        10000
+      ],
+      "calculationVersion": "partner-engine-v1",
+      "rightsVersion": "house-rights-v1",
+      "graceSeconds": 3600,
+      "publish": {
+        "kind": "postgres",
+        "databaseUrlEnv": "MAINNET_DATABASE_URL"
+      }
+    }
+  },
+  "alerts": {
+    "webhookEnv": "MAINNET_ALERT_WEBHOOK"
+  }
+}

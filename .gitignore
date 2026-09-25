@@ -1,0 +1,15 @@
+.env*
+!.env.example
+**/.env*
+!**/.env.example
+**/node_modules/
+**/.next/
+**/out/
+**/cache/
+**/.local/
+**/.vercel/
+**/coverage/
+**/*.tsbuildinfo
+**/next-env.d.ts
+.DS_Store
+*.pem

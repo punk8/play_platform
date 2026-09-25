@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "label": "K0-2 genesis allocation draft B (inherited 10 million baseline): the extra 2 million sits in a non-circulating supply-discipline inventory; decision D-K2 is the business side's",
+  "designVersion": "playpot-technical-plan-v0.4-20260917",
+  "token": { "name": "Playpot", "symbol": "POT", "decimals": 18 },
+  "genesisSupply": "10000000",
+  "maxSupplyEffective": "12000000",
+  "monthlyCapBps": 200,
+  "seat": { "potPerSeat": "1000", "genesisSeats": 1500, "seatCap": 5000, "minLockDays": 180, "exitCooldownDays": 30, "epochDays": 30 },
+  "lines": [
+    { "id": "sale-principal", "label": "Founding sale principal (N_genesis x K)", "amount": "1500000", "vault": "SalePOTReserve", "contract": "SalePOTReserve (K2-2)", "release": "claimSale moves n x K into HousePOTVault; the unsold remainder returns to the protocol inventory when the sale closes", "vesting": null, "buckets": null },
+    { "id": "initial-pol", "label": "Initial protocol-owned liquidity POT", "amount": "500000", "vault": "MarketLiquidityVault", "contract": "MarketLiquidityVault / POLManager (K2-4)", "release": "paired with the sale's LP share of ETH in the settlement transaction; never shared with the sale principal", "vesting": null, "buckets": null },
+    { "id": "reward-reserve", "label": "Reward reserve", "amount": "2500000", "vault": "RewardReserve", "contract": "RewardReserve (K1-4)", "release": "only against reservations confirmed by the capital allocation controller; four buckets, monthly cap 2%", "vesting": null, "buckets": { "App": "1500000", "Stake": "500000", "Launch": "300000", "LaunchApp": "200000" } },
+    { "id": "team", "label": "Team", "amount": "1500000", "vault": "TeamVesting", "contract": "VestingWallet-style vault per beneficiary (REF-08)", "release": "cliff, then linear per epoch; unvested tokens never vote and never count as external assets", "vesting": { "cliffEpochs": 6, "vestingEpochs": 24 }, "buckets": null },
+    { "id": "ecosystem", "label": "Ecosystem and partner grants", "amount": "1000000", "vault": "EcosystemVesting", "contract": "VestingWallet-style vault feeding GrantEscrow (K3-3)", "release": "cliff, then linear per epoch; paid out only by milestone through GrantEscrow", "vesting": { "cliffEpochs": 3, "vestingEpochs": 24 }, "buckets": null },
+    { "id": "protocol-inventory", "label": "Protocol inventory", "amount": "1000000", "vault": "TreasuryVault", "contract": "TreasuryVault (K1-2)", "release": "Timelock proposal only: LP top-ups and market operations; never seat principal, never partner distributions", "vesting": null, "buckets": null },
+    { "id": "supply-discipline-inventory", "label": "Supply-discipline inventory (non-circulating)", "amount": "2000000", "vault": "TreasuryVault", "contract": "TreasuryVault (K1-2), separately labelled", "release": "held until the stage-5 decision: sold as inventory instead of minting bonds, or burned; either way announced before the founding sale and shown as non-circulating in the treasury page", "vesting": null, "buckets": null }
+  ],
+  "sale": { "seatPriceEthMilli": "300", "useOfFundsBps": { "lp": 3300, "reserve": 3400, "build": 2300, "growth": 1000 } },
+  "prices": { "ethUsdCents": ["300000", "150000"], "potMarketUsdMicro": ["10000", "50000", "200000"], "navUsdMicro": ["20000", "50000"] },
+  "pol": { "appPerEpoch": "50000", "launchAppPerEpoch": "20000", "launchDeadlineEpochs": 6, "grossTicketSalesUnits": ["30000", "300000", "3000000"], "contributionRateBps": 1500, "userShareBps": 7000 }
+}

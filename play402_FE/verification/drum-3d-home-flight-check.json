@@ -1,0 +1,186 @@
+{
+  "desktop": {
+    "errors": [],
+    "beforeReady": {
+      "state": "ready",
+      "live": true,
+      "rect": [
+        76,
+        166,
+        1348,
+        740
+      ],
+      "tickets": "176",
+      "flights": "0",
+      "arrived": "0",
+      "quality": "high",
+      "canvas": true
+    },
+    "ready": {
+      "state": "ready",
+      "live": true,
+      "rect": [
+        76,
+        166,
+        1348,
+        740
+      ],
+      "tickets": "176",
+      "flights": "0",
+      "arrived": "0",
+      "quality": "high",
+      "canvas": true
+    },
+    "overflow": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "buttonText": "Get 25 tickets",
+    "dialogTitle": "A little ticket. A new possibility.",
+    "afterConfirm": {
+      "state": "flying",
+      "live": true,
+      "rect": [
+        76,
+        -444,
+        1348,
+        740
+      ],
+      "tickets": "176",
+      "flights": "0",
+      "arrived": "0",
+      "quality": "high",
+      "canvas": true
+    },
+    "dialogOpen": false,
+    "toast": "25 tickets added to round #402. Good luck!",
+    "flightLine": "On their way to the drum…",
+    "midFlight": {
+      "state": "flying",
+      "live": true,
+      "rect": [
+        76,
+        0,
+        1348,
+        740
+      ],
+      "tickets": "176",
+      "flights": "25",
+      "arrived": "0",
+      "quality": "high",
+      "canvas": true
+    },
+    "landed": {
+      "state": "landed",
+      "live": true,
+      "rect": [
+        76,
+        0,
+        1348,
+        740
+      ],
+      "tickets": "201",
+      "flights": "0",
+      "arrived": "25",
+      "quality": "light",
+      "canvas": true
+    },
+    "landedLine": "25 tickets are in the draw #19,201–19,225View my tickets ",
+    "ownTickets": "50",
+    "statsBand": [
+      "1,284",
+      "19,225",
+      "1 winner"
+    ]
+  },
+  "mobile": {
+    "errors": [],
+    "beforeReady": {
+      "state": "loading",
+      "live": false,
+      "rect": [
+        18,
+        515,
+        354,
+        330
+      ],
+      "canvas": true
+    },
+    "ready": {
+      "state": "ready",
+      "live": true,
+      "rect": [
+        18,
+        515,
+        354,
+        330
+      ],
+      "tickets": "176",
+      "flights": "0",
+      "arrived": "0",
+      "quality": "light",
+      "canvas": true
+    },
+    "overflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390
+    },
+    "buttonText": "Get 25 tickets",
+    "dialogTitle": "A little ticket. A new possibility.",
+    "afterConfirm": {
+      "state": "flying",
+      "live": true,
+      "rect": [
+        18,
+        -190,
+        354,
+        330
+      ],
+      "tickets": "176",
+      "flights": "25",
+      "arrived": "0",
+      "quality": "light",
+      "canvas": true
+    },
+    "dialogOpen": false,
+    "toast": "25 tickets added to round #402. Good luck!",
+    "flightLine": "On their way to the drum…",
+    "midFlight": {
+      "state": "flying",
+      "live": true,
+      "rect": [
+        18,
+        0,
+        354,
+        330
+      ],
+      "tickets": "176",
+      "flights": "25",
+      "arrived": "0",
+      "quality": "light",
+      "canvas": true
+    },
+    "landed": {
+      "state": "landed",
+      "live": true,
+      "rect": [
+        18,
+        0,
+        354,
+        330
+      ],
+      "tickets": "201",
+      "flights": "0",
+      "arrived": "25",
+      "quality": "light",
+      "canvas": true
+    },
+    "landedLine": "25 tickets are in the draw #19,201–19,225View my tickets ",
+    "ownTickets": "50",
+    "statsBand": [
+      "1,284",
+      "19,225",
+      "1 winner"
+    ]
+  }
+}

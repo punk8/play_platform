@@ -1,0 +1,51 @@
+{
+  "name": "playpot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Playpot launch site: Round #1 early tickets, reserved by wallet signature, shown live in the 3D raffle drum.",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.mjs",
+    "test:postgres": "tsx --test tests/postgres/*.test.mjs",
+    "test:all-local": "tsx --test tests/*.test.mjs tests/postgres/*.test.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.20.0",
+    "@phosphor-icons/react": "2.1.10",
+    "@rainbow-me/rainbowkit": "2.2.9",
+    "@tanstack/react-query": "5.90.5",
+    "drizzle-orm": "0.45.2",
+    "next": "16.3.1",
+    "pg": "8.23.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "three": "0.186.0",
+    "viem": "2.38.5",
+    "wagmi": "2.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/pg": "8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.186.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.1",
+    "tsx": "4.20.5",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@10.10.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@wagmi/connectors": "6.1.1"
+    }
+  }
+}

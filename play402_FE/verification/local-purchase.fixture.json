@@ -1,0 +1,60 @@
+{
+  "assets": {
+    "initializationId": "entry-initial",
+    "initializedAtMs": 1000,
+    "accounts": [
+      {
+        "accountId": "alice"
+      },
+      {
+        "accountId": "bob"
+      }
+    ],
+    "assets": [
+      {
+        "assetId": "test-u",
+        "symbol": "TEST-U",
+        "decimals": 6
+      },
+      {
+        "assetId": "other",
+        "symbol": "TEST-U",
+        "decimals": 18
+      }
+    ],
+    "balances": [
+      {
+        "accountId": "alice",
+        "assetId": "test-u",
+        "amountAtoms": "10000000"
+      },
+      {
+        "accountId": "bob",
+        "assetId": "test-u",
+        "amountAtoms": "20000000"
+      },
+      {
+        "accountId": "alice",
+        "assetId": "other",
+        "amountAtoms": "1234567890123456789"
+      },
+      {
+        "accountId": "bob",
+        "assetId": "other",
+        "amountAtoms": "0"
+      }
+    ]
+  },
+  "round": {
+    "roundId": "round-one",
+    "ruleVersion": "entry-v1",
+    "assetId": "test-u",
+    "opensAtMs": 1000,
+    "closesAtMs": 2000,
+    "limits": {
+      "perPurchaseTickets": "10",
+      "perAccountTickets": "15",
+      "roundTickets": "20"
+    }
+  }
+}

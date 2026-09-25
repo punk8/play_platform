@@ -1,0 +1,224 @@
+/* 04 / Carnival: a blue amusement hall. Only presentation changes here. */
+.swatch-carnival { background: #718bff; box-shadow: 0 0 5px #8aa5ff70; }
+.design-switcher-inner { min-width: 0; }
+.design-options { min-width: 0; }
+
+.play402-site[data-style=carnival] {
+  --page: #0d1947;
+  --surface: #17275e;
+  --line: #344d88;
+  --muted: #b1c2e8;
+  --ink: #f4f7ff;
+  --lime: #ffda73;
+  --accent-ink: #352443;
+  --tint: #243c79;
+  --prize: #2044ae;
+  --prize-ink: #f1f6ff;
+  background: radial-gradient(ellipse at 7% 17%, #2345bb55, transparent 38%), radial-gradient(ellipse at 98% 25%, #57269435, transparent 38%), var(--page);
+}
+.play402-site[data-style=carnival] :is(h1,h2,h3) { font-family: 'Trebuchet MS', Arial, sans-serif; font-weight: 700; }
+.play402-site[data-style=carnival] .site-header { background: #101e50; border-color: #2e4279; }
+.play402-site[data-style=carnival] .header-inner nav { gap: 10px; }
+.play402-site[data-style=carnival] .header-inner nav a { height: auto; min-height: 39px; padding: 9px 16px; border: 0; border-radius: 10px; }
+.play402-site[data-style=carnival] .header-inner nav a[aria-current=page] { background: #274796; color: #fff; box-shadow: inset 0 1px 0 #647be34a; }
+.play402-site[data-style=carnival] .brand { font-style: italic; letter-spacing: -1.8px; }
+.play402-site[data-style=carnival] .brand>span { color: #ffd86a; }
+.play402-site[data-style=carnival] .profile-button { padding: 7px 13px 7px 7px; border: 1px solid #3b528e; border-radius: 25px; background: #192c65; }
+.play402-site[data-style=carnival] .profile-button .player-avatar { background: #6d96f6; color: #102354; }
+.play402-site[data-style=carnival] .button { border-radius: 12px; }
+.play402-site[data-style=carnival] .button.primary { background: linear-gradient(180deg, #ffe693, #ffc953); box-shadow: 0 4px 0 #b88731, 0 8px 24px #ffcf5820; border: 1px solid #ffe4a0; color: var(--accent-ink); }
+.play402-site[data-style=carnival] .button.primary:not(:disabled):hover { background: linear-gradient(180deg, #fff0b5, #ffdc77); filter: none; }
+.play402-site[data-style=carnival] .button.secondary { border-radius: 10px; }
+.play402-site[data-style=carnival] :is(.period-tabs,.search-field input,.modal-content input,.activity-select select,.quantity-control,.ticket-presets button) { border-radius: 10px; }
+.play402-site[data-style=carnival] .period-tabs { background: #102054; border: 1px solid #39508a; gap: 4px; }
+.play402-site[data-style=carnival] .period-tabs button { border-radius: 7px; }
+.play402-site[data-style=carnival] .period-tabs button[aria-pressed=true] { background: #4775f2; color: #fff; box-shadow: 0 2px 8px #060f3540; }
+.play402-site[data-style=carnival] .round-card { border-radius: 22px; background: linear-gradient(130deg, #2952cc, #193681); border-color: #5d80d8; box-shadow: inset 0 1px 0 #9cb5ff30, 0 16px 40px #050a291f; }
+.play402-site[data-style=carnival] .round-card .prize-amount { color: #ffe38c; font-weight: 700; text-shadow: 0 3px 12px #ffc44120; }
+.play402-site[data-style=carnival] .entry-form { background: #15285b; padding: 28px; border: 1px solid #364d87; border-radius: 22px; }
+.play402-site[data-style=carnival] .quantity-control { overflow: hidden; }
+.play402-site[data-style=carnival] :is(.sample-reward,.result-banner,.leader-summary) { border-radius: 14px; }
+.play402-site[data-style=carnival] .leader-summary { padding-inline: 20px; background: #142657; }
+.play402-site[data-style=carnival] .demo-modal { border-radius: 20px; background: #172958; border-color: #5e7bd0; }
+.play402-site[data-style=carnival] .modal-content .notice { border-radius: 9px; }
+.play402-site[data-style=carnival] .toast { border-radius: 13px; }
+.play402-site[data-style=carnival] .how-section { padding-top: 32px; }
+.play402-site[data-style=carnival] .steps { gap: 35px; }
+.play402-site[data-style=carnival] .step-number { color: #88b8ff; }
+.play402-site[data-style=carnival] .closing-cta { background: linear-gradient(110deg, #213c96, #302774); border-color: #4c64b2; }
+.play402-site[data-style=carnival] .closing-cta .eyebrow { color: #bacdff; }
+.play402-site[data-style=carnival] .site-footer { background: #0a163b; }
+
+.carnival-home { grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); grid-template-areas: 'intro intro' 'draw board' 'note note'; gap: 25px 30px; padding-block: 29px 24px; }
+.carnival-home .variant-intro { display: grid; grid-template-columns: 1fr 330px; align-items: center; gap: 0 35px; }
+.carnival-home .variant-intro>.eyebrow { grid-column: 1/-1; color: #91b8ff; letter-spacing: 2px; font-size: 9px; }
+.carnival-home .variant-intro h1 { font-size: 44px; letter-spacing: -1.8px; line-height: 1.1; margin: 9px 0 0; }
+.carnival-home .variant-intro h1 br { display: none; }
+.carnival-home .variant-intro h1 span { margin-left: 9px; color: #ffe184; }
+.carnival-home .variant-intro>p { font-size: 13px; line-height: 1.6; color: #b9caf2; }
+.carnival-home .intro-rules { display: none; }
+
+.carnival-home .draw-feature { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: minmax(0,1fr); gap: 18px; align-self: stretch; align-content: start; border-radius: 22px; padding: 26px 30px; border: 1px solid #597de0; background: radial-gradient(ellipse at 98% 22%, #6775ed, transparent 61%), linear-gradient(145deg, #2a50c7, #17358b 78%); box-shadow: inset 0 1px 0 #acc4ff48, 0 10px 40px #030a3526; }
+.carnival-home .draw-feature>div { position: relative; z-index: 1; min-width: 0; }
+.carnival-prize-art { position: absolute; width: 245px; height: 245px; object-fit: contain; right: -19px; top: 36px; z-index: -1; pointer-events: none; user-select: none; }
+.carnival-home .draw-feature-heading { font-size: 10px; letter-spacing: 1px; color: #d1dfff; padding-bottom: 19px; border-bottom: 1px solid #a8c7ff35; }
+.carnival-home .draw-feature-status { color: #d1e2ff; font-size: 9px; padding: 4px 8px; background: #13255b70; border: 1px solid #86acff55; border-radius: 20px; }
+.carnival-home .draw-feature-prize { padding-top: 13px; padding-bottom: 19px; }
+.carnival-home .draw-feature-label { font-size: 12px; color: #e4ecff; font-weight: 500; }
+.carnival-home .draw-feature-prize>strong { font-size: clamp(50px,4.7vw,67px); font-weight: 700; letter-spacing: -3px; color: #ffe187; margin: 13px 0 12px; text-shadow: 0 3px 0 #8c65133b, 0 0 26px #ffd06325; }
+.carnival-home .draw-feature-prize>strong small { font-size: 26px; color: #fff0bc; }
+.carnival-home .draw-feature-note { color: #d4dfff; font-size: 10px; }
+.carnival-home .draw-feature-clock { border-color: #92b4ff40; padding-top: 18px; }
+.carnival-home .draw-feature-clock>span { font-size: 9px; color: #bdcffa; }
+.carnival-home .draw-feature-clock strong { font-size: 30px; font-weight: 600; letter-spacing: 1.5px; margin: 7px 0; }
+.carnival-home .draw-feature-clock>small { color: #c0d1f9; font-size: 10px; }
+.carnival-home .draw-feature-action { border: 0; padding-top: 1px; gap: 12px; }
+.play402-site[data-style=carnival] .draw-feature-action .button.primary { min-height: 49px; background: linear-gradient(180deg, #ffe69a, #ffd05b); color: #372947; border-color: #ffe4a3; border-radius: 12px; box-shadow: 0 4px 0 #ac7b35, 0 8px 24px #0a194550; font-size: 14px; }
+.carnival-home .draw-feature-action>small { color: #d0ddff; font-size: 9px; }
+
+.carnival-home .leaderboard-spotlight { align-self: stretch; padding: 25px 26px 20px; background: linear-gradient(145deg, #1c3170e8, #18275fe8); border: 1px solid #546fd0; border-radius: 22px; box-shadow: inset 0 1px 0 #aabdff25, 0 0 32px #7382ff08; }
+.carnival-home .spotlight-heading { margin-bottom: 18px; }
+.carnival-home .spotlight-heading .eyebrow { color: #9bb9ff; font-size: 8px; letter-spacing: 1.6px; }
+.carnival-home .spotlight-heading h2 { font-size: 30px; margin-top: 6px; letter-spacing: -.8px; }
+.carnival-home .board-count { display: none; }
+.carnival-home .full-board-link { color: #bdcfff!important; font-size: 11px; }
+.carnival-home .spotlight-toolbar { margin-bottom: 16px; gap: 10px; }
+.carnival-home .spotlight-toolbar .period-tabs { flex: 1; }
+.carnival-home .spotlight-toolbar .period-tabs button { flex: 1; padding: 6px 17px; }
+.carnival-home .spotlight-period { font-size: 9px; color: #b3c3ec; }
+.carnival-home .honor-podium { gap: 12px; border: 0; padding-top: 8px; }
+.carnival-home .honor-player { padding-top: 8px; }
+.carnival-home .honor-caption { font-size: 7px; letter-spacing: .7px; height: 24px; color: #b3c7f8; }
+.carnival-home .honor-1 .honor-caption { color: #ffe398; }
+.carnival-home .honor-avatar { margin-bottom: 17px; }
+.carnival-home .honor-avatar .player-avatar { background: linear-gradient(145deg, #6da7f5, #354ba6); border-color: #a5c4ff; color: #fff; width: 48px; height: 48px; font-size: 16px; box-shadow: 0 0 0 4px #1c3170, 0 0 0 5px #79a5fba6; }
+.carnival-home .honor-1 .honor-avatar .player-avatar { width: 58px; height: 58px; font-size: 20px; color: #553c22; background: linear-gradient(135deg, #ffedb5, #eab744); border-color: #ffe7a5; box-shadow: 0 0 0 4px #253367, 0 0 0 5px #ffe291, 0 0 25px #ffd67328; }
+.carnival-home .honor-3 .honor-avatar .player-avatar { background: linear-gradient(135deg, #b899f5, #7653b8); border-color: #d9c8ff; box-shadow: 0 0 0 4px #1c3170, 0 0 0 5px #a992e8a6; }
+.carnival-home .honor-medal { border: 1px solid #6d95ee; background: #284a9b; color: #fff; width: 21px; height: 21px; font-size: 10px; font-weight: 700; }
+.carnival-home .honor-1 .honor-medal { background: #ffe18a; color: #59401c; border-color: #fff0ba; }
+.carnival-home .honor-3 .honor-medal { background: #7453ae; border-color: #a78ae0; }
+.carnival-home .honor-name { font-family: 'Trebuchet MS', Arial, sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -.5px; color: #eef3ff; }
+.carnival-home .honor-amount { font-size: 18px; font-weight: 600; margin-top: 7px; color: #d5e5ff; }
+.carnival-home .honor-1 .honor-amount { color: #ffe29a; }
+.carnival-home .honor-amount small { font-weight: 400; color: #b7c9ef; }
+.carnival-home .honor-note { color: #a9bce5; font-size: 8px; }
+.carnival-home .honor-step { height: 39px; margin-top: 16px; font-family: Arial, sans-serif; font-size: 22px; font-weight: 700; color: #c9e3ff; border: 1px solid #577dcc; border-bottom: 0; border-radius: 12px 12px 2px 2px; background: linear-gradient(180deg, #375fa8, #294478); }
+.carnival-home .honor-1 .honor-step { height: 58px; color: #ffe6a4; background: linear-gradient(180deg, #8e7145, #504876); border-color: #d7b776; box-shadow: 0 -4px 26px #e7ba4f10; }
+.carnival-home .honor-3 .honor-step { height: 29px; color: #e1d4ff; background: linear-gradient(180deg, #6952a0, #433a78); border-color: #977cc7; }
+.carnival-home .personal-standing { border: 1px solid #4c68b4; border-radius: 12px; background: #253d80; padding: 12px 16px; margin-top: 17px; }
+.carnival-home .personal-standing:hover { border-color: #f9da88; background: #2b458d; }
+.carnival-home .personal-rank { font-weight: 700; font-size: 25px; }
+.carnival-home .personal-name>small { color: #b9cdf4; font-size: 8px; }
+.carnival-home .personal-name>strong { font-size: 14px; }
+.carnival-home .spotlight-foot { font-size: 9px; color: #b0c0e6; padding-top: 14px; }
+.carnival-home .variant-bottom-note { padding: 18px 2px; color: #b8c8ec; border-color: #344d8a; font-size: 11px; }
+
+/* Keep all five preview choices usable without stretching the website. */
+@media(max-width:1350px) { .design-hint { display: none; } }
+@media(max-width:1100px) {
+  .carnival-home { column-gap: 24px; }
+  .carnival-home .variant-intro { grid-template-columns: 1fr 270px; gap: 0 25px; }
+  .carnival-home .variant-intro h1 { font-size: 38px; }
+  .carnival-home .draw-feature { padding: 25px; }
+  .carnival-prize-art { width: 210px; height: 210px; top: 47px; right: -29px; }
+  .carnival-home .draw-feature-prize>strong { font-size: 52px; }
+  .carnival-home .leaderboard-spotlight { padding: 23px 20px 19px; }
+  .carnival-home .spotlight-period { display: none; }
+  .carnival-home .honor-name { font-size: 16px; }
+}
+@media(max-width:850px) {
+  .play402-site[data-style=carnival] .header-inner nav { gap: 3px; }
+  .play402-site[data-style=carnival] .header-inner nav a { padding: 7px 12px; min-height: 33px; }
+  .carnival-home { grid-template-columns: minmax(0,1fr); grid-template-areas: 'intro' 'board' 'draw' 'note'; gap: 22px; }
+  .carnival-home .variant-intro { display: block; }
+  .carnival-home .variant-intro h1 { font-size: 35px; margin: 9px 0 0; }
+  .carnival-home .variant-intro>p { display: none; }
+  .carnival-home .draw-feature { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 14px 30px; }
+  .carnival-home .draw-feature-heading { grid-column: 1/-1; padding-bottom: 12px; }
+  .carnival-home .draw-feature-prize { grid-column: 1; grid-row: 2/4; padding: 5px 0; }
+  .carnival-home .draw-feature-prize>strong { font-size: 49px; margin: 10px 0; }
+  .carnival-home .draw-feature-note { display: none; }
+  .carnival-home .draw-feature-clock { grid-column: 2; border: 0; padding: 0; }
+  .carnival-home .draw-feature-clock strong { margin: 4px 0; font-size: 25px; }
+  .carnival-home .draw-feature-clock>small { display: none; }
+  .carnival-home .draw-feature-action { grid-column: 2; padding: 0; }
+  .carnival-home .draw-feature-action>small { display: none; }
+  .carnival-prize-art { width: 190px; height: 190px; top: 41px; right: 37%; opacity: .6; }
+  .carnival-home .leaderboard-spotlight { padding: 22px 25px; }
+  .carnival-home .spotlight-toolbar .period-tabs { width: auto; }
+  .carnival-home .spotlight-period { display: block; }
+  .carnival-home .honor-name { font-size: 19px; }
+}
+@media(max-width:620px) {
+  .design-options { flex-wrap: nowrap; justify-content: space-between; gap: 2px; }
+  .design-options button { padding: 5px 9px; font-size: 10px; }
+  .play402-site[data-style=carnival] .header-inner { padding-top: 9px; }
+  .play402-site[data-style=carnival] .header-inner nav a { font-size: 10px; padding: 6px 10px; min-height: 32px; }
+  .play402-site[data-style=carnival] .profile-button { padding: 4px 9px 4px 4px; gap: 7px; }
+  .play402-site[data-style=carnival] .entry-form { padding: 23px 18px; }
+  .play402-site[data-style=carnival] .leader-summary { padding-inline: 15px; }
+  .carnival-home { padding-top: 20px; gap: 18px; }
+  .carnival-home .variant-intro>.eyebrow { display: none; }
+  .carnival-home .variant-intro h1 { font-size: 27px; letter-spacing: -1px; margin: 0; }
+  .carnival-home .variant-intro h1 span { margin-left: 4px; }
+  .carnival-home .leaderboard-spotlight { padding: 19px 15px 16px; border-radius: 18px; }
+  .carnival-home .spotlight-heading { margin-bottom: 14px; }
+  .carnival-home .spotlight-heading h2 { font-size: 27px; }
+  .carnival-home .spotlight-heading .eyebrow { font-size: 7px; letter-spacing: 1px; }
+  .carnival-home .full-board-link { font-size: 9px; }
+  .carnival-home .spotlight-toolbar { margin-bottom: 9px; }
+  .carnival-home .spotlight-toolbar .period-tabs { width: 100%; }
+  .carnival-home .spotlight-toolbar .period-tabs button { font-size: 11px; padding: 5px 13px; min-height: 33px; }
+  .carnival-home .spotlight-period { display: none; }
+  .carnival-home .honor-podium { gap: 9px; padding-top: 4px; }
+  .carnival-home .honor-player { padding-top: 8px; }
+  .carnival-home .honor-caption { font-size: 5.8px; letter-spacing: .2px; height: 20px; }
+  .carnival-home .honor-avatar { margin-bottom: 14px; }
+  .carnival-home .honor-avatar .player-avatar { width: 36px; height: 36px; font-size: 12px; }
+  .carnival-home .honor-1 .honor-avatar .player-avatar { width: 45px; height: 45px; font-size: 15px; }
+  .carnival-home .honor-medal { width: 18px; height: 18px; font-size: 8px; bottom: -8px; }
+  .carnival-home .honor-name { font-size: 14px; letter-spacing: -.4px; }
+  .carnival-home .honor-amount { font-size: 15px; margin-top: 6px; }
+  .carnival-home .honor-amount small { font-size: 8px; }
+  .carnival-home .honor-note { font-size: 7px; }
+  .carnival-home .honor-step { height: 29px; margin-top: 12px; font-size: 19px; border-radius: 9px 9px 2px 2px; }
+  .carnival-home .honor-1 .honor-step { height: 43px; }
+  .carnival-home .honor-3 .honor-step { height: 21px; }
+  .carnival-home .personal-standing { padding: 11px; margin-top: 14px; gap: 10px; }
+  .carnival-home .personal-rank { min-width: 32px; font-size: 23px; }
+  .carnival-home .personal-name>strong { font-size: 12px; }
+  .carnival-home .personal-name>small { font-size: 7px; }
+  .carnival-home .personal-amount strong { font-size: 14px; }
+  .carnival-home .personal-amount>small { font-size: 7px; }
+  .carnival-home .spotlight-foot { font-size: 8px; padding-top: 11px; flex-wrap: wrap; gap: 7px; }
+  .carnival-home .spotlight-foot>span { max-width: none; }
+  .carnival-home .spotlight-foot>a { font-size: 8px; }
+  .carnival-home .draw-feature { padding: 18px; gap: 13px 18px; border-radius: 18px; }
+  .carnival-home .draw-feature-heading { font-size: 8px; padding-bottom: 9px; }
+  .carnival-home .draw-feature-status { font-size: 8px; padding: 3px 6px; }
+  .carnival-home .draw-feature-prize { padding-top: 5px; }
+  .carnival-home .draw-feature-prize>strong { font-size: 33px; letter-spacing: -1.5px; margin: 8px 0 0; }
+  .carnival-home .draw-feature-prize>strong small { font-size: 15px; }
+  .carnival-home .draw-feature-label { font-size: 9px; }
+  .carnival-home .draw-feature-clock>span { font-size: 7px; }
+  .carnival-home .draw-feature-clock strong { font-size: 18px; letter-spacing: .5px; margin: 3px 0; }
+  .play402-site[data-style=carnival] .draw-feature-action .button.primary { min-height: 36px; font-size: 10px; gap: 8px; padding: 8px; border-radius: 9px; }
+  .carnival-prize-art { width: 145px; height: 145px; top: 50px; right: 44%; opacity: .38; }
+  .carnival-home .variant-bottom-note { font-size: 9px; padding-block: 16px; }
+}
+@media(max-width:360px) {
+  .carnival-home .variant-intro h1 { font-size: 24px; }
+  .carnival-home .leaderboard-spotlight { padding: 17px 12px 14px; }
+  .carnival-home .spotlight-heading h2 { font-size: 25px; }
+  .carnival-home .honor-name { font-size: 12px; }
+  .carnival-home .honor-caption { font-size: 5px; }
+  .carnival-home .honor-podium { gap: 8px; }
+  .carnival-home .personal-standing { padding-inline: 9px; gap: 8px; }
+  .carnival-home .draw-feature { padding: 16px; gap: 11px 12px; }
+  .carnival-home .draw-feature-prize>strong { font-size: 29px; }
+  .play402-site[data-style=carnival] .header-inner nav a { padding-inline: 8px; font-size: 9px; }
+}
+@media(max-width:480px) {
+  .design-options .style-swatch { display: none; }
+  .design-options button { padding-inline: 5px; font-size: 9px; gap: 0; }
+}

@@ -1,0 +1,13 @@
+/* Styles for the DOM the scene creates inside its host (projected drum/dice buttons, hints and live regions).
+   Imported by every page that mounts createDrumExperience; page layout stays in preview.css or the host page. */
+.dp-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.dp-die-hit{position:absolute;z-index:2;transform:translate(-50%,-50%);min-width:44px;min-height:44px;padding:0;border:0;border-radius:16px;background:transparent;touch-action:pan-y;cursor:pointer!important}
+.dp-die-hit[aria-disabled=true]{cursor:default!important}
+.dp-die-hit:focus-visible{outline:2px dashed #768b28!important;outline-offset:2px!important;background:#cde34a08}
+.dp-die-hint{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translate(-50%,4px);white-space:nowrap;background:#f9f7edee;border:1px solid #cecfb9;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:500;color:#53602e;box-shadow:0 3px 12px #181f0d09;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.dp-die-hit:hover .dp-die-hint,.dp-die-hit:focus-visible .dp-die-hint,.dp-die-hit[data-state=rolling] .dp-die-hint{opacity:1;transform:translate(-50%,0)}
+.dp-drum-hit{position:absolute;z-index:1;transform:translate(-50%,-50%);padding:0;border:0;border-radius:40%;background:transparent;touch-action:pan-y;cursor:pointer!important}
+.dp-drum-hit[aria-disabled=true]{cursor:grab!important}
+.dp-drum-hit:focus-visible{outline:2px dashed #768b28!important;outline-offset:-12px!important}
+.dp-drum-hint{position:absolute;top:16px;left:50%;transform:translate(-50%,4px);white-space:nowrap;background:#f9f7edee;border:1px solid #cecfb9;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:500;color:#53602e;box-shadow:0 3px 12px #181f0d09;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.dp-drum-hit:hover .dp-drum-hint,.dp-drum-hit:focus-visible .dp-drum-hint,.dp-drum-hit[data-state=turning] .dp-drum-hint{opacity:1;transform:translate(-50%,0)}

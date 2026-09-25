@@ -1,0 +1,1424 @@
+{
+ "schemaVersion": 1,
+ "rulesVersion": "playpot-v1.3-20260909",
+ "generator": "Independent Python 3 reference written from the v1.3 rule document; does not import or mirror the TypeScript modules.",
+ "constants": {
+  "totalSupply": "4020000",
+  "communityPool": "1929600",
+  "genesisBudget": "578880",
+  "laterSeasons": "1350720",
+  "playDecimals": "18",
+  "stableDecimals": "6",
+  "priceScale": "1000000000000000000",
+  "p0Scaled": "24875621890547263"
+ },
+ "cases": [
+  {
+   "id": "E01",
+   "kind": "reward",
+   "note": "P0, 1 U, 9%, first tier",
+   "input": {
+    "entries": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "1000000"
+     }
+    ],
+    "genesisRoundId": "1",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "19602285714285714285714",
+    "totalEligibleAtoms": "1000000",
+    "rawQuantityAtoms": "3618000000000000099",
+    "allocatedQuantityAtoms": "3618000000000000099",
+    "capApplied": false,
+    "committedQuantityAtoms": "3618000000000000099",
+    "unallocatedRemainderAtoms": "0",
+    "allocations": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "1000000",
+      "rewardAtoms": "3618000000000000099"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E02",
+   "kind": "reward",
+   "note": "P0, 100 U, 9%",
+   "input": {
+    "entries": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "100000000"
+     }
+    ],
+    "genesisRoundId": "1",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "19602285714285714285714",
+    "totalEligibleAtoms": "100000000",
+    "rawQuantityAtoms": "361800000000000009913",
+    "allocatedQuantityAtoms": "361800000000000009913",
+    "capApplied": false,
+    "committedQuantityAtoms": "361800000000000009913",
+    "unallocatedRemainderAtoms": "0",
+    "allocations": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E03",
+   "kind": "reward",
+   "note": "20 wallets x 100 U, P0, first tier",
+   "input": {
+    "entries": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w2",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w3",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w4",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w5",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w6",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w7",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w8",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w9",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w10",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w11",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w12",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w13",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w14",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w15",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w16",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w17",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w18",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w19",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w20",
+      "eligibleAtoms": "100000000"
+     }
+    ],
+    "genesisRoundId": "1",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "19602285714285714285714",
+    "totalEligibleAtoms": "2000000000",
+    "rawQuantityAtoms": "7236000000000000198266",
+    "allocatedQuantityAtoms": "7236000000000000198266",
+    "capApplied": false,
+    "committedQuantityAtoms": "7236000000000000198260",
+    "unallocatedRemainderAtoms": "6",
+    "allocations": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w2",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w3",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w4",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w5",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w6",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w7",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w8",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w9",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w10",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w11",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w12",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w13",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w14",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w15",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w16",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w17",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w18",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w19",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     },
+     {
+      "walletId": "w20",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E04",
+   "kind": "reward",
+   "note": "price doubles to 2*P0, 100 U",
+   "input": {
+    "entries": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "100000000"
+     }
+    ],
+    "genesisRoundId": "1",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "49751243781094526",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "19602285714285714285714",
+    "totalEligibleAtoms": "100000000",
+    "rawQuantityAtoms": "180900000000000004956",
+    "allocatedQuantityAtoms": "180900000000000004956",
+    "capApplied": false,
+    "committedQuantityAtoms": "180900000000000004956",
+    "unallocatedRemainderAtoms": "0",
+    "allocations": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "180900000000000004956"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E05a",
+   "kind": "reward",
+   "note": "same total, 4 wallets x 500 U",
+   "input": {
+    "entries": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "500000000"
+     },
+     {
+      "walletId": "w2",
+      "eligibleAtoms": "500000000"
+     },
+     {
+      "walletId": "w3",
+      "eligibleAtoms": "500000000"
+     },
+     {
+      "walletId": "w4",
+      "eligibleAtoms": "500000000"
+     }
+    ],
+    "genesisRoundId": "1",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "19602285714285714285714",
+    "totalEligibleAtoms": "2000000000",
+    "rawQuantityAtoms": "7236000000000000198266",
+    "allocatedQuantityAtoms": "7236000000000000198266",
+    "capApplied": false,
+    "committedQuantityAtoms": "7236000000000000198264",
+    "unallocatedRemainderAtoms": "2",
+    "allocations": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "500000000",
+      "rewardAtoms": "1809000000000000049566"
+     },
+     {
+      "walletId": "w2",
+      "eligibleAtoms": "500000000",
+      "rewardAtoms": "1809000000000000049566"
+     },
+     {
+      "walletId": "w3",
+      "eligibleAtoms": "500000000",
+      "rewardAtoms": "1809000000000000049566"
+     },
+     {
+      "walletId": "w4",
+      "eligibleAtoms": "500000000",
+      "rewardAtoms": "1809000000000000049566"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E05b",
+   "kind": "reward",
+   "note": "same total, 1 wallet x 2000 U",
+   "input": {
+    "entries": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "2000000000"
+     }
+    ],
+    "genesisRoundId": "1",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "19602285714285714285714",
+    "totalEligibleAtoms": "2000000000",
+    "rawQuantityAtoms": "7236000000000000198266",
+    "allocatedQuantityAtoms": "7236000000000000198266",
+    "capApplied": false,
+    "committedQuantityAtoms": "7236000000000000198266",
+    "unallocatedRemainderAtoms": "0",
+    "allocations": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "2000000000",
+      "rewardAtoms": "7236000000000000198266"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E06",
+   "kind": "reward",
+   "note": "single wallet 10000 U at price 0.01 U, first tier",
+   "input": {
+    "entries": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "10000000000"
+     }
+    ],
+    "genesisRoundId": "1",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "10000000000000000",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "19602285714285714285714",
+    "totalEligibleAtoms": "10000000000",
+    "rawQuantityAtoms": "90000000000000000000000",
+    "allocatedQuantityAtoms": "19602285714285714285714",
+    "capApplied": true,
+    "committedQuantityAtoms": "19602285714285714285714",
+    "unallocatedRemainderAtoms": "0",
+    "allocations": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "10000000000",
+      "rewardAtoms": "19602285714285714285714"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E07a",
+   "kind": "reward",
+   "note": "round 15, 100 U, P0",
+   "input": {
+    "entries": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "100000000"
+     }
+    ],
+    "genesisRoundId": "15",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "19602285714285714285714",
+    "totalEligibleAtoms": "100000000",
+    "rawQuantityAtoms": "361800000000000009913",
+    "allocatedQuantityAtoms": "361800000000000009913",
+    "capApplied": false,
+    "committedQuantityAtoms": "361800000000000009913",
+    "unallocatedRemainderAtoms": "0",
+    "allocations": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E07b",
+   "kind": "reward",
+   "note": "round 16, 100 U, P0",
+   "input": {
+    "entries": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "100000000"
+     }
+    ],
+    "genesisRoundId": "16",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "9801142857142857142857",
+    "totalEligibleAtoms": "100000000",
+    "rawQuantityAtoms": "361800000000000009913",
+    "allocatedQuantityAtoms": "361800000000000009913",
+    "capApplied": false,
+    "committedQuantityAtoms": "361800000000000009913",
+    "unallocatedRemainderAtoms": "0",
+    "allocations": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "361800000000000009913"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E08",
+   "kind": "reward",
+   "note": "rounds 76-90, 50 wallets x 100 U, P0",
+   "input": {
+    "entries": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w2",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w3",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w4",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w5",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w6",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w7",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w8",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w9",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w10",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w11",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w12",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w13",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w14",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w15",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w16",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w17",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w18",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w19",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w20",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w21",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w22",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w23",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w24",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w25",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w26",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w27",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w28",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w29",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w30",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w31",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w32",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w33",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w34",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w35",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w36",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w37",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w38",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w39",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w40",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w41",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w42",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w43",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w44",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w45",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w46",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w47",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w48",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w49",
+      "eligibleAtoms": "100000000"
+     },
+     {
+      "walletId": "w50",
+      "eligibleAtoms": "100000000"
+     }
+    ],
+    "genesisRoundId": "76",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "612571428571428571428",
+    "totalEligibleAtoms": "5000000000",
+    "rawQuantityAtoms": "18090000000000000495666",
+    "allocatedQuantityAtoms": "612571428571428571428",
+    "capApplied": true,
+    "committedQuantityAtoms": "612571428571428571400",
+    "unallocatedRemainderAtoms": "28",
+    "allocations": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w2",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w3",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w4",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w5",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w6",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w7",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w8",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w9",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w10",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w11",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w12",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w13",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w14",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w15",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w16",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w17",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w18",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w19",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w20",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w21",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w22",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w23",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w24",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w25",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w26",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w27",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w28",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w29",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w30",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w31",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w32",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w33",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w34",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w35",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w36",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w37",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w38",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w39",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w40",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w41",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w42",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w43",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w44",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w45",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w46",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w47",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w48",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w49",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     },
+     {
+      "walletId": "w50",
+      "eligibleAtoms": "100000000",
+      "rewardAtoms": "12251428571428571428"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E09",
+   "kind": "reward",
+   "note": "empty round, zero eligible input",
+   "input": {
+    "entries": [],
+    "genesisRoundId": "1",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "19602285714285714285714",
+    "totalEligibleAtoms": "0",
+    "rawQuantityAtoms": "0",
+    "allocatedQuantityAtoms": "0",
+    "capApplied": false,
+    "committedQuantityAtoms": "0",
+    "unallocatedRemainderAtoms": "0",
+    "allocations": []
+   }
+  },
+  {
+   "id": "E10",
+   "kind": "reward",
+   "note": "whole round at or above D_r: 3 wallets x 3000 U",
+   "input": {
+    "entries": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "3000000000"
+     },
+     {
+      "walletId": "w2",
+      "eligibleAtoms": "3000000000"
+     },
+     {
+      "walletId": "w3",
+      "eligibleAtoms": "3000000000"
+     }
+    ],
+    "genesisRoundId": "1",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "19602285714285714285714",
+    "totalEligibleAtoms": "9000000000",
+    "rawQuantityAtoms": "32562000000000000892198",
+    "allocatedQuantityAtoms": "19602285714285714285714",
+    "capApplied": true,
+    "committedQuantityAtoms": "19602285714285714285714",
+    "unallocatedRemainderAtoms": "0",
+    "allocations": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "3000000000",
+      "rewardAtoms": "6534095238095238095238"
+     },
+     {
+      "walletId": "w2",
+      "eligibleAtoms": "3000000000",
+      "rewardAtoms": "6534095238095238095238"
+     },
+     {
+      "walletId": "w3",
+      "eligibleAtoms": "3000000000",
+      "rewardAtoms": "6534095238095238095238"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E14a",
+   "kind": "reward",
+   "note": "same wallet tops up 6 U then 4 U, pre-merged to 10 U",
+   "input": {
+    "entries": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "10000000"
+     }
+    ],
+    "genesisRoundId": "1",
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "roundCapAtoms": "19602285714285714285714",
+    "totalEligibleAtoms": "10000000",
+    "rawQuantityAtoms": "36180000000000000991",
+    "allocatedQuantityAtoms": "36180000000000000991",
+    "capApplied": false,
+    "committedQuantityAtoms": "36180000000000000991",
+    "unallocatedRemainderAtoms": "0",
+    "allocations": [
+     {
+      "walletId": "w1",
+      "eligibleAtoms": "10000000",
+      "rewardAtoms": "36180000000000000991"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E11",
+   "kind": "season",
+   "note": "90 rounds, one wallet pays 1 U each round",
+   "input": {
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rounds": "90",
+    "perRoundAtoms": "1000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "userTotalAtoms": "325620000000000008910",
+    "fdnAvailableAtoms": "578554379999999999991090"
+   }
+  },
+  {
+   "id": "E12",
+   "kind": "lp",
+   "note": "initial LP with 10000 U on one side, equal value",
+   "input": {
+    "stableSideAtoms": "10000000000",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "pairedPlayAtoms": "402000000000000011014800"
+   }
+  },
+  {
+   "id": "H01",
+   "kind": "halving",
+   "note": "genesis halving table and its 30-atom shortfall",
+   "input": {
+    "seasonBudgetAtoms": "578880000000000000000000"
+   },
+   "expected": {
+    "tiers": [
+     {
+      "firstRoundId": "1",
+      "lastRoundId": "15",
+      "capAtoms": "19602285714285714285714",
+      "fifteenRoundTotalAtoms": "294034285714285714285710"
+     },
+     {
+      "firstRoundId": "16",
+      "lastRoundId": "30",
+      "capAtoms": "9801142857142857142857",
+      "fifteenRoundTotalAtoms": "147017142857142857142855"
+     },
+     {
+      "firstRoundId": "31",
+      "lastRoundId": "45",
+      "capAtoms": "4900571428571428571428",
+      "fifteenRoundTotalAtoms": "73508571428571428571420"
+     },
+     {
+      "firstRoundId": "46",
+      "lastRoundId": "60",
+      "capAtoms": "2450285714285714285714",
+      "fifteenRoundTotalAtoms": "36754285714285714285710"
+     },
+     {
+      "firstRoundId": "61",
+      "lastRoundId": "75",
+      "capAtoms": "1225142857142857142857",
+      "fifteenRoundTotalAtoms": "18377142857142857142855"
+     },
+     {
+      "firstRoundId": "76",
+      "lastRoundId": "90",
+      "capAtoms": "612571428571428571428",
+      "fifteenRoundTotalAtoms": "9188571428571428571420"
+     }
+    ],
+    "ninetyRoundTotalAtoms": "578879999999999999999970",
+    "budgetShortfallAtoms": "30"
+   }
+  },
+  {
+   "id": "H02",
+   "kind": "threshold",
+   "note": "smallest round volume that reaches each tier cap",
+   "input": {
+    "seasonBudgetAtoms": "578880000000000000000000",
+    "rewardBasisPoints": "900",
+    "priceScaled": "24875621890547263",
+    "priceScale": "1000000000000000000",
+    "stablecoinUnit": "1000000",
+    "playUnit": "1000000000000000000"
+   },
+   "expected": {
+    "tiers": [
+     {
+      "firstRoundId": "1",
+      "capAtoms": "19602285714285714285714",
+      "thresholdAtoms": "5417989418"
+     },
+     {
+      "firstRoundId": "16",
+      "capAtoms": "9801142857142857142857",
+      "thresholdAtoms": "2708994709"
+     },
+     {
+      "firstRoundId": "31",
+      "capAtoms": "4900571428571428571428",
+      "thresholdAtoms": "1354497355"
+     },
+     {
+      "firstRoundId": "46",
+      "capAtoms": "2450285714285714285714",
+      "thresholdAtoms": "677248678"
+     },
+     {
+      "firstRoundId": "61",
+      "capAtoms": "1225142857142857142857",
+      "thresholdAtoms": "338624339"
+     },
+     {
+      "firstRoundId": "76",
+      "capAtoms": "612571428571428571428",
+      "thresholdAtoms": "169312170"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C01",
+   "kind": "cash",
+   "note": "document example: 1000 U",
+   "input": {
+    "participationAtoms": "1000000000",
+    "sponsorshipAtoms": "0"
+   },
+   "expected": {
+    "participationAtoms": "1000000000",
+    "sponsorshipAtoms": "0",
+    "jackpotBaseAtoms": "650000000",
+    "jackpotTotalAtoms": "650000000",
+    "communityAtoms": "150000000",
+    "channelAtoms": "50000000",
+    "protocolAtoms": "150000000"
+   }
+  },
+  {
+   "id": "C02",
+   "kind": "cash",
+   "note": "empty round",
+   "input": {
+    "participationAtoms": "0",
+    "sponsorshipAtoms": "0"
+   },
+   "expected": {
+    "participationAtoms": "0",
+    "sponsorshipAtoms": "0",
+    "jackpotBaseAtoms": "0",
+    "jackpotTotalAtoms": "0",
+    "communityAtoms": "0",
+    "channelAtoms": "0",
+    "protocolAtoms": "0"
+   }
+  },
+  {
+   "id": "C03",
+   "kind": "cash",
+   "note": "empty round with sponsorship",
+   "input": {
+    "participationAtoms": "0",
+    "sponsorshipAtoms": "500000000"
+   },
+   "expected": {
+    "participationAtoms": "0",
+    "sponsorshipAtoms": "500000000",
+    "jackpotBaseAtoms": "0",
+    "jackpotTotalAtoms": "500000000",
+    "communityAtoms": "0",
+    "channelAtoms": "0",
+    "protocolAtoms": "0"
+   }
+  },
+  {
+   "id": "C04",
+   "kind": "cash",
+   "note": "sponsorship rides on top of the jackpot",
+   "input": {
+    "participationAtoms": "1000000000",
+    "sponsorshipAtoms": "250000000"
+   },
+   "expected": {
+    "participationAtoms": "1000000000",
+    "sponsorshipAtoms": "250000000",
+    "jackpotBaseAtoms": "650000000",
+    "jackpotTotalAtoms": "900000000",
+    "communityAtoms": "150000000",
+    "channelAtoms": "50000000",
+    "protocolAtoms": "150000000"
+   }
+  },
+  {
+   "id": "C05",
+   "kind": "cash",
+   "note": "one atom: every share truncates to zero except protocol",
+   "input": {
+    "participationAtoms": "1",
+    "sponsorshipAtoms": "0"
+   },
+   "expected": {
+    "participationAtoms": "1",
+    "sponsorshipAtoms": "0",
+    "jackpotBaseAtoms": "0",
+    "jackpotTotalAtoms": "0",
+    "communityAtoms": "0",
+    "channelAtoms": "0",
+    "protocolAtoms": "1"
+   }
+  },
+  {
+   "id": "C06",
+   "kind": "cash",
+   "note": "three atoms",
+   "input": {
+    "participationAtoms": "3",
+    "sponsorshipAtoms": "0"
+   },
+   "expected": {
+    "participationAtoms": "3",
+    "sponsorshipAtoms": "0",
+    "jackpotBaseAtoms": "1",
+    "jackpotTotalAtoms": "1",
+    "communityAtoms": "0",
+    "channelAtoms": "0",
+    "protocolAtoms": "2"
+   }
+  },
+  {
+   "id": "C07",
+   "kind": "cash",
+   "note": "seven atoms",
+   "input": {
+    "participationAtoms": "7",
+    "sponsorshipAtoms": "0"
+   },
+   "expected": {
+    "participationAtoms": "7",
+    "sponsorshipAtoms": "0",
+    "jackpotBaseAtoms": "4",
+    "jackpotTotalAtoms": "4",
+    "communityAtoms": "1",
+    "channelAtoms": "0",
+    "protocolAtoms": "2"
+   }
+  },
+  {
+   "id": "C08",
+   "kind": "cash",
+   "note": "amount beyond 2**53",
+   "input": {
+    "participationAtoms": "9007199254740993000000",
+    "sponsorshipAtoms": "0"
+   },
+   "expected": {
+    "participationAtoms": "9007199254740993000000",
+    "sponsorshipAtoms": "0",
+    "jackpotBaseAtoms": "5854679515581645450000",
+    "jackpotTotalAtoms": "5854679515581645450000",
+    "communityAtoms": "1351079888211148950000",
+    "channelAtoms": "450359962737049650000",
+    "protocolAtoms": "1351079888211148950000"
+   }
+  },
+  {
+   "id": "C09",
+   "kind": "cash",
+   "note": "one U",
+   "input": {
+    "participationAtoms": "1000000",
+    "sponsorshipAtoms": "0"
+   },
+   "expected": {
+    "participationAtoms": "1000000",
+    "sponsorshipAtoms": "0",
+    "jackpotBaseAtoms": "650000",
+    "jackpotTotalAtoms": "650000",
+    "communityAtoms": "150000",
+    "channelAtoms": "50000",
+    "protocolAtoms": "150000"
+   }
+  }
+ ]
+}

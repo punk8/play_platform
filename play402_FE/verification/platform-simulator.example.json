@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "status": "illustrative",
+  "label": "Illustrative ranges for the first economic simulation, not decisions (D-K2, D-K3, D-K4, D-K6 open)",
+  "designVersion": "playpot-technical-plan-v0.4-20260917",
+  "rulesVersion": "playpot-v1.3-20260909",
+  "units": {
+    "stablecoinUnit": "1000000",
+    "potUnit": "1000000000000000000",
+    "playUnit": "1000000000000000000",
+    "priceScale": "1000000000000000000",
+    "ethUnit": "1000000000000000000"
+  },
+  "genesis": {
+    "genesisSupplyAtoms": "10000000000000000000000000",
+    "maxSupplyEffectiveAtoms": "12000000000000000000000000",
+    "seatPotAtomsList": ["1000000000000000000000", "2000000000000000000000", "5000000000000000000000"],
+    "genesisSeatsList": [500, 1000, 2000],
+    "initialLpPotAtoms": "500000000000000000000000",
+    "rewardReserve": {
+      "polAtoms": "1300000000000000000000000",
+      "stakeAtoms": "500000000000000000000000",
+      "launchAtoms": "200000000000000000000000"
+    },
+    "teamAllocationAtoms": "2000000000000000000000000",
+    "protocolInventoryAtoms": "1000000000000000000000000",
+    "monthlyCapBps": 200
+  },
+  "unlock": {
+    "epochDays": 30,
+    "minLockDays": 180,
+    "exitCooldownDays": 30,
+    "seatPotAtoms": "1000000000000000000000",
+    "horizonEpochs": 24,
+    "cohorts": [
+      { "label": "genesis", "activationEpoch": 1, "seats": 1000, "exitRatioBps": 5000 },
+      { "label": "epoch-3 activations", "activationEpoch": 3, "seats": 500, "exitRatioBps": 3000 }
+    ],
+    "teamVesting": { "totalAtoms": "2000000000000000000000000", "cliffEpochs": 6, "vestingEpochs": 24 },
+    "otherUnlocks": [{ "label": "bond vesting (if ever)", "epoch": 12, "atoms": "100000000000000000000000" }],
+    "lpPotAtoms": "500000000000000000000000",
+    "lpEthWei": "100000000000000000000",
+    "ethUsdScaledList": ["3000000000000000000000", "1500000000000000000000"]
+  },
+  "pol": {
+    "sponsorshipAtoms": "10000000000",
+    "contributionRateBps": 1500,
+    "grossTicketSalesAtomsList": ["30000000000", "300000000000", "3000000000000"],
+    "marketReferencePriceScaledList": ["10000000000000000", "50000000000000000", "200000000000000000"],
+    "navScaledList": ["20000000000000000", "50000000000000000"],
+    "appBudgetAtomsList": ["50000000000000000000000", "100000000000000000000000"],
+    "marketCapBps": 5000,
+    "navCapBps": 2500,
+    "singleDappCapBps": 2500,
+    "affiliatedCapBps": 2000,
+    "dailypotAffiliated": true,
+    "launchBudgetAtoms": "20000000000000000000000",
+    "userShareBps": 7000,
+    "play": {
+      "seasonBudgetAtoms": "578880000000000000000000",
+      "firstRoundId": 1,
+      "roundsPerEpoch": 30,
+      "playRewardBps": 900,
+      "playPriceScaled": "24875621890547263",
+      "playUnit": "1000000000000000000"
+    }
+  },
+  "seats": {
+    "seatCap": 5000,
+    "activeSeatsList": [100, 125, 1000, 5000],
+    "availableSurplusAtomsList": ["1000000000", "50000000000", "500000000000"],
+    "alphaBpsList": [2000, 4000],
+    "seatCounts": [1, 5, 10]
+  }
+}

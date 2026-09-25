@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Cinematic animations and effects */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+/* Radial gradient vignette effect */
+.bg-radial-gradient {
+  background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+/* RainbowKit cinematic customization */
+[data-rk] {
+  --rk-colors-modalBackground: rgba(17, 17, 17, 0.95) !important;
+  --rk-colors-modalBackdrop: rgba(0, 0, 0, 0.8) !important;
+  --rk-blurs-modalOverlay: blur(8px) !important;
+}
+
+/* Add backdrop blur to RainbowKit modal */
+[data-rk] .iekbcc0 {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Enhance RainbowKit connect button to match site style */
+[data-rk] button[data-testid="rk-connect-button"] {
+  background: linear-gradient(to right, rgb(168, 85, 247), rgb(59, 130, 246)) !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  padding: 12px 24px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3) !important;
+}
+
+[data-rk] button[data-testid="rk-connect-button"]:hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 15px 35px rgba(139, 92, 246, 0.5) !important;
+}

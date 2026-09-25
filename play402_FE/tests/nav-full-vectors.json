@@ -1,0 +1,996 @@
+{
+  "schemaVersion": 1,
+  "generator": "nav-full-vectors.py",
+  "algorithmVersion": "nav-full-v1",
+  "excluded": {
+    "pot": "0x1111111111111111111111111111111111111111",
+    "play": "0x2222222222222222222222222222222222222222"
+  },
+  "cases": [
+    {
+      "id": "N01",
+      "note": "cash only, no adjustments at all: the full calculation agrees with the simple one",
+      "input": {
+        "chainId": 46630,
+        "epochId": 7,
+        "fromBlock": 1000,
+        "toBlock": 2000,
+        "asOf": 1800000000,
+        "policy": {
+          "minObservationSeconds": 2592000,
+          "perUnderlyingBps": 3000,
+          "maxHaircutBps": 5000
+        },
+        "excluded": {
+          "pot": "0x1111111111111111111111111111111111111111",
+          "play": "0x2222222222222222222222222222222222222222"
+        },
+        "completeSupply": "8000000000000000000000000",
+        "holdings": [
+          {
+            "asset": "0x3333333333333333333333333333333333333333",
+            "symbol": "USD",
+            "decimals": 6,
+            "amount": "1000000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:USD",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "usd",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": false
+          }
+        ],
+        "liabilities": []
+      },
+      "expected": {
+        "grossAssets": "1000000000000000000000000",
+        "excludedValue": "0",
+        "haircutValue": "0",
+        "concentrationCut": "0",
+        "externalAssets": "1000000000000000000000000",
+        "externalLiabilities": "0",
+        "netAssets": "1000000000000000000000000",
+        "backingPerPot": "125000000000000000",
+        "lines": [
+          {
+            "symbol": "USD",
+            "underlying": "usd",
+            "concentrationLimited": false,
+            "effectiveAmount": "1000000000000",
+            "multiplierApplied": false,
+            "grossValue": "1000000000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "1000000000000000000000000"
+          }
+        ],
+        "excludedLines": [],
+        "concentration": []
+      }
+    },
+    {
+      "id": "N02",
+      "note": "a haircut comes off the value and is reported on its own line",
+      "input": {
+        "chainId": 46630,
+        "epochId": 7,
+        "fromBlock": 1000,
+        "toBlock": 2000,
+        "asOf": 1800000000,
+        "policy": {
+          "minObservationSeconds": 2592000,
+          "perUnderlyingBps": 3000,
+          "maxHaircutBps": 5000
+        },
+        "excluded": {
+          "pot": "0x1111111111111111111111111111111111111111",
+          "play": "0x2222222222222222222222222222222222222222"
+        },
+        "completeSupply": "8000000000000000000000000",
+        "holdings": [
+          {
+            "asset": "0x4444444444444444444444444444444444444444",
+            "symbol": "ILQ",
+            "decimals": 18,
+            "amount": "100000000000000000000",
+            "priceScaled": "2000000000000000000",
+            "priceSource": "source:ILQ",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "ilq",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 2500,
+            "deliverable": true,
+            "concentrationLimited": false
+          }
+        ],
+        "liabilities": []
+      },
+      "expected": {
+        "grossAssets": "200000000000000000000",
+        "excludedValue": "0",
+        "haircutValue": "50000000000000000000",
+        "concentrationCut": "0",
+        "externalAssets": "150000000000000000000",
+        "externalLiabilities": "0",
+        "netAssets": "150000000000000000000",
+        "backingPerPot": "18750000000000",
+        "lines": [
+          {
+            "symbol": "ILQ",
+            "underlying": "ilq",
+            "concentrationLimited": false,
+            "effectiveAmount": "100000000000000000000",
+            "multiplierApplied": false,
+            "grossValue": "200000000000000000000",
+            "haircutValue": "50000000000000000000",
+            "countedValue": "150000000000000000000"
+          }
+        ],
+        "excludedLines": [],
+        "concentration": []
+      }
+    },
+    {
+      "id": "N03",
+      "note": "a price too young to use: excluded and named, never silently dropped",
+      "input": {
+        "chainId": 46630,
+        "epochId": 7,
+        "fromBlock": 1000,
+        "toBlock": 2000,
+        "asOf": 1800000000,
+        "policy": {
+          "minObservationSeconds": 2592000,
+          "perUnderlyingBps": 3000,
+          "maxHaircutBps": 5000
+        },
+        "excluded": {
+          "pot": "0x1111111111111111111111111111111111111111",
+          "play": "0x2222222222222222222222222222222222222222"
+        },
+        "completeSupply": "8000000000000000000000000",
+        "holdings": [
+          {
+            "asset": "0x3333333333333333333333333333333333333333",
+            "symbol": "OLD",
+            "decimals": 6,
+            "amount": "500000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:OLD",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "usd",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": false
+          },
+          {
+            "asset": "0x5555555555555555555555555555555555555555",
+            "symbol": "NEW",
+            "decimals": 18,
+            "amount": "1000000000000000000000",
+            "priceScaled": "5000000000000000000",
+            "priceSource": "source:NEW",
+            "priceAt": 1800000000,
+            "observedSince": 1799136000,
+            "underlying": "new",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": false
+          }
+        ],
+        "liabilities": []
+      },
+      "expected": {
+        "grossAssets": "505000000000000000000000",
+        "excludedValue": "5000000000000000000000",
+        "haircutValue": "0",
+        "concentrationCut": "0",
+        "externalAssets": "500000000000000000000000",
+        "externalLiabilities": "0",
+        "netAssets": "500000000000000000000000",
+        "backingPerPot": "62500000000000000",
+        "lines": [
+          {
+            "symbol": "OLD",
+            "underlying": "usd",
+            "concentrationLimited": false,
+            "effectiveAmount": "500000000000",
+            "multiplierApplied": false,
+            "grossValue": "500000000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "500000000000000000000000"
+          }
+        ],
+        "excludedLines": [
+          {
+            "symbol": "NEW",
+            "reason": "observation-window",
+            "grossValue": "5000000000000000000000"
+          }
+        ],
+        "concentration": []
+      }
+    },
+    {
+      "id": "N04",
+      "note": "an asset that cannot be delivered does not count",
+      "input": {
+        "chainId": 46630,
+        "epochId": 7,
+        "fromBlock": 1000,
+        "toBlock": 2000,
+        "asOf": 1800000000,
+        "policy": {
+          "minObservationSeconds": 2592000,
+          "perUnderlyingBps": 3000,
+          "maxHaircutBps": 5000
+        },
+        "excluded": {
+          "pot": "0x1111111111111111111111111111111111111111",
+          "play": "0x2222222222222222222222222222222222222222"
+        },
+        "completeSupply": "8000000000000000000000000",
+        "holdings": [
+          {
+            "asset": "0x3333333333333333333333333333333333333333",
+            "symbol": "USD",
+            "decimals": 6,
+            "amount": "500000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:USD",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "usd",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": false
+          },
+          {
+            "asset": "0x6666666666666666666666666666666666666666",
+            "symbol": "FRZ",
+            "decimals": 18,
+            "amount": "400000000000000000000",
+            "priceScaled": "3000000000000000000",
+            "priceSource": "source:FRZ",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "frz",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": false,
+            "concentrationLimited": false
+          }
+        ],
+        "liabilities": []
+      },
+      "expected": {
+        "grossAssets": "501200000000000000000000",
+        "excludedValue": "1200000000000000000000",
+        "haircutValue": "0",
+        "concentrationCut": "0",
+        "externalAssets": "500000000000000000000000",
+        "externalLiabilities": "0",
+        "netAssets": "500000000000000000000000",
+        "backingPerPot": "62500000000000000",
+        "lines": [
+          {
+            "symbol": "USD",
+            "underlying": "usd",
+            "concentrationLimited": false,
+            "effectiveAmount": "500000000000",
+            "multiplierApplied": false,
+            "grossValue": "500000000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "500000000000000000000000"
+          }
+        ],
+        "excludedLines": [
+          {
+            "symbol": "FRZ",
+            "reason": "undeliverable",
+            "grossValue": "1200000000000000000000"
+          }
+        ],
+        "concentration": []
+      }
+    },
+    {
+      "id": "N05",
+      "note": "a 2-for-1 split not yet in the price doubles the count; the same split already in the price does not",
+      "input": {
+        "chainId": 46630,
+        "epochId": 7,
+        "fromBlock": 1000,
+        "toBlock": 2000,
+        "asOf": 1800000000,
+        "policy": {
+          "minObservationSeconds": 2592000,
+          "perUnderlyingBps": 3000,
+          "maxHaircutBps": 5000
+        },
+        "excluded": {
+          "pot": "0x1111111111111111111111111111111111111111",
+          "play": "0x2222222222222222222222222222222222222222"
+        },
+        "completeSupply": "8000000000000000000000000",
+        "holdings": [
+          {
+            "asset": "0x7777777777777777777777777777777777777777",
+            "symbol": "SPL",
+            "decimals": 18,
+            "amount": "100000000000000000000",
+            "priceScaled": "10000000000000000000",
+            "priceSource": "source:SPL",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "spl",
+            "multiplierScaled": "2000000000000000000",
+            "priceIncludesMultiplier": false,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": false
+          },
+          {
+            "asset": "0x8888888888888888888888888888888888888888",
+            "symbol": "INC",
+            "decimals": 18,
+            "amount": "100000000000000000000",
+            "priceScaled": "10000000000000000000",
+            "priceSource": "source:INC",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "inc",
+            "multiplierScaled": "2000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": false
+          }
+        ],
+        "liabilities": []
+      },
+      "expected": {
+        "grossAssets": "3000000000000000000000",
+        "excludedValue": "0",
+        "haircutValue": "0",
+        "concentrationCut": "0",
+        "externalAssets": "3000000000000000000000",
+        "externalLiabilities": "0",
+        "netAssets": "3000000000000000000000",
+        "backingPerPot": "375000000000000",
+        "lines": [
+          {
+            "symbol": "SPL",
+            "underlying": "spl",
+            "concentrationLimited": false,
+            "effectiveAmount": "200000000000000000000",
+            "multiplierApplied": true,
+            "grossValue": "2000000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "2000000000000000000000"
+          },
+          {
+            "symbol": "INC",
+            "underlying": "inc",
+            "concentrationLimited": false,
+            "effectiveAmount": "100000000000000000000",
+            "multiplierApplied": false,
+            "grossValue": "1000000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "1000000000000000000000"
+          }
+        ],
+        "excludedLines": [],
+        "concentration": []
+      }
+    },
+    {
+      "id": "N06",
+      "note": "one instrument in two places shares one limit: 60% of the book in 'big', capped at 30%",
+      "input": {
+        "chainId": 46630,
+        "epochId": 7,
+        "fromBlock": 1000,
+        "toBlock": 2000,
+        "asOf": 1800000000,
+        "policy": {
+          "minObservationSeconds": 2592000,
+          "perUnderlyingBps": 3000,
+          "maxHaircutBps": 5000
+        },
+        "excluded": {
+          "pot": "0x1111111111111111111111111111111111111111",
+          "play": "0x2222222222222222222222222222222222222222"
+        },
+        "completeSupply": "8000000000000000000000000",
+        "holdings": [
+          {
+            "asset": "0x9999999999999999999999999999999999999999",
+            "symbol": "BIG-A",
+            "decimals": 18,
+            "amount": "300000000000000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:BIG-A",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "big",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": true
+          },
+          {
+            "asset": "0xaaaa111111111111111111111111111111111111",
+            "symbol": "BIG-B",
+            "decimals": 18,
+            "amount": "300000000000000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:BIG-B",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "big",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": true
+          },
+          {
+            "asset": "0xbbbb111111111111111111111111111111111111",
+            "symbol": "REST",
+            "decimals": 18,
+            "amount": "400000000000000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:REST",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "rest",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": false
+          }
+        ],
+        "liabilities": []
+      },
+      "expected": {
+        "grossAssets": "1000000000000000000000",
+        "excludedValue": "0",
+        "haircutValue": "0",
+        "concentrationCut": "300000000000000000000",
+        "externalAssets": "700000000000000000000",
+        "externalLiabilities": "0",
+        "netAssets": "700000000000000000000",
+        "backingPerPot": "87500000000000",
+        "lines": [
+          {
+            "symbol": "BIG-A",
+            "underlying": "big",
+            "concentrationLimited": true,
+            "effectiveAmount": "300000000000000000000",
+            "multiplierApplied": false,
+            "grossValue": "300000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "300000000000000000000"
+          },
+          {
+            "symbol": "BIG-B",
+            "underlying": "big",
+            "concentrationLimited": true,
+            "effectiveAmount": "300000000000000000000",
+            "multiplierApplied": false,
+            "grossValue": "300000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "300000000000000000000"
+          },
+          {
+            "symbol": "REST",
+            "underlying": "rest",
+            "concentrationLimited": false,
+            "effectiveAmount": "400000000000000000000",
+            "multiplierApplied": false,
+            "grossValue": "400000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "400000000000000000000"
+          }
+        ],
+        "excludedLines": [],
+        "concentration": [
+          {
+            "underlying": "big",
+            "held": "600000000000000000000",
+            "cap": "300000000000000000000",
+            "cut": "300000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N07",
+      "note": "the same book as N06 held in one place instead of two: splitting evades nothing",
+      "input": {
+        "chainId": 46630,
+        "epochId": 7,
+        "fromBlock": 1000,
+        "toBlock": 2000,
+        "asOf": 1800000000,
+        "policy": {
+          "minObservationSeconds": 2592000,
+          "perUnderlyingBps": 3000,
+          "maxHaircutBps": 5000
+        },
+        "excluded": {
+          "pot": "0x1111111111111111111111111111111111111111",
+          "play": "0x2222222222222222222222222222222222222222"
+        },
+        "completeSupply": "8000000000000000000000000",
+        "holdings": [
+          {
+            "asset": "0x9999999999999999999999999999999999999999",
+            "symbol": "BIG",
+            "decimals": 18,
+            "amount": "600000000000000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:BIG",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "big",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": true
+          },
+          {
+            "asset": "0xbbbb111111111111111111111111111111111111",
+            "symbol": "REST",
+            "decimals": 18,
+            "amount": "400000000000000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:REST",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "rest",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": false
+          }
+        ],
+        "liabilities": []
+      },
+      "expected": {
+        "grossAssets": "1000000000000000000000",
+        "excludedValue": "0",
+        "haircutValue": "0",
+        "concentrationCut": "300000000000000000000",
+        "externalAssets": "700000000000000000000",
+        "externalLiabilities": "0",
+        "netAssets": "700000000000000000000",
+        "backingPerPot": "87500000000000",
+        "lines": [
+          {
+            "symbol": "BIG",
+            "underlying": "big",
+            "concentrationLimited": true,
+            "effectiveAmount": "600000000000000000000",
+            "multiplierApplied": false,
+            "grossValue": "600000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "600000000000000000000"
+          },
+          {
+            "symbol": "REST",
+            "underlying": "rest",
+            "concentrationLimited": false,
+            "effectiveAmount": "400000000000000000000",
+            "multiplierApplied": false,
+            "grossValue": "400000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "400000000000000000000"
+          }
+        ],
+        "excludedLines": [],
+        "concentration": [
+          {
+            "underlying": "big",
+            "held": "600000000000000000000",
+            "cap": "300000000000000000000",
+            "cut": "300000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N08",
+      "note": "two instruments both over the cap: each is cut against the same fixed base",
+      "input": {
+        "chainId": 46630,
+        "epochId": 7,
+        "fromBlock": 1000,
+        "toBlock": 2000,
+        "asOf": 1800000000,
+        "policy": {
+          "minObservationSeconds": 2592000,
+          "perUnderlyingBps": 3000,
+          "maxHaircutBps": 5000
+        },
+        "excluded": {
+          "pot": "0x1111111111111111111111111111111111111111",
+          "play": "0x2222222222222222222222222222222222222222"
+        },
+        "completeSupply": "8000000000000000000000000",
+        "holdings": [
+          {
+            "asset": "0x9999999999999999999999999999999999999999",
+            "symbol": "A",
+            "decimals": 18,
+            "amount": "400000000000000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:A",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "a",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": true
+          },
+          {
+            "asset": "0xaaaa111111111111111111111111111111111111",
+            "symbol": "B",
+            "decimals": 18,
+            "amount": "400000000000000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:B",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "b",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": true
+          },
+          {
+            "asset": "0xbbbb111111111111111111111111111111111111",
+            "symbol": "C",
+            "decimals": 18,
+            "amount": "200000000000000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:C",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "c",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": false
+          }
+        ],
+        "liabilities": []
+      },
+      "expected": {
+        "grossAssets": "1000000000000000000000",
+        "excludedValue": "0",
+        "haircutValue": "0",
+        "concentrationCut": "200000000000000000000",
+        "externalAssets": "800000000000000000000",
+        "externalLiabilities": "0",
+        "netAssets": "800000000000000000000",
+        "backingPerPot": "100000000000000",
+        "lines": [
+          {
+            "symbol": "A",
+            "underlying": "a",
+            "concentrationLimited": true,
+            "effectiveAmount": "400000000000000000000",
+            "multiplierApplied": false,
+            "grossValue": "400000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "400000000000000000000"
+          },
+          {
+            "symbol": "B",
+            "underlying": "b",
+            "concentrationLimited": true,
+            "effectiveAmount": "400000000000000000000",
+            "multiplierApplied": false,
+            "grossValue": "400000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "400000000000000000000"
+          },
+          {
+            "symbol": "C",
+            "underlying": "c",
+            "concentrationLimited": false,
+            "effectiveAmount": "200000000000000000000",
+            "multiplierApplied": false,
+            "grossValue": "200000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "200000000000000000000"
+          }
+        ],
+        "excludedLines": [],
+        "concentration": [
+          {
+            "underlying": "a",
+            "held": "400000000000000000000",
+            "cap": "300000000000000000000",
+            "cut": "100000000000000000000"
+          },
+          {
+            "underlying": "b",
+            "held": "400000000000000000000",
+            "cap": "300000000000000000000",
+            "cut": "100000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N09",
+      "note": "a liability is never haircut: it comes off the counted assets in full",
+      "input": {
+        "chainId": 46630,
+        "epochId": 7,
+        "fromBlock": 1000,
+        "toBlock": 2000,
+        "asOf": 1800000000,
+        "policy": {
+          "minObservationSeconds": 2592000,
+          "perUnderlyingBps": 3000,
+          "maxHaircutBps": 5000
+        },
+        "excluded": {
+          "pot": "0x1111111111111111111111111111111111111111",
+          "play": "0x2222222222222222222222222222222222222222"
+        },
+        "completeSupply": "8000000000000000000000000",
+        "holdings": [
+          {
+            "asset": "0x3333333333333333333333333333333333333333",
+            "symbol": "USD",
+            "decimals": 6,
+            "amount": "1000000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:USD",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "usd",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 1000,
+            "deliverable": true,
+            "concentrationLimited": false
+          }
+        ],
+        "liabilities": [
+          {
+            "label": "payable",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "decimals": 6,
+            "amount": "200000000000",
+            "priceScaled": "1000000000000000000"
+          }
+        ]
+      },
+      "expected": {
+        "grossAssets": "1000000000000000000000000",
+        "excludedValue": "0",
+        "haircutValue": "100000000000000000000000",
+        "concentrationCut": "0",
+        "externalAssets": "900000000000000000000000",
+        "externalLiabilities": "200000000000000000000000",
+        "netAssets": "700000000000000000000000",
+        "backingPerPot": "87500000000000000",
+        "lines": [
+          {
+            "symbol": "USD",
+            "underlying": "usd",
+            "concentrationLimited": false,
+            "effectiveAmount": "1000000000000",
+            "multiplierApplied": false,
+            "grossValue": "1000000000000000000000000",
+            "haircutValue": "100000000000000000000000",
+            "countedValue": "900000000000000000000000"
+          }
+        ],
+        "excludedLines": [],
+        "concentration": []
+      }
+    },
+    {
+      "id": "N10",
+      "note": "everything at once: a young price, an undeliverable asset, a split, haircuts and a concentration cut",
+      "input": {
+        "chainId": 46630,
+        "epochId": 7,
+        "fromBlock": 1000,
+        "toBlock": 2000,
+        "asOf": 1800000000,
+        "policy": {
+          "minObservationSeconds": 2592000,
+          "perUnderlyingBps": 3000,
+          "maxHaircutBps": 5000
+        },
+        "excluded": {
+          "pot": "0x1111111111111111111111111111111111111111",
+          "play": "0x2222222222222222222222222222222222222222"
+        },
+        "completeSupply": "8000000000000000000000000",
+        "holdings": [
+          {
+            "asset": "0x9999999999999999999999999999999999999999",
+            "symbol": "BIG-A",
+            "decimals": 18,
+            "amount": "300000000000000000000",
+            "priceScaled": "2000000000000000000",
+            "priceSource": "source:BIG-A",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "big",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 500,
+            "deliverable": true,
+            "concentrationLimited": true
+          },
+          {
+            "asset": "0xaaaa111111111111111111111111111111111111",
+            "symbol": "BIG-B",
+            "decimals": 18,
+            "amount": "200000000000000000000",
+            "priceScaled": "2000000000000000000",
+            "priceSource": "source:BIG-B",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "big",
+            "multiplierScaled": "1500000000000000000",
+            "priceIncludesMultiplier": false,
+            "haircutBps": 1000,
+            "deliverable": true,
+            "concentrationLimited": true
+          },
+          {
+            "asset": "0x3333333333333333333333333333333333333333",
+            "symbol": "USD",
+            "decimals": 6,
+            "amount": "1000000000",
+            "priceScaled": "1000000000000000000",
+            "priceSource": "source:USD",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "usd",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": false
+          },
+          {
+            "asset": "0x5555555555555555555555555555555555555555",
+            "symbol": "NEW",
+            "decimals": 18,
+            "amount": "50000000000000000000",
+            "priceScaled": "4000000000000000000",
+            "priceSource": "source:NEW",
+            "priceAt": 1800000000,
+            "observedSince": 1799136000,
+            "underlying": "new",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": true,
+            "concentrationLimited": false
+          },
+          {
+            "asset": "0x6666666666666666666666666666666666666666",
+            "symbol": "FRZ",
+            "decimals": 18,
+            "amount": "20000000000000000000",
+            "priceScaled": "9000000000000000000",
+            "priceSource": "source:FRZ",
+            "priceAt": 1800000000,
+            "observedSince": 1792224000,
+            "underlying": "frz",
+            "multiplierScaled": "1000000000000000000",
+            "priceIncludesMultiplier": true,
+            "haircutBps": 0,
+            "deliverable": false,
+            "concentrationLimited": false
+          }
+        ],
+        "liabilities": [
+          {
+            "label": "payable",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "decimals": 6,
+            "amount": "200000000",
+            "priceScaled": "1000000000000000000"
+          }
+        ]
+      },
+      "expected": {
+        "grossAssets": "2580000000000000000000",
+        "excludedValue": "380000000000000000000",
+        "haircutValue": "90000000000000000000",
+        "concentrationCut": "477000000000000000000",
+        "externalAssets": "1633000000000000000000",
+        "externalLiabilities": "200000000000000000000",
+        "netAssets": "1433000000000000000000",
+        "backingPerPot": "179125000000000",
+        "lines": [
+          {
+            "symbol": "BIG-A",
+            "underlying": "big",
+            "concentrationLimited": true,
+            "effectiveAmount": "300000000000000000000",
+            "multiplierApplied": false,
+            "grossValue": "600000000000000000000",
+            "haircutValue": "30000000000000000000",
+            "countedValue": "570000000000000000000"
+          },
+          {
+            "symbol": "BIG-B",
+            "underlying": "big",
+            "concentrationLimited": true,
+            "effectiveAmount": "300000000000000000000",
+            "multiplierApplied": true,
+            "grossValue": "600000000000000000000",
+            "haircutValue": "60000000000000000000",
+            "countedValue": "540000000000000000000"
+          },
+          {
+            "symbol": "USD",
+            "underlying": "usd",
+            "concentrationLimited": false,
+            "effectiveAmount": "1000000000",
+            "multiplierApplied": false,
+            "grossValue": "1000000000000000000000",
+            "haircutValue": "0",
+            "countedValue": "1000000000000000000000"
+          }
+        ],
+        "excludedLines": [
+          {
+            "symbol": "NEW",
+            "reason": "observation-window",
+            "grossValue": "200000000000000000000"
+          },
+          {
+            "symbol": "FRZ",
+            "reason": "undeliverable",
+            "grossValue": "180000000000000000000"
+          }
+        ],
+        "concentration": [
+          {
+            "underlying": "big",
+            "held": "1110000000000000000000",
+            "cap": "633000000000000000000",
+            "cut": "477000000000000000000"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "note": "Shared with x402/test/platform/PartnerDistribution.t.sol; regenerate by running this test with WRITE_VECTORS=1.",
+  "chainId": 46630,
+  "distributor": "0x00000000000000000000000000000000000d1521",
+  "rootId": 1,
+  "root": "0x2c29f1a50fbaa532183e842e9104102b9ecb4ea0d455726e0cc790624de0e0e6",
+  "leafCount": 12,
+  "lineCount": 2,
+  "lines": [
+    {
+      "asset": "0x0000000000000000000000000000000000000907",
+      "declaredTotal": "1000",
+      "leafTotal": "998",
+      "remainder": "2"
+    },
+    {
+      "asset": "0x0000000000000000000000000000000000000115",
+      "declaredTotal": "70",
+      "leafTotal": "70",
+      "remainder": "0"
+    }
+  ],
+  "allocations": [
+    {
+      "allocationId": 1,
+      "beneficiary": "0x00000000000000000000000000000000000a11ce",
+      "houseId": 1,
+      "asset": "0x0000000000000000000000000000000000000907",
+      "amount": "214",
+      "trancheId": 0,
+      "leaf": "0x63d9696b1a554c408f54d39a9d5f562afbeb0d7e4cc4a257696af82dc4d53429",
+      "proof": [
+        "0x2b4c21bed7b5599c3443885b99c32e96439d5d43028b2c409fe8b6827b1b17cb",
+        "0x49db709150a3738104d3fe7d5eff10dad17613dd27ad82ac6c7cd3012529ee8b",
+        "0x69f124c91c694ac0e9eb1fe9e7ee969617e0b76d3cc3a4857845eaa4e765afae",
+        "0x19fbfae5e96b7267edf2065b8890039aa9d8c70dd2253d0a80cf9163a47e00e9"
+      ]
+    },
+    {
+      "allocationId": 1,
+      "beneficiary": "0x00000000000000000000000000000000000a11ce",
+      "houseId": 1,
+      "asset": "0x0000000000000000000000000000000000000907",
+      "amount": "214",
+      "trancheId": 1,
+      "leaf": "0x2b4c21bed7b5599c3443885b99c32e96439d5d43028b2c409fe8b6827b1b17cb",
+      "proof": [
+        "0x63d9696b1a554c408f54d39a9d5f562afbeb0d7e4cc4a257696af82dc4d53429",
+        "0x49db709150a3738104d3fe7d5eff10dad17613dd27ad82ac6c7cd3012529ee8b",
+        "0x69f124c91c694ac0e9eb1fe9e7ee969617e0b76d3cc3a4857845eaa4e765afae",
+        "0x19fbfae5e96b7267edf2065b8890039aa9d8c70dd2253d0a80cf9163a47e00e9"
+      ]
+    },
+    {
+      "allocationId": 2,
+      "beneficiary": "0x0000000000000000000000000000000000000b0b",
+      "houseId": 2,
+      "asset": "0x0000000000000000000000000000000000000907",
+      "amount": "214",
+      "trancheId": 0,
+      "leaf": "0xaee42b5a3110709cd4c8b06dbe60b8da116d57116ae16e7a5b5b055b09e345ac",
+      "proof": [
+        "0x14cf3fbaefe27c111b7dca02362e46ca07d8ffd5ad83437cc7a67d8c4d343084",
+        "0xacfd57404d3a04f100f9a7f3dcc321e94fcda9274a6cc3fe9432c5758f8a56f8",
+        "0x69f124c91c694ac0e9eb1fe9e7ee969617e0b76d3cc3a4857845eaa4e765afae",
+        "0x19fbfae5e96b7267edf2065b8890039aa9d8c70dd2253d0a80cf9163a47e00e9"
+      ]
+    },
+    {
+      "allocationId": 2,
+      "beneficiary": "0x0000000000000000000000000000000000000b0b",
+      "houseId": 2,
+      "asset": "0x0000000000000000000000000000000000000907",
+      "amount": "214",
+      "trancheId": 1,
+      "leaf": "0x14cf3fbaefe27c111b7dca02362e46ca07d8ffd5ad83437cc7a67d8c4d343084",
+      "proof": [
+        "0xaee42b5a3110709cd4c8b06dbe60b8da116d57116ae16e7a5b5b055b09e345ac",
+        "0xacfd57404d3a04f100f9a7f3dcc321e94fcda9274a6cc3fe9432c5758f8a56f8",
+        "0x69f124c91c694ac0e9eb1fe9e7ee969617e0b76d3cc3a4857845eaa4e765afae",
+        "0x19fbfae5e96b7267edf2065b8890039aa9d8c70dd2253d0a80cf9163a47e00e9"
+      ]
+    },
+    {
+      "allocationId": 3,
+      "beneficiary": "0x000000000000000000000000000000000000ca01",
+      "houseId": 3,
+      "asset": "0x0000000000000000000000000000000000000907",
+      "amount": "71",
+      "trancheId": 0,
+      "leaf": "0x550c16de9e8fbb49eb014cf1cfd9b88cfdf686880ab1932eddbe751ea34c2f82",
+      "proof": [
+        "0xe6fd5f1737066fb7fb6bb2065c8a2da76fdc72f1dd2c8cfbbf809c214391514e",
+        "0x232996c09e63112d211a73ea174cd6ce4b17b8adc12ce959c82a05aae9295e88",
+        "0x0fb78a8d6e70b11b7b096305fe85467e3979940f7adf10325ae5c8106bc6b925",
+        "0x19fbfae5e96b7267edf2065b8890039aa9d8c70dd2253d0a80cf9163a47e00e9"
+      ]
+    },
+    {
+      "allocationId": 3,
+      "beneficiary": "0x000000000000000000000000000000000000ca01",
+      "houseId": 3,
+      "asset": "0x0000000000000000000000000000000000000907",
+      "amount": "71",
+      "trancheId": 1,
+      "leaf": "0xe6fd5f1737066fb7fb6bb2065c8a2da76fdc72f1dd2c8cfbbf809c214391514e",
+      "proof": [
+        "0x550c16de9e8fbb49eb014cf1cfd9b88cfdf686880ab1932eddbe751ea34c2f82",
+        "0x232996c09e63112d211a73ea174cd6ce4b17b8adc12ce959c82a05aae9295e88",
+        "0x0fb78a8d6e70b11b7b096305fe85467e3979940f7adf10325ae5c8106bc6b925",
+        "0x19fbfae5e96b7267edf2065b8890039aa9d8c70dd2253d0a80cf9163a47e00e9"
+      ]
+    },
+    {
+      "allocationId": 4,
+      "beneficiary": "0x00000000000000000000000000000000000a11ce",
+      "houseId": 1,
+      "asset": "0x0000000000000000000000000000000000000115",
+      "amount": "15",
+      "trancheId": 0,
+      "leaf": "0x0a88f1f3a71556d407f963894631de673d3cb7339b28a7d1f04ea3c79b0ec5e6",
+      "proof": [
+        "0x04eb4f3796ad033472d59f0bffbaecbd95a35083f6f96552ef64851258ed0fe7",
+        "0x76c5b1d0f13e517323adc92ec2f4a069135d2512b02a039e856e66c9969809f3",
+        "0x0fb78a8d6e70b11b7b096305fe85467e3979940f7adf10325ae5c8106bc6b925",
+        "0x19fbfae5e96b7267edf2065b8890039aa9d8c70dd2253d0a80cf9163a47e00e9"
+      ]
+    },
+    {
+      "allocationId": 4,
+      "beneficiary": "0x00000000000000000000000000000000000a11ce",
+      "houseId": 1,
+      "asset": "0x0000000000000000000000000000000000000115",
+      "amount": "15",
+      "trancheId": 1,
+      "leaf": "0x04eb4f3796ad033472d59f0bffbaecbd95a35083f6f96552ef64851258ed0fe7",
+      "proof": [
+        "0x0a88f1f3a71556d407f963894631de673d3cb7339b28a7d1f04ea3c79b0ec5e6",
+        "0x76c5b1d0f13e517323adc92ec2f4a069135d2512b02a039e856e66c9969809f3",
+        "0x0fb78a8d6e70b11b7b096305fe85467e3979940f7adf10325ae5c8106bc6b925",
+        "0x19fbfae5e96b7267edf2065b8890039aa9d8c70dd2253d0a80cf9163a47e00e9"
+      ]
+    },
+    {
+      "allocationId": 5,
+      "beneficiary": "0x0000000000000000000000000000000000000b0b",
+      "houseId": 2,
+      "asset": "0x0000000000000000000000000000000000000115",
+      "amount": "15",
+      "trancheId": 0,
+      "leaf": "0xbd7015a656890e4c3a535ac9cd6ceb1bde164656e1b04532c5cd33e4c9065a6a",
+      "proof": [
+        "0xb5fb87425491a19dce722621e88d2ec62b6e0f60ab934427a3a79a8cc593b89c",
+        "0xd3528255d00af431d39b23e226b7dc5aa325de0af11798a5c523ed11e78930ee",
+        "0x82c4403dba2b3c80c749eed19ded9796527ca22fc03c1fd5e59c1a0304c63026"
+      ]
+    },
+    {
+      "allocationId": 5,
+      "beneficiary": "0x0000000000000000000000000000000000000b0b",
+      "houseId": 2,
+      "asset": "0x0000000000000000000000000000000000000115",
+      "amount": "15",
+      "trancheId": 1,
+      "leaf": "0xb5fb87425491a19dce722621e88d2ec62b6e0f60ab934427a3a79a8cc593b89c",
+      "proof": [
+        "0xbd7015a656890e4c3a535ac9cd6ceb1bde164656e1b04532c5cd33e4c9065a6a",
+        "0xd3528255d00af431d39b23e226b7dc5aa325de0af11798a5c523ed11e78930ee",
+        "0x82c4403dba2b3c80c749eed19ded9796527ca22fc03c1fd5e59c1a0304c63026"
+      ]
+    },
+    {
+      "allocationId": 6,
+      "beneficiary": "0x000000000000000000000000000000000000ca01",
+      "houseId": 3,
+      "asset": "0x0000000000000000000000000000000000000115",
+      "amount": "5",
+      "trancheId": 0,
+      "leaf": "0xac5cbfbc73d3fd2ad52627c013988212b086d775be701a1b87ea1c5f44d873f5",
+      "proof": [
+        "0x5a631bea35250e1e2309bc871b6b4f03e00dba30b2e368c5c3c079123efe86cb",
+        "0x13e03f978035baad86da5acd7db2a3dd3309ca95a2c0a7ac745213474194e432",
+        "0x82c4403dba2b3c80c749eed19ded9796527ca22fc03c1fd5e59c1a0304c63026"
+      ]
+    },
+    {
+      "allocationId": 6,
+      "beneficiary": "0x000000000000000000000000000000000000ca01",
+      "houseId": 3,
+      "asset": "0x0000000000000000000000000000000000000115",
+      "amount": "5",
+      "trancheId": 1,
+      "leaf": "0x5a631bea35250e1e2309bc871b6b4f03e00dba30b2e368c5c3c079123efe86cb",
+      "proof": [
+        "0xac5cbfbc73d3fd2ad52627c013988212b086d775be701a1b87ea1c5f44d873f5",
+        "0x13e03f978035baad86da5acd7db2a3dd3309ca95a2c0a7ac745213474194e432",
+        "0x82c4403dba2b3c80c749eed19ded9796527ca22fc03c1fd5e59c1a0304c63026"
+      ]
+    }
+  ]
+}

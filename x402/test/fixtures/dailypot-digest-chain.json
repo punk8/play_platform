@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "encoding": "keccak256(abi.encode(bytes32 prev, address buyer, uint256 first, uint256 count)); prev starts at 0x00",
+  "generator": "test/fixtures/dailypot-digest-chain.py (pure Python Keccak-f[1600], self-checked against keccak256(''))",
+  "purchases": [
+    {
+      "buyer": "0x00000000000000000000000000000000000a11ce",
+      "first": "1",
+      "count": "2",
+      "last": "2",
+      "digest": "0xffeac42cb3f9506f49fc2bd3cbf4a59c23784f0cc4bd1ef5c34eceb3120e7a8a"
+    },
+    {
+      "buyer": "0x0000000000000000000000000000000000000b0b",
+      "first": "3",
+      "count": "3",
+      "last": "5",
+      "digest": "0x74b105fc179620f2aa10253f4a6056037f04e310a1a045c6bc624ebbf50eb600"
+    },
+    {
+      "buyer": "0x00000000000000000000000000000000000a11ce",
+      "first": "6",
+      "count": "1",
+      "last": "6",
+      "digest": "0x8ff47e541e5341b83d0a947aaa6cebf2deb3312273a79cf45e2ab64898476aaa"
+    }
+  ],
+  "finalDigest": "0x8ff47e541e5341b83d0a947aaa6cebf2deb3312273a79cf45e2ab64898476aaa",
+  "totalTickets": "6"
+}

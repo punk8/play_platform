@@ -1,0 +1,377 @@
+/* Vault — the Playpot platform design system (direction 3, variant B "Rail", chosen 2026-09-20).
+   Tokens, base, components, chart chrome and the rail layout shared by the platform pages. Base element rules
+   are scoped to .vault so the Rollpot product page keeps its own face inside the platform's frame. */
+
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/playpot/fonts/ibm-plex-sans-400.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/playpot/fonts/ibm-plex-sans-500.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/playpot/fonts/ibm-plex-sans-600.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/playpot/fonts/ibm-plex-mono-400.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('/playpot/fonts/ibm-plex-mono-500.woff2') format('woff2')}
+
+.vault{
+  --bg:#0e100e;--bg-2:#121513;--panel:#151816;--panel-2:#1b1f1c;--panel-3:#20251f;
+  --line:#242925;--line-2:#333a35;--line-3:#46504a;
+  --text:#edefe6;--text-2:#a9ad9f;--text-3:#7c8177;--text-4:#5d625a;
+  --lime:#c9ed25;--lime-2:#a6c41c;--lime-wash:rgba(201,237,37,.10);
+  --error:#e6836f;
+  --viz-grid:#242925;--viz-axis:#333a35;--viz-text:#858a7f;--viz-track:#2a2f2b;--viz-history:#6b7166;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --r-1:3px;--r-2:4px;--r-3:6px;
+  background:var(--bg);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;color-scheme:dark;
+}
+.vault *{box-sizing:border-box}
+/* Element resets carry no class weight (:where), so an app page inside the frame keeps its own button and link styles. */
+:where(.vault) a{color:inherit;text-decoration:none}
+:where(.vault) h1,:where(.vault) h2,:where(.vault) h3,:where(.vault) h4,:where(.vault) p,:where(.vault) figure{margin:0}
+:where(.vault) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:where(.vault) button:disabled{cursor:not-allowed}
+:where(.vault) :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:2px}
+.vault [hidden]{display:none!important}
+.vault .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.vault .skip{position:fixed;z-index:100;top:10px;left:10px;padding:12px 18px;background:var(--lime);color:var(--bg);border-radius:var(--r-2);transform:translateY(-200%);font-weight:600}
+.vault .skip:focus{transform:none}
+
+/* Type */
+.lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:400}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.fig{font-family:var(--mono);font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.fig small{font-size:.45em;color:var(--text-3);letter-spacing:0;margin-left:.2em;font-weight:400}
+.fig-l{font-size:26px}.fig-m{font-size:20px}
+.t-micro{font-size:12.5px;line-height:1.45;color:var(--text-3)}
+.foot{font-size:13px;color:var(--text-3);line-height:1.5;margin-top:14px;max-width:760px}
+.empty{font-size:14px;color:var(--text-3);padding:14px 0}
+
+/* Icons */
+.ic{width:16px;height:16px;flex:none;vertical-align:-3px}
+.ic.md{width:20px;height:20px}.ic.lg{width:24px;height:24px}
+
+/* Signals */
+.dot{width:7px;height:7px;border-radius:50%;background:var(--text-4);display:inline-block;flex:none}
+.dot.live{background:var(--lime);box-shadow:0 0 0 3px var(--lime-wash);animation:vault-breathe 2.4s ease-in-out infinite}
+.dot.done{background:var(--text-2)}.dot.off{background:var(--line-3)}.dot.error{background:var(--error)}
+@keyframes vault-breathe{50%{opacity:.45}}
+.chip{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);white-space:nowrap}
+.pb .chip{white-space:normal;max-width:100%;flex-wrap:wrap;row-gap:4px}
+.chip.boxed{border:1px solid var(--line-3);border-radius:var(--r-1);padding:8px 12px;color:var(--text)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--line-2);border-radius:var(--r-1);color:var(--text-2);white-space:nowrap;line-height:1.2}
+.tag.lime{border-color:var(--lime);color:var(--lime)}
+.tag.fill{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.tag.muted{color:var(--text-3);border-color:var(--line)}
+.tag.error{border-color:var(--error);color:var(--error)}
+.st{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);white-space:nowrap}
+
+/* Buttons: one primary per view */
+.vault .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:44px;padding:0 18px;border-radius:var(--r-2);background:var(--lime);color:var(--bg);font-weight:600;font-size:14px;border:1px solid var(--lime);white-space:nowrap;transition:background .15s,transform .15s}
+.vault .btn:hover:not(:disabled){background:#d7f453;transform:translateY(-1px)}
+.vault .btn.ghost{background:transparent;color:var(--text);border-color:var(--line-3)}
+.vault .btn.ghost:hover:not(:disabled){background:var(--panel-2);border-color:var(--text-3)}
+.vault .btn.sm{height:36px;padding:0 14px;font-size:13px;gap:8px}
+.wallet-ctl .ph-only{display:none}
+.vault .btn:disabled{background:transparent;border:1px dashed var(--line-3);color:var(--text-3);cursor:not-allowed;transform:none;opacity:1}
+.vault .btn .ic{width:15px;height:15px}
+.spinner{width:14px;height:14px;border:2px solid var(--line-3);border-top-color:var(--text);border-radius:50%;animation:vault-spin 1s linear infinite;flex:none}
+@keyframes vault-spin{to{transform:rotate(360deg)}}
+
+/* Rail layout */
+.shell{display:grid;grid-template-columns:88px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;background:var(--bg-2);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:12px 0 14px;z-index:6;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.rail .logo{display:grid;place-items:center;height:56px;margin-bottom:10px}
+.rail .logo img{width:34px;height:35px}
+.rail a.item{display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 0 11px;color:var(--text-3);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;position:relative}
+.rail a.item .ic{width:20px;height:20px}
+.rail a.item:hover{color:var(--text)}
+.rail a.item.active{color:var(--text)}
+.rail a.item.active:before{content:'';position:absolute;left:0;top:10px;bottom:8px;width:2px;background:var(--lime)}
+.rail a.item.active .ic{color:var(--lime)}
+.rail .spacer{flex:1}
+.rail .apps{margin:8px 0 0;padding-top:12px;display:flex;flex-direction:column;align-items:stretch;gap:4px;position:relative}
+.rail .apps:before{content:'';position:absolute;left:12px;right:12px;top:0;height:1px;background:var(--line)}
+.rail .group-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-4);text-align:center}
+/* The app entry sits in the rail like the pages do: the mark, the name, a lime bar when it is the current page. */
+.rail a.app{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0 9px;color:var(--text-3);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;text-align:center;position:relative}
+.rail a.app .tile{width:36px;height:36px;display:grid;place-items:center}
+.rail a.app .tile img{width:34px;height:34px;display:block;transition:transform .15s}
+.rail a.app .name{color:var(--text-2);font-weight:600}
+.rail a.app .sub{font-size:9px;letter-spacing:.1em;color:var(--text-4)}
+.rail a.app:hover .name{color:var(--text)}.rail a.app:hover .tile img{transform:translateY(-1px)}
+.rail a.app.active .name{color:var(--text)}
+.rail a.app.active:before{content:'';position:absolute;left:0;top:10px;bottom:8px;width:2px;background:var(--lime)}
+.rail .wallet-btn{margin:10px 12px 0;height:40px;border:1px solid var(--line-3);border-radius:var(--r-2);display:grid;place-items:center;color:var(--text-2);position:relative;flex:none}
+.rail .wallet-btn .dot{position:absolute;right:7px;top:7px}
+.rail .wallet-btn:hover{color:var(--text);border-color:var(--text-3)}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 40px}
+.topbar .title{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;min-width:0}
+.topbar .title img{height:22px;width:auto;display:block}
+.topbar .title .lbl{padding-left:14px;border-left:1px solid var(--line-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .title .lbl b{color:var(--text-2);font-weight:500}
+.topbar .right{display:flex;align-items:center;gap:14px;flex:none}
+.vault .menu-btn{display:none;width:40px;height:40px;border:1px solid var(--line-3);border-radius:var(--r-2);color:var(--text-2);place-items:center;flex:none;background:transparent}
+.vault .menu-btn:hover{color:var(--text);border-color:var(--text-3)}
+/* The phone navigation sheet */
+.drawer{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.drawer-head img{display:block;height:22px;width:auto}
+.drawer-nav{padding:6px 16px 32px}
+.drawer .group-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-4);padding:20px 4px 6px}
+.drawer .nav-item{display:flex;align-items:center;gap:14px;padding:15px 4px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500;color:var(--text-2)}
+.drawer .nav-item .ic{color:var(--text-3)}
+.drawer .nav-item.active{color:var(--text)}.drawer .nav-item.active .ic{color:var(--lime)}
+.drawer .nav-item .now{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.drawer .nav-app{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);color:var(--text)}
+.drawer .nav-app .tile{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.drawer .nav-app .tile img{width:40px;height:40px;display:block}
+.drawer .nav-app .text{min-width:0}.drawer .nav-app b{display:block;font-size:16px;font-weight:600}
+.drawer .nav-app small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-top:3px}
+.drawer .nav-app .go{margin-left:auto;color:var(--text-3);flex:none}
+.drawer .nav-app.active b{color:var(--lime)}
+
+.content{padding:28px 40px 56px;max-width:1400px;width:100%;margin:0 auto}
+/* The page header is a working row: name, one muted line at most, the page's facts on the right. */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding:6px 0 18px;margin-bottom:4px}
+.page-head h1{font-size:24px;line-height:1.15;letter-spacing:-.02em;font-weight:600}
+.page-head p{font-size:14px;line-height:1.45;color:var(--text-3);margin-top:5px}
+.page-head .facts{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;min-width:0}
+.page-head .fact{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);white-space:nowrap}
+.page-head .clock{display:flex;align-items:center;gap:12px}
+.page-head .clock .ring{width:44px;height:44px;display:block}
+.page-head .clock .l1{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.page-head .clock .l2{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--text);margin-top:3px;white-space:nowrap}
+.page-head .clock .l2 small{color:var(--text-3);font-size:11px;font-weight:400;margin-left:8px}
+.row{display:grid;gap:14px;margin-top:14px}
+.row.c1{grid-template-columns:1fr}
+.row.c2{grid-template-columns:1fr 1fr}
+.row.c3{grid-template-columns:repeat(3,1fr)}
+.row.c4{grid-template-columns:repeat(4,1fr)}
+.row.c21{grid-template-columns:2fr 1fr}
+
+/* Panels, console, stats */
+.panel{background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r-3);min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:12px 18px;border-bottom:1px solid var(--line-2)}
+.ph h2{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;min-width:0}
+.ph h2 .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--text-3);font-weight:400}
+.ph h2 .ic{color:var(--text-3)}
+.ph .more{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);max-width:100%}
+.ph .more:hover{color:var(--lime)}
+.pb{padding:16px 18px 18px}
+.pb>p.lead{font-size:13.5px;color:var(--text-2);margin-bottom:14px;max-width:760px}
+.console .head{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line-2);background:var(--panel-2);border-radius:var(--r-3) var(--r-3) 0 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.console .head b{color:var(--text-3);font-weight:400;display:inline-flex;align-items:center;gap:8px}
+.console .grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.console .cell{padding:20px 22px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.console .cell:nth-child(3n){border-right:0}
+.console .cell:nth-last-child(-n+3){border-bottom:0}
+.console .v{font-family:var(--mono);font-size:30px;font-weight:500;letter-spacing:-.02em;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.console .v small{font-size:13px;color:var(--text-3);letter-spacing:0;margin-left:6px;font-weight:400}
+.console .n{font-size:12.5px;color:var(--text-3);margin-top:8px;line-height:1.45}
+.kv{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;color:var(--text-3);margin-top:8px}
+.kv b{color:var(--text-2);font-weight:500;text-align:right}
+.stat{background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r-3);padding:14px 16px 16px;min-width:0}
+.stat .v{font-family:var(--mono);font-size:22px;font-weight:500;letter-spacing:-.02em;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v small{font-size:12px;color:var(--text-3);letter-spacing:0;margin-left:5px;font-weight:400}
+.stat .n{font-size:12.5px;color:var(--text-3);margin-top:8px;line-height:1.45}
+.meter{height:4px;background:var(--viz-track);position:relative;border-radius:2px;overflow:hidden;margin-top:14px}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--lime);border-radius:2px}
+.meter i.second{background:repeating-linear-gradient(135deg,var(--lime) 0 2px,transparent 2px 5px)}
+.meter.thick{height:8px;border-radius:3px}
+.meter.inline{margin:5px 0 0;width:120px}
+
+/* Tables */
+/* Positioned, so an absolutely placed child (a screen-reader-only header at the far right) is clipped with the table
+   instead of widening the page. */
+.tbl-wrap{overflow-x:auto;width:100%;position:relative}
+/* Sideways scrollers show a light edge on the side that has more: the panel-coloured covers ride with the content and hide it at the ends. A dark shadow was invisible on the dark panels, so a table cut by a half-width panel read as truncated. */
+.tbl-wrap,.viz-scroll{background:linear-gradient(90deg,var(--panel) 40%,rgba(21,24,22,0)) left/40px 100% no-repeat local,linear-gradient(270deg,var(--panel) 40%,rgba(21,24,22,0)) right/40px 100% no-repeat local,linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,0)) left/26px 100% no-repeat scroll,linear-gradient(270deg,rgba(255,255,255,.16),rgba(255,255,255,0)) right/26px 100% no-repeat scroll}
+
+table.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);text-align:left;padding:0 18px 9px 0;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.tbl th.num{text-align:right}
+.tbl td{padding:11px 18px 11px 0;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:top;white-space:nowrap}
+.tbl td:last-child,.tbl th:last-child{padding-right:0}
+.tbl td.num{font-size:13px}
+.tbl td.name{font-weight:500}
+.tbl td.wrap{white-space:normal;min-width:220px}
+.tbl td.mono{font-family:var(--mono);font-size:12.5px}
+.tbl small{display:block;font-size:12px;color:var(--text-3);font-weight:400;margin-top:2px;white-space:nowrap}
+.tbl .muted{color:var(--text-3)}
+.tbl tr.total td{border-bottom:0;border-top:1px solid var(--line-2);font-weight:500;color:var(--text)}
+.tbl tbody tr:hover td{background:rgba(255,255,255,.015)}
+.tbl td.act{text-align:right}
+
+/* Notices, states */
+.notice{border:1px solid var(--line-2);border-radius:var(--r-3);padding:18px 20px;background:var(--panel);max-width:760px}
+.notice .lbl{color:var(--lime-2)}
+.notice p{margin-top:8px;color:var(--text-2);font-size:14px}
+.notice.error{border-color:var(--error)}.notice.error .lbl{color:var(--error)}
+.status-line{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text-2);min-height:22px;margin-top:14px}
+.status-line.error{color:var(--error)}
+.status-line a{text-decoration:underline;text-decoration-color:var(--line-3)}
+.sources{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.disclosures{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.disclosures .d{border-top:1px solid var(--line-2);padding-top:14px;font-size:13.5px;line-height:1.5;color:var(--text-2)}
+.disclosures .d .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--text-3);display:block;margin-bottom:8px}
+
+/* Tabs, wallet, fields, dialog */
+.tabs{display:inline-flex;gap:4px;border:1px solid var(--line-2);border-radius:var(--r-3);padding:4px;background:var(--bg-2);max-width:100%;overflow-x:auto}
+.tabs button{padding:9px 16px;border-radius:var(--r-2);font-size:13.5px;font-weight:500;color:var(--text-3);white-space:nowrap}
+.tabs button:hover{color:var(--text)}
+.tabs button.active{background:var(--panel-3);color:var(--text)}
+.wallet{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--text);border:1px solid var(--line-2);border-radius:var(--r-2);padding:9px 14px;background:var(--panel)}
+.wallet-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.field{display:grid;gap:6px}
+.field label{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.input{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border:1px solid var(--line-3);border-radius:var(--r-2);background:var(--bg-2);color:var(--text);font-family:var(--mono);font-size:14px}
+.input .unit{color:var(--text-3);margin-left:auto;font-size:12px;letter-spacing:.06em}
+.stepper{display:inline-flex;border:1px solid var(--line-3);border-radius:var(--r-2);overflow:hidden;background:var(--bg-2)}
+.stepper button{width:44px;height:44px;display:grid;place-items:center;color:var(--text-2);border-right:1px solid var(--line-3)}
+.stepper button:last-child{border-right:0;border-left:1px solid var(--line-3)}
+.stepper .val{min-width:72px;display:grid;place-items:center;font-family:var(--mono);font-size:15px;font-weight:500}
+.field .help{font-size:12.5px;color:var(--text-3)}
+
+/* Charter card */
+.charter{position:relative;background:var(--panel);border:1px solid var(--line-2);border-top:2px solid var(--lime);border-radius:var(--r-3);padding:18px 18px 16px 54px;overflow:hidden}
+.charter .stub{position:absolute;left:0;top:0;bottom:0;width:38px;border-right:1px dashed var(--line-3);background:var(--panel-2)}
+.charter .stub span{position:absolute;left:50%;top:22px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--lime)}
+.charter h4{font-size:19px;font-weight:600;letter-spacing:-.025em;line-height:1.05;margin-top:10px}
+.charter h4 small{display:block;font-size:12.5px;font-weight:400;color:var(--text-3);letter-spacing:0;margin-top:6px}
+.charter .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.charter .grid .v{font-family:var(--mono);font-size:14px;font-weight:500;margin-top:4px;white-space:nowrap}
+
+/* Terms */
+.terms .r{display:grid;grid-template-columns:1fr auto 60px;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:baseline}
+.terms .r:last-child{border:0}
+.defs .r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.defs .r:last-child{border:0}
+.vault .pb input:not([type=checkbox]):not([type=radio]),.vault .pb select{height:44px;padding:0 12px;border:1px solid var(--line-3);border-radius:var(--r-2);background:var(--bg-2);color:var(--text);font:15px var(--mono);max-width:100%}
+.vault .form-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:12px}
+.defs .r span:first-child{font-weight:500;color:var(--text)}
+.defs .r .v{color:var(--text-2)}
+.legend{font-family:var(--mono);font-size:11px;letter-spacing:.02em;line-height:1.7;color:var(--text-3);margin:-4px 0 14px}
+.legend b{color:var(--text-2);font-weight:500}
+.terms .v{font-family:var(--mono);font-size:12.5px;font-weight:500;text-align:right;white-space:nowrap}
+.terms .s{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);text-align:right}
+.terms .s.f{color:var(--lime-2)}
+
+/* Feature (the first dApp) */
+.feature{display:grid;grid-template-columns:1fr 1fr}
+.feature .text{padding:18px}
+.feature h3{font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.05;margin-top:12px}
+.feature h3 span{color:var(--lime)}
+.feature p{font-size:13.5px;line-height:1.5;color:var(--text-2);margin-top:10px}
+.feature .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:14px;font-size:12.5px;color:var(--text-2);white-space:nowrap}
+.feature .facts div{display:flex;align-items:center;gap:8px}
+.feature .facts .ic{color:var(--text-3);width:14px;height:14px}
+.feature .cta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.feature .shot{position:relative;border-left:1px solid var(--line);background:var(--bg-2);min-height:280px}
+.feature .shot img{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:cover;object-position:0 0;border:1px solid var(--line-3);border-radius:4px}
+
+/* Distribution kinds */
+.kinds{display:grid;grid-template-columns:repeat(3,1fr)}
+.kind{padding:16px 18px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.kind:last-child{border-right:0}
+.kind h3{font-size:16px;font-weight:600;letter-spacing:-.015em;margin-top:12px;display:flex;align-items:center;gap:8px}
+.kind h3 .ic{color:var(--text-3)}
+.kind p{font-size:13px;line-height:1.5;color:var(--text-2);margin-top:8px;flex:1}
+.kind .act{margin-top:14px}
+
+/* Charts */
+.viz{display:block;width:100%;height:auto;overflow:visible}
+.viz-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;min-width:0;position:relative}
+.row>*{min-width:0}
+.viz-scroll .viz{min-width:100%}
+.viz .grid{stroke:var(--viz-grid);stroke-width:1}
+.viz .axis{stroke:var(--viz-axis);stroke-width:1}
+.viz .axis-text{fill:var(--viz-text);font-family:var(--mono);font-size:10.5px;letter-spacing:.04em}
+.viz .label{fill:var(--text-2);font-family:var(--mono);font-size:11px}
+.viz .label.strong{fill:var(--text);font-weight:500}
+.viz .bar{fill:var(--lime)}
+.viz .bar.partial{fill:var(--lime);opacity:.42}
+.viz .line{fill:none;stroke:var(--lime);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.viz .area{fill:var(--lime);opacity:.10}
+.viz .marker{fill:var(--lime);stroke:var(--panel);stroke-width:2}
+.viz .hit-dot{fill:transparent}
+.viz .step{fill:none;stroke:var(--lime);stroke-width:2;stroke-linejoin:round}
+.ring .ring-track{fill:none;stroke:var(--viz-track);stroke-width:4}
+.ring .ring-fill{fill:none;stroke:var(--lime);stroke-width:4}
+.ring .label{fill:var(--text);font-family:var(--mono);font-weight:500}
+.viz-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--text-2)}
+.viz-legend span{display:inline-flex;align-items:center;gap:8px}
+.viz-legend i{display:inline-block;width:14px;height:8px;border-radius:2px;background:var(--lime)}
+.viz-legend i.track{background:var(--viz-track)}
+.viz-legend i.partial{background:var(--lime);opacity:.42}
+.viz-legend i.hatch{background:repeating-linear-gradient(135deg,var(--lime) 0 2px,transparent 2px 5px)}
+.viz-caption{font-size:12.5px;color:var(--text-3);margin-top:16px;line-height:1.45}
+.flow .node{fill:var(--panel-2);stroke:var(--line-2);stroke-width:1}
+.flow .node.live{stroke:var(--lime)}
+.flow .node.dim{stroke:var(--line);stroke-dasharray:3 3}
+.flow .node-title{fill:var(--text);font-family:var(--sans);font-size:13px;font-weight:600}
+.flow .node-sub{fill:var(--text-3);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.flow .edge-label{fill:var(--text-3);font-family:var(--mono);font-size:10px;letter-spacing:.06em}
+.flow .edge{fill:none;stroke:var(--line-3);stroke-width:1.5}
+.flow .edge.live{stroke:var(--lime);stroke-width:2}
+.flow .edge.dim{stroke:var(--line-2);stroke-dasharray:4 4}
+.flow .arrow{fill:var(--line-3)}
+.flow .arrow.live{fill:var(--lime)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-2);margin-top:14px}
+.step-c{padding:16px 18px 18px 0;border-right:1px solid var(--line)}
+.step-c+.step-c{padding-left:18px}
+.step-c:last-child{border-right:0}
+.step-c h3{font-size:14.5px;font-weight:600;letter-spacing:-.015em;margin-top:10px;display:flex;align-items:center;gap:8px}
+.step-c h3 .ic{color:var(--text-3)}
+.step-c p{font-size:13px;line-height:1.5;color:var(--text-2);margin-top:6px}
+.step-c .flow-l{margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime-2)}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line-2);background:var(--bg-2);color:var(--text-2);padding:44px 40px 0;margin-top:auto}
+.site-footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;max-width:1240px}
+.site-footer .brand{display:flex;align-items:center;gap:10px}
+.site-footer .brand img{display:block}
+.site-footer .line{font-size:18px;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--text);margin-top:18px;max-width:320px}
+.site-footer .line span{color:var(--lime)}
+.site-footer h4{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.site-footer ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:14px}
+.site-footer ul a:hover{color:var(--text)}
+.site-footer .base{border-top:1px solid var(--line);margin-top:40px;padding:16px 0 20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.site-footer .base b{color:var(--lime);font-weight:500}
+
+/* The Rollpot product inside the platform's frame: only the rail is shared; the page keeps its own face. */
+/* App pages inside the frame: the platform's top bar carries the app's mark; the app's own face sits between it and the platform footer. */
+.product-shell>.main>.cs{flex:1 0 auto}
+.topbar .app-brand{display:inline-flex;align-items:center;gap:10px;color:var(--text)}
+.topbar .app-brand img{width:30px;height:30px;display:block}
+.topbar .app-name{font-family:Playpot,var(--sans);font-weight:800;font-size:21px;letter-spacing:-.04em;line-height:1}
+.topbar .right .btn .dot{margin-right:2px}
+
+@media(prefers-reduced-motion:reduce){.dot.live{animation:none}.spinner{animation:none}.vault .btn{transition:none}}
+@media(max-width:1250px){.row.c2,.row.c21,.row.c3,.row.c4{grid-template-columns:1fr 1fr}.row.c2>.panel .row.c2,.row.c21>.panel .row.c2{grid-template-columns:1fr}.console .grid{grid-template-columns:1fr 1fr}.console .cell:nth-child(3n){border-right:1px solid var(--line)}.console .cell:nth-child(2n){border-right:0}.console .cell:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.console .cell:nth-last-child(-n+2){border-bottom:0}.feature{grid-template-columns:1fr}.disclosures{grid-template-columns:1fr 1fr}.site-footer .cols{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .rail{display:none}.vault .menu-btn{display:grid}
+  /* The wallet control is an icon on phones; the address shows as a live dot on it. */
+  .vault .topbar .wallet-ctl{width:40px;height:40px;padding:0;gap:0;position:relative}.topbar .wallet-ctl .btn-text{display:none}.topbar .wallet-ctl .ph-only{display:block}
+  .topbar .wallet-ctl.connected .dot{position:absolute;right:7px;top:7px;width:7px;height:7px}
+  .topbar{padding:0 12px 0 12px;min-height:52px;gap:12px}.topbar .title{flex:none;gap:12px}.topbar .title img{height:20px}.topbar .app-brand img{width:26px;height:26px}.topbar .app-name{font-size:19px}.topbar .title .lbl{display:none}.topbar .right{gap:10px;min-width:0}.topbar .right .chip,.topbar .right .tag{display:none}
+  .content{padding:20px 16px 40px}
+  .row.c2,.row.c21,.row.c3,.row.c4,.kinds,.steps,.disclosures{grid-template-columns:1fr}
+  .kind,.step-c,.steps .step-c+.step-c{border-right:0;padding-left:0}
+  .viz-scroll .viz{min-width:520px}.viz-scroll .flow{min-width:900px}
+  .feature .facts{grid-template-columns:1fr;white-space:normal}
+  .product-shell:has(.cs.has-sticky) .site-footer .base{padding-bottom:104px}
+  .page-head{padding:2px 0 14px}.page-head h1{font-size:21px}.page-head .fact{white-space:normal}.page-head .clock .l2{white-space:normal}
+  .console .grid{grid-template-columns:1fr}.console .cell{border-right:0!important;border-bottom:1px solid var(--line)!important}.console .cell:last-child{border-bottom:0!important}
+  .site-footer{padding:32px 16px 0}.site-footer .cols{grid-template-columns:1fr 1fr;gap:28px 20px}.site-footer .cols>div:first-child{grid-column:1/-1}.site-footer .base{flex-direction:column;gap:10px}
+  .console .cell{padding:16px 16px 18px}.console .v{font-size:26px}.stat{padding:12px 14px 14px}.stat .v{font-size:20px}
+  .tabs{display:flex;flex-wrap:wrap;overflow:visible}.tabs button{flex:1 1 auto}
+  .tag,.chip.boxed,.st{white-space:normal}.kv{flex-wrap:wrap}
+  .ph .more{white-space:normal}
+  .vault .pb input:not([type=checkbox]):not([type=radio]),.vault .pb select{font-size:16px}
+  .vault .btn{white-space:normal;height:auto;min-height:44px;padding-top:8px;padding-bottom:8px;text-align:center}.vault .btn.sm{min-height:40px}
+  .tbl td.wrap{min-width:180px}
+}
+@media(max-width:1100px){.viz-scroll .flow{min-width:900px}.row.c2.charts{grid-template-columns:1fr}.row.c2.charts .viz{max-width:720px}}
+@media(max-width:560px){.defs .r{grid-template-columns:1fr;gap:4px}}
+@media(max-width:360px){.topbar .app-name{display:none}.topbar{gap:8px}.topbar .right{gap:8px}}
+/* Short laptop windows: the rail tightens so the app tile and the wallet stay on screen (it scrolls, but shows no bar). */
+@media(min-width:901px) and (max-height:760px){.rail{padding:6px 0 8px}.rail .logo{height:46px;margin-bottom:4px}.rail a.item{padding:9px 0 8px;gap:5px}.rail a.app{padding:6px 0}.rail .apps{padding-top:8px}.rail .wallet-btn{margin-top:6px;height:36px}}

@@ -1,0 +1,282 @@
+[
+  {
+    "route": "/",
+    "broken": 0,
+    "client": 1425,
+    "scroll": 1425,
+    "title": "A little ticket.A big possibility.",
+    "width": 1440
+  },
+  {
+    "route": "/play",
+    "broken": 0,
+    "client": 1425,
+    "scroll": 1425,
+    "title": "Your nextpossibility.",
+    "width": 1440
+  },
+  {
+    "route": "/results",
+    "broken": 0,
+    "client": 1425,
+    "scroll": 1425,
+    "title": "A little ticket.A lucky moment.",
+    "width": 1440
+  },
+  {
+    "route": "/results/401",
+    "broken": 0,
+    "client": 1425,
+    "scroll": 1425,
+    "title": "One ticket.One lucky winner.",
+    "width": 1440
+  },
+  {
+    "route": "/leaderboard",
+    "broken": 0,
+    "client": 1425,
+    "scroll": 1425,
+    "title": "A little friendlycompetition.",
+    "width": 1440
+  },
+  {
+    "route": "/activity",
+    "broken": 0,
+    "client": 1425,
+    "scroll": 1425,
+    "title": "Every ticket.All in one place.",
+    "width": 1440
+  },
+  {
+    "route": "/how-it-works",
+    "broken": 0,
+    "client": 1425,
+    "scroll": 1425,
+    "title": "Simple to join.Easy to understand.",
+    "width": 1440
+  },
+  {
+    "route": "/",
+    "broken": 0,
+    "client": 1265,
+    "scroll": 1265,
+    "title": "A little ticket.A big possibility.",
+    "width": 1280
+  },
+  {
+    "route": "/play",
+    "broken": 0,
+    "client": 1265,
+    "scroll": 1265,
+    "title": "Your nextpossibility.",
+    "width": 1280
+  },
+  {
+    "route": "/results",
+    "broken": 0,
+    "client": 1265,
+    "scroll": 1265,
+    "title": "A little ticket.A lucky moment.",
+    "width": 1280
+  },
+  {
+    "route": "/results/401",
+    "broken": 0,
+    "client": 1265,
+    "scroll": 1265,
+    "title": "One ticket.One lucky winner.",
+    "width": 1280
+  },
+  {
+    "route": "/leaderboard",
+    "broken": 0,
+    "client": 1265,
+    "scroll": 1265,
+    "title": "A little friendlycompetition.",
+    "width": 1280
+  },
+  {
+    "route": "/activity",
+    "broken": 0,
+    "client": 1265,
+    "scroll": 1265,
+    "title": "Every ticket.All in one place.",
+    "width": 1280
+  },
+  {
+    "route": "/how-it-works",
+    "broken": 0,
+    "client": 1265,
+    "scroll": 1265,
+    "title": "Simple to join.Easy to understand.",
+    "width": 1280
+  },
+  {
+    "route": "/",
+    "broken": 0,
+    "client": 753,
+    "scroll": 753,
+    "title": "A little ticket.A big possibility.",
+    "width": 768
+  },
+  {
+    "route": "/play",
+    "broken": 0,
+    "client": 753,
+    "scroll": 753,
+    "title": "Your nextpossibility.",
+    "width": 768
+  },
+  {
+    "route": "/results",
+    "broken": 0,
+    "client": 753,
+    "scroll": 753,
+    "title": "A little ticket.A lucky moment.",
+    "width": 768
+  },
+  {
+    "route": "/results/401",
+    "broken": 0,
+    "client": 753,
+    "scroll": 753,
+    "title": "One ticket.One lucky winner.",
+    "width": 768
+  },
+  {
+    "route": "/leaderboard",
+    "broken": 0,
+    "client": 753,
+    "scroll": 753,
+    "title": "A little friendlycompetition.",
+    "width": 768
+  },
+  {
+    "route": "/activity",
+    "broken": 0,
+    "client": 753,
+    "scroll": 753,
+    "title": "Every ticket.All in one place.",
+    "width": 768
+  },
+  {
+    "route": "/how-it-works",
+    "broken": 0,
+    "client": 753,
+    "scroll": 753,
+    "title": "Simple to join.Easy to understand.",
+    "width": 768
+  },
+  {
+    "route": "/",
+    "broken": 0,
+    "client": 375,
+    "scroll": 375,
+    "title": "A little ticket.A big possibility.",
+    "width": 390
+  },
+  {
+    "route": "/play",
+    "broken": 0,
+    "client": 375,
+    "scroll": 375,
+    "title": "Your nextpossibility.",
+    "width": 390
+  },
+  {
+    "route": "/results",
+    "broken": 0,
+    "client": 375,
+    "scroll": 375,
+    "title": "A little ticket.A lucky moment.",
+    "width": 390
+  },
+  {
+    "route": "/results/401",
+    "broken": 0,
+    "client": 375,
+    "scroll": 375,
+    "title": "One ticket.One lucky winner.",
+    "width": 390
+  },
+  {
+    "route": "/leaderboard",
+    "broken": 0,
+    "client": 375,
+    "scroll": 375,
+    "title": "A little friendlycompetition.",
+    "width": 390
+  },
+  {
+    "route": "/activity",
+    "broken": 0,
+    "client": 375,
+    "scroll": 375,
+    "title": "Every ticket.All in one place.",
+    "width": 390
+  },
+  {
+    "route": "/how-it-works",
+    "broken": 0,
+    "client": 375,
+    "scroll": 375,
+    "title": "Simple to join.Easy to understand.",
+    "width": 390
+  },
+  {
+    "route": "/",
+    "broken": 0,
+    "client": 305,
+    "scroll": 307,
+    "title": "A little ticket.A big possibility.",
+    "width": 320
+  },
+  {
+    "route": "/play",
+    "broken": 0,
+    "client": 305,
+    "scroll": 307,
+    "title": "Your nextpossibility.",
+    "width": 320
+  },
+  {
+    "route": "/results",
+    "broken": 0,
+    "client": 305,
+    "scroll": 307,
+    "title": "A little ticket.A lucky moment.",
+    "width": 320
+  },
+  {
+    "route": "/results/401",
+    "broken": 0,
+    "client": 305,
+    "scroll": 307,
+    "title": "One ticket.One lucky winner.",
+    "width": 320
+  },
+  {
+    "route": "/leaderboard",
+    "broken": 0,
+    "client": 305,
+    "scroll": 307,
+    "title": "A little friendlycompetition.",
+    "width": 320
+  },
+  {
+    "route": "/activity",
+    "broken": 0,
+    "client": 305,
+    "scroll": 307,
+    "title": "Every ticket.All in one place.",
+    "width": 320
+  },
+  {
+    "route": "/how-it-works",
+    "broken": 0,
+    "client": 305,
+    "scroll": 307,
+    "title": "Simple to join.Easy to understand.",
+    "width": 320
+  }
+]

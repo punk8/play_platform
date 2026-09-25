@@ -1,0 +1,44 @@
+[
+  {
+    "route": "/",
+    "client": 305,
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/play",
+    "client": 305,
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/results",
+    "client": 305,
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/results/401",
+    "client": 305,
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/leaderboard",
+    "client": 305,
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/activity",
+    "client": 305,
+    "scroll": 305,
+    "width": 320
+  },
+  {
+    "route": "/how-it-works",
+    "client": 305,
+    "scroll": 305,
+    "width": 320
+  }
+]

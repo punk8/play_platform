@@ -1,0 +1,10 @@
+{
+  "note": "Shared with x402/test/platform/NAVRegistry.t.sol; regenerate by running this test with WRITE_VECTORS=1.",
+  "externalAssets": "2330000000000000000000000",
+  "externalLiabilities": "500000000000000000000000",
+  "netAssets": "1830000000000000000000000",
+  "completeSupply": "8000000000000000000000000",
+  "backingPerPot": "228750000000000000",
+  "inputsHash": "0x2b347a619436273530ba4bf287113aa2852f043268618f4b74a5734f1e2bd934",
+  "droppedLegCount": 1
+}

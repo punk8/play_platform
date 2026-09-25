@@ -1,0 +1,39 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+
+# Pinned so the bytecode that is tested, rehearsed, audited and deployed is one and the same (A02 follow-up).
+# solc 0.8.36 is the compiler every test, mutation, coverage run and testnet rehearsal used. `osaka` was checked on
+# Robinhood Chain mainnet (4663) and testnet (46630) on 2026-09-23: CLZ, MCOPY and TSTORE all execute there
+# (ArbOS reports 116). The optimizer stays off, as it has been for every run so far; turning it on is a new build
+# that must be re-tested and re-rehearsed, not a flag flipped on the way to mainnet.
+solc_version = "0.8.36"
+evm_version = "osaka"
+optimizer = false
+bytecode_hash = "ipfs"
+cbor_metadata = true
+# Off on purpose. Foundry 1.8 turns it on by default and then compiles some `new C(...)` in a test as a
+# `vm.deployCode` call. An expected revert on that call ends the whole test as a pass: in BB19 seven of eight
+# zero-address cases never ran, and in RR10 one guard and both assertions (found 2026-09-23 by a surviving mutation).
+# The deployed bytecode is the same either way: all 73 artifacts under src/ were compared.
+dynamic_test_linking = false
+
+# Read-only access to the shared random-ticket vector file used by both the TypeScript module
+# and the Solidity parity test. No copy is kept here, so the two cannot drift apart.
+fs_permissions = [
+  { access = "read", path = "../play402_FE/tests/random-ticket-mapper-vectors.json" },
+  { access = "read", path = "./test/fixtures/" },
+  { access = "read", path = "../play402_FE/tests/drand-round-vectors.json" },
+  { access = "read", path = "../play402_FE/tests/drand-draw-vectors.json" },
+  { access = "read", path = "../play402_FE/tests/playpot-v13-vectors.json" },
+  { access = "read", path = "../play402_FE/tests/distribution-engine-vectors.json" },
+  { access = "read", path = "../play402_FE/tests/nav-calculator-vectors.json" },
+]
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
+
+# The CI profile the workflow selects (FOUNDRY_PROFILE=ci): the same compiler settings, more fuzzing.
+[profile.ci]
+fuzz = { runs = 1024 }
+invariant = { runs = 64, depth = 64 }

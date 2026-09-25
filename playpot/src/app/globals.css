@@ -1,0 +1,7 @@
+html,body{margin:0;padding:0;background:#f6f1e8;color:#10110d}
+/* In-page links land below the sticky top bar (56px, 52px on phones), not under it. */
+html{scroll-padding-top:72px}
+/* The platform frame is dark: overscroll and the areas around it take its colour instead of the paper. */
+html:has(.vault.shell),html:has(.vault.shell) body{background:#0e100e}
+/* The wallet dialog in Playpot colours on every page (it used to load with the launch page only). */
+html [data-rk]{--rk-fonts-body:Playpot,Arial,sans-serif;--rk-colors-modalBackground:#faf7f0;--rk-colors-modalBorder:#c9c4b9;--rk-colors-modalText:#10110d;--rk-colors-modalTextSecondary:#76766f;--rk-colors-modalTextDim:#9a9b8f;--rk-colors-profileForeground:#f6f1e8;--rk-colors-generalBorder:#dcd8cc;--rk-colors-menuItemBackground:#eeebe0;--rk-colors-closeButton:#10110d;--rk-colors-closeButtonBackground:#eeebe0;--rk-colors-actionButtonBorder:#c9c4b9;--rk-colors-actionButtonSecondaryBackground:#eeebe0;--rk-colors-modalBackdrop:#171b12a3;--rk-colors-accentColor:#10110d;--rk-colors-accentColorForeground:#c9ed25;--rk-colors-connectButtonBackground:#10110d;--rk-colors-connectButtonText:#c9ed25;--rk-radii-modal:20px;--rk-radii-actionButton:12px;--rk-radii-menuButton:12px;--rk-radii-modalMobile:20px}

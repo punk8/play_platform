@@ -1,0 +1,2598 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "pol-engine-v2",
+  "generator": "test/fixtures/pol-engine-vectors.py (pure Python; no code shared with the TypeScript engine)",
+  "leafEncoding": "keccak256(bytes.concat(keccak256(abi.encode(uint256 chainId, address distributor, uint256 rootId, uint256 allocationId, address beneficiary, uint256 houseId, address asset, uint256 rawAmount, uint256 trancheId))))",
+  "nodeEncoding": "keccak256(min(a,b) || max(a,b)); leaf hashes sorted ascending; odd node promoted; single leaf is the root",
+  "snapshotHash": "keccak256(utf8(canonical JSON of the input: sorted keys, no whitespace))",
+  "addresses": {
+    "deployer": "0x000000000000000000000000000000000000d3b1",
+    "deployerNonce": 5,
+    "manager": "0x0301bf227d86d42ca8c9360aea06b89967904f19",
+    "distributor": "0x9b98b0750d71dbdbd651ca63eb989b020a249d58",
+    "asset": "0x0000000000000000000000000000000000000907"
+  },
+  "chainId": 46630,
+  "vectors": [
+    {
+      "id": "V1",
+      "title": "Dailypot epoch 1: market term binds, 20% affiliated cap, launch fill 200 POT, exact split",
+      "input": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 1,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "distributor": "0x9b98b0750d71dbdbd651ca63eb989b020a249d58",
+        "asset": "0x0000000000000000000000000000000000000907",
+        "nextRootId": 1,
+        "ledgerVersion": 7,
+        "scheduleId": 1,
+        "rightsVersion": "dailypot-user-rules-v1",
+        "eligibilityVersion": "pol-eligibility-v1",
+        "units": {
+          "potUnit": "1000000000000000000",
+          "stablecoinUnit": "1000000",
+          "priceScale": "1000000"
+        },
+        "price": {
+          "marketReferencePriceScaled": "10000",
+          "marketBlock": 1990,
+          "navScaled": "4000",
+          "navBlock": 1995,
+          "maxAgeBlocks": 100
+        },
+        "budget": {
+          "appBudgetAtoms": "1000000000000000000000",
+          "launchAppBudgetAtoms": "200000000000000000000",
+          "launchAppProtocolId": 1,
+          "marketCapBps": 5000,
+          "navCapBps": 2500,
+          "singleDappCapBps": 2500,
+          "affiliatedCapBps": 2000
+        },
+        "protocols": [
+          {
+            "protocolId": 1,
+            "label": "dailypot",
+            "affiliated": true,
+            "userShareBps": 7000,
+            "operator": "0x00000000000000000000000000000000000d0be1",
+            "contributions": [
+              {
+                "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "amountAtoms": "9000000"
+              },
+              {
+                "txHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+                "amountAtoms": "6000000"
+              }
+            ],
+            "history": [],
+            "participation": [
+              {
+                "roundId": 1,
+                "entries": [
+                  {
+                    "wallet": "0x00000000000000000000000000000000000a11ce",
+                    "eligibleAtoms": "40000000"
+                  },
+                  {
+                    "wallet": "0x0000000000000000000000000000000000000b0b",
+                    "eligibleAtoms": "30000000"
+                  }
+                ]
+              },
+              {
+                "roundId": 2,
+                "entries": [
+                  {
+                    "wallet": "0x000000000000000000000000000000000000ca01",
+                    "eligibleAtoms": "10000000"
+                  },
+                  {
+                    "wallet": "0x00000000000000000000000000000000000a11ce",
+                    "eligibleAtoms": "20000000"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 1,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "snapshotHash": "0x6da1f399dee8fa776df81ce8e92457b15e9165be3c4ed970830e8396083877b5",
+        "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+        "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+        "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+        "status": "computed",
+        "pauseReason": null,
+        "contributionAtoms": "15000000",
+        "effectivePriceScaled": "10000",
+        "marketTermAtoms": "750000000000000000000",
+        "navTermAtoms": "937500000000000000000",
+        "eAppAtoms": "750000000000000000000",
+        "bindingTerm": "market",
+        "weights": [
+          {
+            "protocolId": 1,
+            "contributionAtoms": "15000000",
+            "historyMeanAtoms": "15000000",
+            "weightAtoms": "15000000"
+          }
+        ],
+        "protocols": [
+          {
+            "protocolId": 1,
+            "rawShareAtoms": "750000000000000000000",
+            "effectiveCapBps": 2000,
+            "cappedRewardAtoms": "150000000000000000000",
+            "launchFillAtoms": "200000000000000000000"
+          }
+        ],
+        "retainedAtoms": "600000000000000000000",
+        "launchUnusedAtoms": "0",
+        "roots": [
+          {
+            "rootId": 1,
+            "protocolId": 1,
+            "bucket": "App",
+            "bucketIndex": 0,
+            "amountAtoms": "150000000000000000000",
+            "userPoolAtoms": "105000000000000000000",
+            "operatorShareAtoms": "45000000000000000000",
+            "splitDustAtoms": "0",
+            "userDustAtoms": "0",
+            "dustAtoms": "0",
+            "totalAtoms": "150000000000000000000",
+            "leafCount": 4,
+            "merkleRoot": "0x9f51c6471c4b81f97ebfb6816c8acea040eac0be3dfae9f2dc1aefb03ec7069b",
+            "assetTotalsHash": "0x718c734a2587902ef00144d632908262ecca40988dad1dae0945edcd87a5176d",
+            "leaves": [
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "31500000000000000000",
+                "allocationId": 0,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xc2dcb9338066e78e46ed71d5edb47058d51607ec6d971ca2d61178faf4b28e03",
+                "proof": [
+                  "0x64f8fe4a84f1e27628fe36751db19a4024cf26ed0ffb97c3ec6e5f26a3d5d156",
+                  "0xd41f44b42deb8b5877c6417acb325040e5b02018b745252adaaf75f82cdc1682"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000ca01",
+                "role": "user",
+                "rawAmountAtoms": "10500000000000000000",
+                "allocationId": 1,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x5761c18b4380b86b6b0184059862e4095bfd1be4b79a887e6c483d19a948d3d8",
+                "proof": [
+                  "0x0930df4a7560a526d77e1549ceb9bd7986c36d40cd740ea7f79899c1e51f35df",
+                  "0x92757ead9751364a729710719ca77502189e669eab786130f115bc8c0a0727ea"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "63000000000000000000",
+                "allocationId": 2,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x0930df4a7560a526d77e1549ceb9bd7986c36d40cd740ea7f79899c1e51f35df",
+                "proof": [
+                  "0x5761c18b4380b86b6b0184059862e4095bfd1be4b79a887e6c483d19a948d3d8",
+                  "0x92757ead9751364a729710719ca77502189e669eab786130f115bc8c0a0727ea"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "45000000000000000000",
+                "allocationId": 3,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x64f8fe4a84f1e27628fe36751db19a4024cf26ed0ffb97c3ec6e5f26a3d5d156",
+                "proof": [
+                  "0xc2dcb9338066e78e46ed71d5edb47058d51607ec6d971ca2d61178faf4b28e03",
+                  "0xd41f44b42deb8b5877c6417acb325040e5b02018b745252adaaf75f82cdc1682"
+                ]
+              }
+            ]
+          },
+          {
+            "rootId": 2,
+            "protocolId": 1,
+            "bucket": "LaunchApp",
+            "bucketIndex": 3,
+            "amountAtoms": "200000000000000000000",
+            "userPoolAtoms": "140000000000000000000",
+            "operatorShareAtoms": "60000000000000000000",
+            "splitDustAtoms": "0",
+            "userDustAtoms": "0",
+            "dustAtoms": "0",
+            "totalAtoms": "200000000000000000000",
+            "leafCount": 4,
+            "merkleRoot": "0xbf43c98d3f351311f138d0e09deea3fe8cadec71ca4161179cdfe586b49da4e8",
+            "assetTotalsHash": "0x0c9a4e09891252b35f52a19115b8c07851e30226d2594df6c0dffd808fd2c23e",
+            "leaves": [
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "42000000000000000000",
+                "allocationId": 0,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xcc660fbe8c1f43af9868030def296b9198fe018891fe3d5d89ba327456208a2d",
+                "proof": [
+                  "0xcd8cedc119a16995fdc35bd7482c5dfdfafe0e5a53fe1215482f4049802d7189",
+                  "0x297b67efc661137d737b55824c110821e684fa643ba8760f3c863a6fb1dd21fc"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000ca01",
+                "role": "user",
+                "rawAmountAtoms": "14000000000000000000",
+                "allocationId": 1,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xd71f5f76ad36618412ccec094c2cb4b30af4bb472702f03d554572168c6db088",
+                "proof": [
+                  "0xef9f83e33c1fbc9386ea0e985aaffa4167fa6e55988c6216994b537849a92f22",
+                  "0x4b40a6165a8bd0fee07e92195aedd80db43c76c5a918043195703a23e86444b1"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "84000000000000000000",
+                "allocationId": 2,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xef9f83e33c1fbc9386ea0e985aaffa4167fa6e55988c6216994b537849a92f22",
+                "proof": [
+                  "0xd71f5f76ad36618412ccec094c2cb4b30af4bb472702f03d554572168c6db088",
+                  "0x4b40a6165a8bd0fee07e92195aedd80db43c76c5a918043195703a23e86444b1"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "60000000000000000000",
+                "allocationId": 3,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xcd8cedc119a16995fdc35bd7482c5dfdfafe0e5a53fe1215482f4049802d7189",
+                "proof": [
+                  "0xcc660fbe8c1f43af9868030def296b9198fe018891fe3d5d89ba327456208a2d",
+                  "0x297b67efc661137d737b55824c110821e684fa643ba8760f3c863a6fb1dd21fc"
+                ]
+              }
+            ]
+          }
+        ],
+        "proposals": [
+          {
+            "rootId": 1,
+            "epochId": 1,
+            "protocolId": 1,
+            "bucket": 0,
+            "total": "150000000000000000000",
+            "leafCount": 4,
+            "merkleRoot": "0x9f51c6471c4b81f97ebfb6816c8acea040eac0be3dfae9f2dc1aefb03ec7069b",
+            "snapshotHash": "0x6da1f399dee8fa776df81ce8e92457b15e9165be3c4ed970830e8396083877b5",
+            "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+            "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+            "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+            "scheduleId": 1,
+            "expectedLedgerVersion": 7
+          },
+          {
+            "rootId": 2,
+            "epochId": 1,
+            "protocolId": 1,
+            "bucket": 3,
+            "total": "200000000000000000000",
+            "leafCount": 4,
+            "merkleRoot": "0xbf43c98d3f351311f138d0e09deea3fe8cadec71ca4161179cdfe586b49da4e8",
+            "snapshotHash": "0x6da1f399dee8fa776df81ce8e92457b15e9165be3c4ed970830e8396083877b5",
+            "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+            "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+            "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+            "scheduleId": 1,
+            "expectedLedgerVersion": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "V2",
+      "title": "Dailypot epoch 4 after the launch deadline: history mean, one App root",
+      "input": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 4,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "distributor": "0x9b98b0750d71dbdbd651ca63eb989b020a249d58",
+        "asset": "0x0000000000000000000000000000000000000907",
+        "nextRootId": 9,
+        "ledgerVersion": 7,
+        "scheduleId": 1,
+        "rightsVersion": "dailypot-user-rules-v1",
+        "eligibilityVersion": "pol-eligibility-v1",
+        "units": {
+          "potUnit": "1000000000000000000",
+          "stablecoinUnit": "1000000",
+          "priceScale": "1000000"
+        },
+        "price": {
+          "marketReferencePriceScaled": "10000",
+          "marketBlock": 1990,
+          "navScaled": "4000",
+          "navBlock": 1995,
+          "maxAgeBlocks": 100
+        },
+        "budget": {
+          "appBudgetAtoms": "1000000000000000000000",
+          "launchAppBudgetAtoms": "0",
+          "launchAppProtocolId": 1,
+          "marketCapBps": 5000,
+          "navCapBps": 2500,
+          "singleDappCapBps": 2500,
+          "affiliatedCapBps": 2000
+        },
+        "protocols": [
+          {
+            "protocolId": 1,
+            "label": "dailypot",
+            "affiliated": true,
+            "userShareBps": 7000,
+            "operator": "0x00000000000000000000000000000000000d0be1",
+            "contributions": [
+              {
+                "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "amountAtoms": "15000000"
+              }
+            ],
+            "history": [
+              {
+                "epochId": 1,
+                "contributionAtoms": "12000000"
+              },
+              {
+                "epochId": 2,
+                "contributionAtoms": "18000000"
+              },
+              {
+                "epochId": 3,
+                "contributionAtoms": "21000001"
+              }
+            ],
+            "participation": [
+              {
+                "roundId": 91,
+                "entries": [
+                  {
+                    "wallet": "0x00000000000000000000000000000000000a11ce",
+                    "eligibleAtoms": "60000000"
+                  },
+                  {
+                    "wallet": "0x0000000000000000000000000000000000000b0b",
+                    "eligibleAtoms": "40000000"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 4,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "snapshotHash": "0x3b29bf4f572f6ebe794894b7cfed071dfe96297bcb7801c381edbc7fa0ec4809",
+        "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+        "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+        "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+        "status": "computed",
+        "pauseReason": null,
+        "contributionAtoms": "15000000",
+        "effectivePriceScaled": "10000",
+        "marketTermAtoms": "750000000000000000000",
+        "navTermAtoms": "937500000000000000000",
+        "eAppAtoms": "750000000000000000000",
+        "bindingTerm": "market",
+        "weights": [
+          {
+            "protocolId": 1,
+            "contributionAtoms": "15000000",
+            "historyMeanAtoms": "17000000",
+            "weightAtoms": "15400000"
+          }
+        ],
+        "protocols": [
+          {
+            "protocolId": 1,
+            "rawShareAtoms": "750000000000000000000",
+            "effectiveCapBps": 2000,
+            "cappedRewardAtoms": "150000000000000000000",
+            "launchFillAtoms": "0"
+          }
+        ],
+        "retainedAtoms": "600000000000000000000",
+        "launchUnusedAtoms": "0",
+        "roots": [
+          {
+            "rootId": 9,
+            "protocolId": 1,
+            "bucket": "App",
+            "bucketIndex": 0,
+            "amountAtoms": "150000000000000000000",
+            "userPoolAtoms": "105000000000000000000",
+            "operatorShareAtoms": "45000000000000000000",
+            "splitDustAtoms": "0",
+            "userDustAtoms": "0",
+            "dustAtoms": "0",
+            "totalAtoms": "150000000000000000000",
+            "leafCount": 3,
+            "merkleRoot": "0xe815cf7392ec137f4a3de415ec05fb75589f1f32857f8f5d6b905c75db8a9507",
+            "assetTotalsHash": "0x718c734a2587902ef00144d632908262ecca40988dad1dae0945edcd87a5176d",
+            "leaves": [
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "42000000000000000000",
+                "allocationId": 0,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x258cd3dcaf392e069afd958f4bb7e0b0d914f54f8d1783c61bfea50d1b01389e",
+                "proof": [
+                  "0x98f81d34eccbdd45676848640d27db18c9de8464ec664e6e60afdb4fbdc5d2a6",
+                  "0xda25b92e55212f41d30e6902c14b590335dacf2076a72c252539154872e3f4ad"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "63000000000000000000",
+                "allocationId": 1,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x98f81d34eccbdd45676848640d27db18c9de8464ec664e6e60afdb4fbdc5d2a6",
+                "proof": [
+                  "0x258cd3dcaf392e069afd958f4bb7e0b0d914f54f8d1783c61bfea50d1b01389e",
+                  "0xda25b92e55212f41d30e6902c14b590335dacf2076a72c252539154872e3f4ad"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "45000000000000000000",
+                "allocationId": 2,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xda25b92e55212f41d30e6902c14b590335dacf2076a72c252539154872e3f4ad",
+                "proof": [
+                  "0x97d3acd1f13416ac6b5de6a92c41b2cc029f5dc160be93c2c477ece88365c8fc"
+                ]
+              }
+            ]
+          }
+        ],
+        "proposals": [
+          {
+            "rootId": 9,
+            "epochId": 4,
+            "protocolId": 1,
+            "bucket": 0,
+            "total": "150000000000000000000",
+            "leafCount": 3,
+            "merkleRoot": "0xe815cf7392ec137f4a3de415ec05fb75589f1f32857f8f5d6b905c75db8a9507",
+            "snapshotHash": "0x3b29bf4f572f6ebe794894b7cfed071dfe96297bcb7801c381edbc7fa0ec4809",
+            "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+            "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+            "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+            "scheduleId": 1,
+            "expectedLedgerVersion": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3",
+      "title": "Stale market price: paused, no division, no roots",
+      "input": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 2,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "distributor": "0x9b98b0750d71dbdbd651ca63eb989b020a249d58",
+        "asset": "0x0000000000000000000000000000000000000907",
+        "nextRootId": 3,
+        "ledgerVersion": 7,
+        "scheduleId": 1,
+        "rightsVersion": "dailypot-user-rules-v1",
+        "eligibilityVersion": "pol-eligibility-v1",
+        "units": {
+          "potUnit": "1000000000000000000",
+          "stablecoinUnit": "1000000",
+          "priceScale": "1000000"
+        },
+        "price": {
+          "marketReferencePriceScaled": "10000",
+          "marketBlock": 1800,
+          "navScaled": "4000",
+          "navBlock": 1995,
+          "maxAgeBlocks": 100
+        },
+        "budget": {
+          "appBudgetAtoms": "1000000000000000000000",
+          "launchAppBudgetAtoms": "200000000000000000000",
+          "launchAppProtocolId": 1,
+          "marketCapBps": 5000,
+          "navCapBps": 2500,
+          "singleDappCapBps": 2500,
+          "affiliatedCapBps": 2000
+        },
+        "protocols": [
+          {
+            "protocolId": 1,
+            "label": "dailypot",
+            "affiliated": true,
+            "userShareBps": 7000,
+            "operator": "0x00000000000000000000000000000000000d0be1",
+            "contributions": [
+              {
+                "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "amountAtoms": "15000000"
+              }
+            ],
+            "history": [],
+            "participation": [
+              {
+                "roundId": 5,
+                "entries": [
+                  {
+                    "wallet": "0x00000000000000000000000000000000000a11ce",
+                    "eligibleAtoms": "1000000"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 2,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "snapshotHash": "0x4fb3d2a637631f200a169e08d2406b887a9574ff31874e54a63eaba0f56cc2df",
+        "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+        "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+        "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+        "status": "paused",
+        "pauseReason": "market-price-stale",
+        "contributionAtoms": "15000000",
+        "effectivePriceScaled": null,
+        "marketTermAtoms": "0",
+        "navTermAtoms": "0",
+        "eAppAtoms": "0",
+        "bindingTerm": "paused",
+        "weights": [],
+        "protocols": [],
+        "retainedAtoms": "0",
+        "launchUnusedAtoms": "200000000000000000000",
+        "roots": [],
+        "proposals": []
+      }
+    },
+    {
+      "id": "V4",
+      "title": "Two dApps, budget binds, single and affiliated caps bind, three roots with dust",
+      "input": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 5,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "distributor": "0x9b98b0750d71dbdbd651ca63eb989b020a249d58",
+        "asset": "0x0000000000000000000000000000000000000907",
+        "nextRootId": 11,
+        "ledgerVersion": 7,
+        "scheduleId": 1,
+        "rightsVersion": "dailypot-user-rules-v1",
+        "eligibilityVersion": "pol-eligibility-v1",
+        "units": {
+          "potUnit": "1000000000000000000",
+          "stablecoinUnit": "1000000",
+          "priceScale": "1000000"
+        },
+        "price": {
+          "marketReferencePriceScaled": "10000",
+          "marketBlock": 1999,
+          "navScaled": "4000",
+          "navBlock": 1999,
+          "maxAgeBlocks": 100
+        },
+        "budget": {
+          "appBudgetAtoms": "1000000000000000000000",
+          "launchAppBudgetAtoms": "100000000000000000000",
+          "launchAppProtocolId": 1,
+          "marketCapBps": 5000,
+          "navCapBps": 2500,
+          "singleDappCapBps": 2500,
+          "affiliatedCapBps": 2000
+        },
+        "protocols": [
+          {
+            "protocolId": 2,
+            "label": "partner-dapp",
+            "affiliated": false,
+            "userShareBps": 5000,
+            "operator": "0x0000000000000000000000000000000000000942",
+            "contributions": [
+              {
+                "txHash": "0x3333333333333333333333333333333333333333333333333333333333333333",
+                "amountAtoms": "400000000"
+              }
+            ],
+            "history": [
+              {
+                "epochId": 4,
+                "contributionAtoms": "100000000"
+              }
+            ],
+            "participation": [
+              {
+                "roundId": 7,
+                "entries": [
+                  {
+                    "wallet": "0x000000000000000000000000000000000000da3e",
+                    "eligibleAtoms": "1"
+                  },
+                  {
+                    "wallet": "0x000000000000000000000000000000000000ca01",
+                    "eligibleAtoms": "2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "protocolId": 1,
+            "label": "dailypot",
+            "affiliated": true,
+            "userShareBps": 7000,
+            "operator": "0x00000000000000000000000000000000000d0be1",
+            "contributions": [
+              {
+                "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "amountAtoms": "600000000"
+              }
+            ],
+            "history": [
+              {
+                "epochId": 2,
+                "contributionAtoms": "500000000"
+              },
+              {
+                "epochId": 3,
+                "contributionAtoms": "700000000"
+              },
+              {
+                "epochId": 4,
+                "contributionAtoms": "600000000"
+              }
+            ],
+            "participation": [
+              {
+                "roundId": 120,
+                "entries": [
+                  {
+                    "wallet": "0x0000000000000000000000000000000000000b0b",
+                    "eligibleAtoms": "250000000"
+                  },
+                  {
+                    "wallet": "0x00000000000000000000000000000000000a11ce",
+                    "eligibleAtoms": "750000000"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 5,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "snapshotHash": "0x60801e9b60938bd8068691d1538f2cba3f4b59cfec9d32d00b3306c331ddd75b",
+        "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+        "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+        "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+        "status": "computed",
+        "pauseReason": null,
+        "contributionAtoms": "1000000000",
+        "effectivePriceScaled": "10000",
+        "marketTermAtoms": "50000000000000000000000",
+        "navTermAtoms": "62500000000000000000000",
+        "eAppAtoms": "1000000000000000000000",
+        "bindingTerm": "budget",
+        "weights": [
+          {
+            "protocolId": 1,
+            "contributionAtoms": "600000000",
+            "historyMeanAtoms": "600000000",
+            "weightAtoms": "600000000"
+          },
+          {
+            "protocolId": 2,
+            "contributionAtoms": "400000000",
+            "historyMeanAtoms": "100000000",
+            "weightAtoms": "340000000"
+          }
+        ],
+        "protocols": [
+          {
+            "protocolId": 1,
+            "rawShareAtoms": "638297872340425531914",
+            "effectiveCapBps": 2000,
+            "cappedRewardAtoms": "200000000000000000000",
+            "launchFillAtoms": "100000000000000000000"
+          },
+          {
+            "protocolId": 2,
+            "rawShareAtoms": "361702127659574468085",
+            "effectiveCapBps": 2500,
+            "cappedRewardAtoms": "250000000000000000000",
+            "launchFillAtoms": "0"
+          }
+        ],
+        "retainedAtoms": "550000000000000000000",
+        "launchUnusedAtoms": "0",
+        "roots": [
+          {
+            "rootId": 11,
+            "protocolId": 1,
+            "bucket": "App",
+            "bucketIndex": 0,
+            "amountAtoms": "200000000000000000000",
+            "userPoolAtoms": "140000000000000000000",
+            "operatorShareAtoms": "60000000000000000000",
+            "splitDustAtoms": "0",
+            "userDustAtoms": "0",
+            "dustAtoms": "0",
+            "totalAtoms": "200000000000000000000",
+            "leafCount": 3,
+            "merkleRoot": "0xb82bb5984cc4ddd7f2f5d89e6bcdbc46ba55ca277176a7cb8de1ee28554f8310",
+            "assetTotalsHash": "0x0c9a4e09891252b35f52a19115b8c07851e30226d2594df6c0dffd808fd2c23e",
+            "leaves": [
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "35000000000000000000",
+                "allocationId": 0,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xd1b515ae2c6792ba11c5f046931e580553fa627d67b8335a67ab5ff3f39890a2",
+                "proof": [
+                  "0x6b373921f8eda011ff0690ea10b53ca204d712bb328b15140f05df9d5a64d3b4",
+                  "0xd77621a2a71fa67c2fa76f352e3b6ed60ddc2c1495d3c9ac5f645ab0c40ecb82"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "105000000000000000000",
+                "allocationId": 1,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xd77621a2a71fa67c2fa76f352e3b6ed60ddc2c1495d3c9ac5f645ab0c40ecb82",
+                "proof": [
+                  "0x7c01786124886166e6bf2acec728c7fef400e7c60b772be6414af38fbea21a69"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "60000000000000000000",
+                "allocationId": 2,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x6b373921f8eda011ff0690ea10b53ca204d712bb328b15140f05df9d5a64d3b4",
+                "proof": [
+                  "0xd1b515ae2c6792ba11c5f046931e580553fa627d67b8335a67ab5ff3f39890a2",
+                  "0xd77621a2a71fa67c2fa76f352e3b6ed60ddc2c1495d3c9ac5f645ab0c40ecb82"
+                ]
+              }
+            ]
+          },
+          {
+            "rootId": 12,
+            "protocolId": 1,
+            "bucket": "LaunchApp",
+            "bucketIndex": 3,
+            "amountAtoms": "100000000000000000000",
+            "userPoolAtoms": "70000000000000000000",
+            "operatorShareAtoms": "30000000000000000000",
+            "splitDustAtoms": "0",
+            "userDustAtoms": "0",
+            "dustAtoms": "0",
+            "totalAtoms": "100000000000000000000",
+            "leafCount": 3,
+            "merkleRoot": "0x5dfa7313b3c0a7f2d0f21bd15ebf95d0e561bf6f9ef200c6c2d51cbe309211f1",
+            "assetTotalsHash": "0x3527bf164a6bc2cab7e8e68d075adfb19c3d490cc54aeb2b7690eeb70d030fe6",
+            "leaves": [
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "17500000000000000000",
+                "allocationId": 0,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x56a8f31424119e323c0e452aa6034496a0ad0baba7e8835806387210f4a11d82",
+                "proof": [
+                  "0x7350c3905e4468473fb6063d0db4fa75154fcfc2fe8398652a9259dfd6822a21",
+                  "0xff5ccfc5f281443a3eb0d44bb62afc37086e236049ef2b55abc17355215dccdb"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "52500000000000000000",
+                "allocationId": 1,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xff5ccfc5f281443a3eb0d44bb62afc37086e236049ef2b55abc17355215dccdb",
+                "proof": [
+                  "0x12e74a9dac4523f3394baae4ecbc31b8a259f4dc58ecd95a4e88337647c7c041"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "30000000000000000000",
+                "allocationId": 2,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x7350c3905e4468473fb6063d0db4fa75154fcfc2fe8398652a9259dfd6822a21",
+                "proof": [
+                  "0x56a8f31424119e323c0e452aa6034496a0ad0baba7e8835806387210f4a11d82",
+                  "0xff5ccfc5f281443a3eb0d44bb62afc37086e236049ef2b55abc17355215dccdb"
+                ]
+              }
+            ]
+          },
+          {
+            "rootId": 13,
+            "protocolId": 2,
+            "bucket": "App",
+            "bucketIndex": 0,
+            "amountAtoms": "250000000000000000000",
+            "userPoolAtoms": "125000000000000000000",
+            "operatorShareAtoms": "125000000000000000000",
+            "splitDustAtoms": "0",
+            "userDustAtoms": "1",
+            "dustAtoms": "1",
+            "totalAtoms": "249999999999999999999",
+            "leafCount": 3,
+            "merkleRoot": "0x25f9c910f62c35f888b04ccd2c7742f09cee0c8fad458fd1d740bc7d01242633",
+            "assetTotalsHash": "0x6e91ede8a9674d62b0dd4b8a46c25744fe8700206bd52042ee38d6ebed52cebb",
+            "leaves": [
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000942",
+                "role": "operator",
+                "rawAmountAtoms": "125000000000000000000",
+                "allocationId": 0,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x00247df0ec9b68f878e313d6d2a3f6bfcc78f13908569a6112f1ef68f71d69fc",
+                "proof": [
+                  "0x83c40acf036ed36f9db5cea51d8674c7b3b23e1edc00ba0f85d3f8454ecb287e",
+                  "0xf8745c62ab4b31a788757ff24541b0a090110894809e782e8d116385c38eaff3"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000ca01",
+                "role": "user",
+                "rawAmountAtoms": "83333333333333333333",
+                "allocationId": 1,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x83c40acf036ed36f9db5cea51d8674c7b3b23e1edc00ba0f85d3f8454ecb287e",
+                "proof": [
+                  "0x00247df0ec9b68f878e313d6d2a3f6bfcc78f13908569a6112f1ef68f71d69fc",
+                  "0xf8745c62ab4b31a788757ff24541b0a090110894809e782e8d116385c38eaff3"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000da3e",
+                "role": "user",
+                "rawAmountAtoms": "41666666666666666666",
+                "allocationId": 2,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xf8745c62ab4b31a788757ff24541b0a090110894809e782e8d116385c38eaff3",
+                "proof": [
+                  "0x7fd5d4bc9cc60a775662e50e09ffcfb7034d854ad2a12a7cc0538a393ffb7ced"
+                ]
+              }
+            ]
+          }
+        ],
+        "proposals": [
+          {
+            "rootId": 11,
+            "epochId": 5,
+            "protocolId": 1,
+            "bucket": 0,
+            "total": "200000000000000000000",
+            "leafCount": 3,
+            "merkleRoot": "0xb82bb5984cc4ddd7f2f5d89e6bcdbc46ba55ca277176a7cb8de1ee28554f8310",
+            "snapshotHash": "0x60801e9b60938bd8068691d1538f2cba3f4b59cfec9d32d00b3306c331ddd75b",
+            "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+            "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+            "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+            "scheduleId": 1,
+            "expectedLedgerVersion": 7
+          },
+          {
+            "rootId": 12,
+            "epochId": 5,
+            "protocolId": 1,
+            "bucket": 3,
+            "total": "100000000000000000000",
+            "leafCount": 3,
+            "merkleRoot": "0x5dfa7313b3c0a7f2d0f21bd15ebf95d0e561bf6f9ef200c6c2d51cbe309211f1",
+            "snapshotHash": "0x60801e9b60938bd8068691d1538f2cba3f4b59cfec9d32d00b3306c331ddd75b",
+            "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+            "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+            "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+            "scheduleId": 1,
+            "expectedLedgerVersion": 7
+          },
+          {
+            "rootId": 13,
+            "epochId": 5,
+            "protocolId": 2,
+            "bucket": 0,
+            "total": "249999999999999999999",
+            "leafCount": 3,
+            "merkleRoot": "0x25f9c910f62c35f888b04ccd2c7742f09cee0c8fad458fd1d740bc7d01242633",
+            "snapshotHash": "0x60801e9b60938bd8068691d1538f2cba3f4b59cfec9d32d00b3306c331ddd75b",
+            "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+            "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+            "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+            "scheduleId": 1,
+            "expectedLedgerVersion": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "V5",
+      "title": "Dust: split remainder, zero-share wallet without a leaf, operator equal to a user",
+      "input": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 3,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "distributor": "0x9b98b0750d71dbdbd651ca63eb989b020a249d58",
+        "asset": "0x0000000000000000000000000000000000000907",
+        "nextRootId": 5,
+        "ledgerVersion": 7,
+        "scheduleId": 1,
+        "rightsVersion": "dailypot-user-rules-v1",
+        "eligibilityVersion": "pol-eligibility-v1",
+        "units": {
+          "potUnit": "1000000000000000000",
+          "stablecoinUnit": "1000000",
+          "priceScale": "1000000"
+        },
+        "price": {
+          "marketReferencePriceScaled": "10007",
+          "marketBlock": 2000,
+          "navScaled": "4000",
+          "navBlock": 2000,
+          "maxAgeBlocks": 100
+        },
+        "budget": {
+          "appBudgetAtoms": "1000000000000000000000",
+          "launchAppBudgetAtoms": "0",
+          "launchAppProtocolId": 1,
+          "marketCapBps": 5000,
+          "navCapBps": 2500,
+          "singleDappCapBps": 2500,
+          "affiliatedCapBps": 2000
+        },
+        "protocols": [
+          {
+            "protocolId": 1,
+            "label": "dailypot",
+            "affiliated": true,
+            "userShareBps": 7000,
+            "operator": "0x00000000000000000000000000000000000a11ce",
+            "contributions": [
+              {
+                "txHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+                "amountAtoms": "100"
+              }
+            ],
+            "history": [
+              {
+                "epochId": 2,
+                "contributionAtoms": "7"
+              }
+            ],
+            "participation": [
+              {
+                "roundId": 30,
+                "entries": [
+                  {
+                    "wallet": "0x00000000000000000000000000000000000a11ce",
+                    "eligibleAtoms": "1000000000000000"
+                  },
+                  {
+                    "wallet": "0x0000000000000000000000000000000000000b0b",
+                    "eligibleAtoms": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 3,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "snapshotHash": "0x4ccc9d4a72f82b5276a880683d3a4bb98b889382b5658f0ae14eba12918f2c3e",
+        "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+        "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+        "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+        "status": "computed",
+        "pauseReason": null,
+        "contributionAtoms": "100",
+        "effectivePriceScaled": "10007",
+        "marketTermAtoms": "4996502448286199",
+        "navTermAtoms": "6250000000000000",
+        "eAppAtoms": "4996502448286199",
+        "bindingTerm": "market",
+        "weights": [
+          {
+            "protocolId": 1,
+            "contributionAtoms": "100",
+            "historyMeanAtoms": "7",
+            "weightAtoms": "81"
+          }
+        ],
+        "protocols": [
+          {
+            "protocolId": 1,
+            "rawShareAtoms": "4996502448286199",
+            "effectiveCapBps": 2000,
+            "cappedRewardAtoms": "999300489657239",
+            "launchFillAtoms": "0"
+          }
+        ],
+        "retainedAtoms": "3997201958628960",
+        "launchUnusedAtoms": "0",
+        "roots": [
+          {
+            "rootId": 5,
+            "protocolId": 1,
+            "bucket": "App",
+            "bucketIndex": 0,
+            "amountAtoms": "999300489657239",
+            "userPoolAtoms": "699510342760067",
+            "operatorShareAtoms": "299790146897171",
+            "splitDustAtoms": "1",
+            "userDustAtoms": "1",
+            "dustAtoms": "2",
+            "totalAtoms": "999300489657237",
+            "leafCount": 2,
+            "merkleRoot": "0x25a304e6280d668c102a7f991019cc3b4403870f4a94b60cb99a3340589bf254",
+            "assetTotalsHash": "0x398372d05e20d5865b011044e7706c4834f210596b3da02c2284ed982520582a",
+            "leaves": [
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "699510342760066",
+                "allocationId": 0,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x07b7e0e83f37bbc7dbcbea6dbf962c6d1085eeb605cbee1a713692a359ad01d9",
+                "proof": [
+                  "0xc3f90212392910a21202971e5d466073c91858fe36f8b978e7cb3db190431a9c"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "operator",
+                "rawAmountAtoms": "299790146897171",
+                "allocationId": 1,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xc3f90212392910a21202971e5d466073c91858fe36f8b978e7cb3db190431a9c",
+                "proof": [
+                  "0x07b7e0e83f37bbc7dbcbea6dbf962c6d1085eeb605cbee1a713692a359ad01d9"
+                ]
+              }
+            ]
+          }
+        ],
+        "proposals": [
+          {
+            "rootId": 5,
+            "epochId": 3,
+            "protocolId": 1,
+            "bucket": 0,
+            "total": "999300489657237",
+            "leafCount": 2,
+            "merkleRoot": "0x25a304e6280d668c102a7f991019cc3b4403870f4a94b60cb99a3340589bf254",
+            "snapshotHash": "0x4ccc9d4a72f82b5276a880683d3a4bb98b889382b5658f0ae14eba12918f2c3e",
+            "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+            "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+            "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+            "scheduleId": 1,
+            "expectedLedgerVersion": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "V6",
+      "title": "Zero contribution: computed, E_app zero, no roots",
+      "input": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 6,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "distributor": "0x9b98b0750d71dbdbd651ca63eb989b020a249d58",
+        "asset": "0x0000000000000000000000000000000000000907",
+        "nextRootId": 20,
+        "ledgerVersion": 7,
+        "scheduleId": 1,
+        "rightsVersion": "dailypot-user-rules-v1",
+        "eligibilityVersion": "pol-eligibility-v1",
+        "units": {
+          "potUnit": "1000000000000000000",
+          "stablecoinUnit": "1000000",
+          "priceScale": "1000000"
+        },
+        "price": {
+          "marketReferencePriceScaled": "10000",
+          "marketBlock": 2000,
+          "navScaled": "4000",
+          "navBlock": 2000,
+          "maxAgeBlocks": 100
+        },
+        "budget": {
+          "appBudgetAtoms": "1000000000000000000000",
+          "launchAppBudgetAtoms": "50000000000000000000",
+          "launchAppProtocolId": 1,
+          "marketCapBps": 5000,
+          "navCapBps": 2500,
+          "singleDappCapBps": 2500,
+          "affiliatedCapBps": 2000
+        },
+        "protocols": [
+          {
+            "protocolId": 1,
+            "label": "dailypot",
+            "affiliated": true,
+            "userShareBps": 7000,
+            "operator": "0x00000000000000000000000000000000000d0be1",
+            "contributions": [],
+            "history": [],
+            "participation": []
+          }
+        ]
+      },
+      "expected": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 6,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "snapshotHash": "0xebd75337c76d6e2afa0f38ffa1be65e3489f04148d16e88d6152a78167fd9ed9",
+        "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+        "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+        "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+        "status": "computed",
+        "pauseReason": null,
+        "contributionAtoms": "0",
+        "effectivePriceScaled": "10000",
+        "marketTermAtoms": "0",
+        "navTermAtoms": "0",
+        "eAppAtoms": "0",
+        "bindingTerm": "nav",
+        "weights": [
+          {
+            "protocolId": 1,
+            "contributionAtoms": "0",
+            "historyMeanAtoms": "0",
+            "weightAtoms": "0"
+          }
+        ],
+        "protocols": [
+          {
+            "protocolId": 1,
+            "rawShareAtoms": "0",
+            "effectiveCapBps": 2000,
+            "cappedRewardAtoms": "0",
+            "launchFillAtoms": "0"
+          }
+        ],
+        "retainedAtoms": "0",
+        "launchUnusedAtoms": "50000000000000000000",
+        "roots": [],
+        "proposals": []
+      }
+    },
+    {
+      "id": "V7",
+      "title": "p = max(market, b) = b; budget equals the nav term, tie resolved to budget",
+      "input": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 7,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "distributor": "0x9b98b0750d71dbdbd651ca63eb989b020a249d58",
+        "asset": "0x0000000000000000000000000000000000000907",
+        "nextRootId": 21,
+        "ledgerVersion": 7,
+        "scheduleId": 1,
+        "rightsVersion": "dailypot-user-rules-v1",
+        "eligibilityVersion": "pol-eligibility-v1",
+        "units": {
+          "potUnit": "1000000000000000000",
+          "stablecoinUnit": "1000000",
+          "priceScale": "1000000"
+        },
+        "price": {
+          "marketReferencePriceScaled": "4000",
+          "marketBlock": 2000,
+          "navScaled": "8000",
+          "navBlock": 2000,
+          "maxAgeBlocks": 100
+        },
+        "budget": {
+          "appBudgetAtoms": "468750000000000000000",
+          "launchAppBudgetAtoms": "0",
+          "launchAppProtocolId": 1,
+          "marketCapBps": 5000,
+          "navCapBps": 2500,
+          "singleDappCapBps": 2500,
+          "affiliatedCapBps": 2000
+        },
+        "protocols": [
+          {
+            "protocolId": 1,
+            "label": "dailypot",
+            "affiliated": true,
+            "userShareBps": 7000,
+            "operator": "0x00000000000000000000000000000000000d0be1",
+            "contributions": [
+              {
+                "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "amountAtoms": "15000000"
+              }
+            ],
+            "history": [],
+            "participation": [
+              {
+                "roundId": 1,
+                "entries": [
+                  {
+                    "wallet": "0x00000000000000000000000000000000000a11ce",
+                    "eligibleAtoms": "5"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 7,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "snapshotHash": "0xc713c17ac9c9760436a7e10bfbce4224bd689c39cf9205ce947f6c7de461fd32",
+        "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+        "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+        "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+        "status": "computed",
+        "pauseReason": null,
+        "contributionAtoms": "15000000",
+        "effectivePriceScaled": "8000",
+        "marketTermAtoms": "937500000000000000000",
+        "navTermAtoms": "468750000000000000000",
+        "eAppAtoms": "468750000000000000000",
+        "bindingTerm": "budget",
+        "weights": [
+          {
+            "protocolId": 1,
+            "contributionAtoms": "15000000",
+            "historyMeanAtoms": "15000000",
+            "weightAtoms": "15000000"
+          }
+        ],
+        "protocols": [
+          {
+            "protocolId": 1,
+            "rawShareAtoms": "468750000000000000000",
+            "effectiveCapBps": 2000,
+            "cappedRewardAtoms": "93750000000000000000",
+            "launchFillAtoms": "0"
+          }
+        ],
+        "retainedAtoms": "375000000000000000000",
+        "launchUnusedAtoms": "0",
+        "roots": [
+          {
+            "rootId": 21,
+            "protocolId": 1,
+            "bucket": "App",
+            "bucketIndex": 0,
+            "amountAtoms": "93750000000000000000",
+            "userPoolAtoms": "65625000000000000000",
+            "operatorShareAtoms": "28125000000000000000",
+            "splitDustAtoms": "0",
+            "userDustAtoms": "0",
+            "dustAtoms": "0",
+            "totalAtoms": "93750000000000000000",
+            "leafCount": 2,
+            "merkleRoot": "0xf331fe98cb35e47e8cfae19330d1b71679eeef0309e5b231e88de4dec19def4f",
+            "assetTotalsHash": "0xa0f22cdc3a48cdbcb39743be9b9c50080de4928453984b94f5a61e806b0d99b7",
+            "leaves": [
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "65625000000000000000",
+                "allocationId": 0,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x10919f7446070e1287a9242d04de54d22bf9f72f2d0cdec99f15befa6b56fdfe",
+                "proof": [
+                  "0x9464b7bcf107d26096127063d3d52775a8b2a301c67895ab60b4efb8a268522e"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "28125000000000000000",
+                "allocationId": 1,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x9464b7bcf107d26096127063d3d52775a8b2a301c67895ab60b4efb8a268522e",
+                "proof": [
+                  "0x10919f7446070e1287a9242d04de54d22bf9f72f2d0cdec99f15befa6b56fdfe"
+                ]
+              }
+            ]
+          }
+        ],
+        "proposals": [
+          {
+            "rootId": 21,
+            "epochId": 7,
+            "protocolId": 1,
+            "bucket": 0,
+            "total": "93750000000000000000",
+            "leafCount": 2,
+            "merkleRoot": "0xf331fe98cb35e47e8cfae19330d1b71679eeef0309e5b231e88de4dec19def4f",
+            "snapshotHash": "0xc713c17ac9c9760436a7e10bfbce4224bd689c39cf9205ce947f6c7de461fd32",
+            "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+            "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+            "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+            "scheduleId": 1,
+            "expectedLedgerVersion": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "V8",
+      "title": "Amount below one share: root reported with rootId 0, all dust, nothing proposed",
+      "input": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 8,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "distributor": "0x9b98b0750d71dbdbd651ca63eb989b020a249d58",
+        "asset": "0x0000000000000000000000000000000000000907",
+        "nextRootId": 30,
+        "ledgerVersion": 7,
+        "scheduleId": 1,
+        "rightsVersion": "dailypot-user-rules-v1",
+        "eligibilityVersion": "pol-eligibility-v1",
+        "units": {
+          "potUnit": "1000000000000000000",
+          "stablecoinUnit": "1000000",
+          "priceScale": "1000000"
+        },
+        "price": {
+          "marketReferencePriceScaled": "10000",
+          "marketBlock": 2000,
+          "navScaled": "4000",
+          "navBlock": 2000,
+          "maxAgeBlocks": 100
+        },
+        "budget": {
+          "appBudgetAtoms": "7",
+          "launchAppBudgetAtoms": "0",
+          "launchAppProtocolId": 1,
+          "marketCapBps": 5000,
+          "navCapBps": 2500,
+          "singleDappCapBps": 2500,
+          "affiliatedCapBps": 2000
+        },
+        "protocols": [
+          {
+            "protocolId": 1,
+            "label": "dailypot",
+            "affiliated": true,
+            "userShareBps": 7000,
+            "operator": "0x00000000000000000000000000000000000d0be1",
+            "contributions": [
+              {
+                "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "amountAtoms": "15000000"
+              }
+            ],
+            "history": [],
+            "participation": [
+              {
+                "roundId": 200,
+                "entries": [
+                  {
+                    "wallet": "0x00000000000000000000000000000000000a11ce",
+                    "eligibleAtoms": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "engineVersion": "pol-engine-v1",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 8,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "snapshotHash": "0xdf7dac5a1cf8c6c60cc346fe205a56a0615f80f7f02b7e5ffcb7b1bd8d1759c6",
+        "calculationVersion": "0x97a4aac0696821ee1d6e1dc5d3713fa7bcf9d61abc679d421b1db336defc7745",
+        "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+        "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+        "status": "computed",
+        "pauseReason": null,
+        "contributionAtoms": "15000000",
+        "effectivePriceScaled": "10000",
+        "marketTermAtoms": "750000000000000000000",
+        "navTermAtoms": "937500000000000000000",
+        "eAppAtoms": "7",
+        "bindingTerm": "budget",
+        "weights": [
+          {
+            "protocolId": 1,
+            "contributionAtoms": "15000000",
+            "historyMeanAtoms": "15000000",
+            "weightAtoms": "15000000"
+          }
+        ],
+        "protocols": [
+          {
+            "protocolId": 1,
+            "rawShareAtoms": "7",
+            "effectiveCapBps": 2000,
+            "cappedRewardAtoms": "1",
+            "launchFillAtoms": "0"
+          }
+        ],
+        "retainedAtoms": "6",
+        "launchUnusedAtoms": "0",
+        "roots": [
+          {
+            "rootId": 0,
+            "protocolId": 1,
+            "bucket": "App",
+            "bucketIndex": 0,
+            "amountAtoms": "1",
+            "userPoolAtoms": "0",
+            "operatorShareAtoms": "0",
+            "splitDustAtoms": "1",
+            "userDustAtoms": "0",
+            "dustAtoms": "1",
+            "totalAtoms": "0",
+            "leafCount": 0,
+            "merkleRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "assetTotalsHash": "0x581c4ac748a3b60fe2917a83cd032920f568e9647700e4ff964f41ff0c9bb36c",
+            "leaves": []
+          }
+        ],
+        "proposals": []
+      }
+    },
+    {
+      "id": "V9",
+      "title": "v2 split 50/25/25: rounding to the last tranche, a zero tranche not written, two roots on schedule 2",
+      "input": {
+        "engineVersion": "pol-engine-v2",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 1,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "distributor": "0x9b98b0750d71dbdbd651ca63eb989b020a249d58",
+        "asset": "0x0000000000000000000000000000000000000907",
+        "nextRootId": 1,
+        "ledgerVersion": 7,
+        "scheduleId": 2,
+        "rightsVersion": "dailypot-user-rules-v1",
+        "eligibilityVersion": "pol-eligibility-v1",
+        "units": {
+          "potUnit": "1000000000000000000",
+          "stablecoinUnit": "1000000",
+          "priceScale": "1000000"
+        },
+        "price": {
+          "marketReferencePriceScaled": "10000",
+          "marketBlock": 1990,
+          "navScaled": "4000",
+          "navBlock": 1995,
+          "maxAgeBlocks": 100
+        },
+        "budget": {
+          "appBudgetAtoms": "1000000000000000000000",
+          "launchAppBudgetAtoms": "200000000000000000000",
+          "launchAppProtocolId": 1,
+          "marketCapBps": 5000,
+          "navCapBps": 2500,
+          "singleDappCapBps": 2500,
+          "affiliatedCapBps": 2000
+        },
+        "protocols": [
+          {
+            "protocolId": 1,
+            "label": "dailypot",
+            "affiliated": true,
+            "userShareBps": 7000,
+            "operator": "0x00000000000000000000000000000000000d0be1",
+            "contributions": [
+              {
+                "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "amountAtoms": "9000000"
+              },
+              {
+                "txHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+                "amountAtoms": "6000000"
+              }
+            ],
+            "history": [],
+            "participation": [
+              {
+                "roundId": 1,
+                "entries": [
+                  {
+                    "wallet": "0x00000000000000000000000000000000000a11ce",
+                    "eligibleAtoms": "20000000000000000000"
+                  },
+                  {
+                    "wallet": "0x0000000000000000000000000000000000000b0b",
+                    "eligibleAtoms": "7000000000000000001"
+                  },
+                  {
+                    "wallet": "0x000000000000000000000000000000000000da3e",
+                    "eligibleAtoms": "1"
+                  }
+                ]
+              },
+              {
+                "roundId": 2,
+                "entries": [
+                  {
+                    "wallet": "0x000000000000000000000000000000000000ca01",
+                    "eligibleAtoms": "2999999999999999999"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tranchesBps": [
+          5000,
+          2500,
+          2500
+        ]
+      },
+      "expected": {
+        "engineVersion": "pol-engine-v2",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 1,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "snapshotHash": "0x4d30501627beac40e3330046da9312ca7c3c052e359294cd6c67cd5de9c11767",
+        "calculationVersion": "0xcf6e4c3e1375145279e634283536e2a124adf10254cdb2b58c0340375dad7b56",
+        "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+        "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+        "status": "computed",
+        "pauseReason": null,
+        "contributionAtoms": "15000000",
+        "effectivePriceScaled": "10000",
+        "marketTermAtoms": "750000000000000000000",
+        "navTermAtoms": "937500000000000000000",
+        "eAppAtoms": "750000000000000000000",
+        "bindingTerm": "market",
+        "weights": [
+          {
+            "protocolId": 1,
+            "contributionAtoms": "15000000",
+            "historyMeanAtoms": "15000000",
+            "weightAtoms": "15000000"
+          }
+        ],
+        "protocols": [
+          {
+            "protocolId": 1,
+            "rawShareAtoms": "750000000000000000000",
+            "effectiveCapBps": 2000,
+            "cappedRewardAtoms": "150000000000000000000",
+            "launchFillAtoms": "200000000000000000000"
+          }
+        ],
+        "retainedAtoms": "600000000000000000000",
+        "launchUnusedAtoms": "0",
+        "roots": [
+          {
+            "rootId": 1,
+            "protocolId": 1,
+            "bucket": "App",
+            "bucketIndex": 0,
+            "amountAtoms": "150000000000000000000",
+            "userPoolAtoms": "105000000000000000000",
+            "operatorShareAtoms": "45000000000000000000",
+            "splitDustAtoms": "0",
+            "userDustAtoms": "2",
+            "dustAtoms": "2",
+            "totalAtoms": "149999999999999999998",
+            "leafCount": 14,
+            "merkleRoot": "0xfdadae322a5a9893bf52603590c931e70cd7e6260e8618ee12625264327a1522",
+            "assetTotalsHash": "0x6ae44d31bfc7af481dd66e13fd4069ab821bad62d3c021355da96d6c9db752e2",
+            "leaves": [
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "12250000000000000001",
+                "allocationId": 0,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x7fb783c863265dda0625aa45a6bd3e9a1c304603cc32aebcfc1486254553275c",
+                "proof": [
+                  "0x6696238d1ea831abb1fcfb5569bf1f55815d7f2a3d53121a7103e72bc0427b98",
+                  "0x792534bb9e118748c6c05ba2a561619fa4ea1dadea7dbc4dda6f159f238f81cb",
+                  "0xcd182299e36fbb300117be4d0b44ac6ee65d3d8843559da2496a2ba5b4dc10ff",
+                  "0x4e47791dc47b8bb88cc3804353e3c2a23afccb36520c5112eb70f9284f18cc30"
+                ]
+              },
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "6125000000000000000",
+                "allocationId": 0,
+                "trancheId": 1,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x6696238d1ea831abb1fcfb5569bf1f55815d7f2a3d53121a7103e72bc0427b98",
+                "proof": [
+                  "0x7fb783c863265dda0625aa45a6bd3e9a1c304603cc32aebcfc1486254553275c",
+                  "0x792534bb9e118748c6c05ba2a561619fa4ea1dadea7dbc4dda6f159f238f81cb",
+                  "0xcd182299e36fbb300117be4d0b44ac6ee65d3d8843559da2496a2ba5b4dc10ff",
+                  "0x4e47791dc47b8bb88cc3804353e3c2a23afccb36520c5112eb70f9284f18cc30"
+                ]
+              },
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "6125000000000000001",
+                "allocationId": 0,
+                "trancheId": 2,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x87d4cf66054bb56fd6832475801875758cc126dc8913a5b410ee8ce0c0a250f9",
+                "proof": [
+                  "0xa1de3584c1449e49cc5ba4309cb81b949cac1906e7e71a8f3fe11f36dc5d6e9b",
+                  "0x26a6951e8efbe0ea2e5ff6c8229eda403ffebd5e5266e6b6369c64bbc3d5d320",
+                  "0x3f8c87f0ec2f4281b3d12a1fb48ca307640fc4bf000cfd62a536fad01e09642b",
+                  "0xbbbe6a6b537ef9e1d161df43ccfcd71def9518a71e2a8cb937a6483a469a0295"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000ca01",
+                "role": "user",
+                "rawAmountAtoms": "5249999999999999998",
+                "allocationId": 1,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x027494651a645c990c11c7c21f2f0a61a2c31f57716d235d8211b29727156905",
+                "proof": [
+                  "0x0291554d52345022c4413b7eab2c903c3cf6296893317fb3155e1c77f571a7c4",
+                  "0xb89fb510c20d5b8b100a5ad471a7627335c84064d810d6970c2a71d248188d61",
+                  "0x15d310dda5a330225c4fdd67d5fee2dbb2db7c9ff7c56151ea4a327102bc2d9e",
+                  "0x4e47791dc47b8bb88cc3804353e3c2a23afccb36520c5112eb70f9284f18cc30"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000ca01",
+                "role": "user",
+                "rawAmountAtoms": "2624999999999999999",
+                "allocationId": 1,
+                "trancheId": 1,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x58755e8977c872c0910becab92dfe5c34a84ebd7fd4a2e7b104c2577835b9c22",
+                "proof": [
+                  "0x5b7f9447d33f276b8df0bd794d31a34f8c4d8ce8dd4f553a16c7a1c54fae104f",
+                  "0x4be4187db2b6238e48c01924bf9f33e39c73b0f3e4f9a7ec6acad9d5e726e51d",
+                  "0xcd182299e36fbb300117be4d0b44ac6ee65d3d8843559da2496a2ba5b4dc10ff",
+                  "0x4e47791dc47b8bb88cc3804353e3c2a23afccb36520c5112eb70f9284f18cc30"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000ca01",
+                "role": "user",
+                "rawAmountAtoms": "2624999999999999999",
+                "allocationId": 1,
+                "trancheId": 2,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xb406ad085d14fda752cd2d71645b5f8247ef04e380f98a379bdd4682cbc20a55",
+                "proof": [
+                  "0xa3d21383b1aed0ecc485ddb62c52c6d2e856629711ddd175e3c5aafa90ea6b47",
+                  "0x5baf6eadc3239c36a7be12882fd9a91210c28056a2d5f7bde20b3b340b687521",
+                  "0x3f8c87f0ec2f4281b3d12a1fb48ca307640fc4bf000cfd62a536fad01e09642b",
+                  "0xbbbe6a6b537ef9e1d161df43ccfcd71def9518a71e2a8cb937a6483a469a0295"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000da3e",
+                "role": "user",
+                "rawAmountAtoms": "1",
+                "allocationId": 2,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xa1de3584c1449e49cc5ba4309cb81b949cac1906e7e71a8f3fe11f36dc5d6e9b",
+                "proof": [
+                  "0x87d4cf66054bb56fd6832475801875758cc126dc8913a5b410ee8ce0c0a250f9",
+                  "0x26a6951e8efbe0ea2e5ff6c8229eda403ffebd5e5266e6b6369c64bbc3d5d320",
+                  "0x3f8c87f0ec2f4281b3d12a1fb48ca307640fc4bf000cfd62a536fad01e09642b",
+                  "0xbbbe6a6b537ef9e1d161df43ccfcd71def9518a71e2a8cb937a6483a469a0295"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000da3e",
+                "role": "user",
+                "rawAmountAtoms": "2",
+                "allocationId": 2,
+                "trancheId": 2,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x0291554d52345022c4413b7eab2c903c3cf6296893317fb3155e1c77f571a7c4",
+                "proof": [
+                  "0x027494651a645c990c11c7c21f2f0a61a2c31f57716d235d8211b29727156905",
+                  "0xb89fb510c20d5b8b100a5ad471a7627335c84064d810d6970c2a71d248188d61",
+                  "0x15d310dda5a330225c4fdd67d5fee2dbb2db7c9ff7c56151ea4a327102bc2d9e",
+                  "0x4e47791dc47b8bb88cc3804353e3c2a23afccb36520c5112eb70f9284f18cc30"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "34999999999999999998",
+                "allocationId": 3,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x329776aa32a77b0ea7258241913abfadea01d1fa7ffd498a3e60b9d09311d6d7",
+                "proof": [
+                  "0x49b94fc0356408988d159c3f00e33b184950a73301ea53786726a679bbdaae7b",
+                  "0xf3a6dcb689200d8e6cf17d77f3616625fa948fb214786ef5deceb6c45be151aa",
+                  "0x15d310dda5a330225c4fdd67d5fee2dbb2db7c9ff7c56151ea4a327102bc2d9e",
+                  "0x4e47791dc47b8bb88cc3804353e3c2a23afccb36520c5112eb70f9284f18cc30"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "17499999999999999999",
+                "allocationId": 3,
+                "trancheId": 1,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x49b94fc0356408988d159c3f00e33b184950a73301ea53786726a679bbdaae7b",
+                "proof": [
+                  "0x329776aa32a77b0ea7258241913abfadea01d1fa7ffd498a3e60b9d09311d6d7",
+                  "0xf3a6dcb689200d8e6cf17d77f3616625fa948fb214786ef5deceb6c45be151aa",
+                  "0x15d310dda5a330225c4fdd67d5fee2dbb2db7c9ff7c56151ea4a327102bc2d9e",
+                  "0x4e47791dc47b8bb88cc3804353e3c2a23afccb36520c5112eb70f9284f18cc30"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "17500000000000000000",
+                "allocationId": 3,
+                "trancheId": 2,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xa3d21383b1aed0ecc485ddb62c52c6d2e856629711ddd175e3c5aafa90ea6b47",
+                "proof": [
+                  "0xb406ad085d14fda752cd2d71645b5f8247ef04e380f98a379bdd4682cbc20a55",
+                  "0x5baf6eadc3239c36a7be12882fd9a91210c28056a2d5f7bde20b3b340b687521",
+                  "0x3f8c87f0ec2f4281b3d12a1fb48ca307640fc4bf000cfd62a536fad01e09642b",
+                  "0xbbbe6a6b537ef9e1d161df43ccfcd71def9518a71e2a8cb937a6483a469a0295"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "22500000000000000000",
+                "allocationId": 4,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xd029690f31b680182d18abe3f36f3cf5a61712b4194a8920ad19f4ea34e144de",
+                "proof": [
+                  "0xb674e15a1a727583f6ec8c3960f2359398a924404e74c92a2a197674a4a205e4",
+                  "0x52a1fe24d95ae380aca9d4d3697a8d51595a5e572f8d35f8946f3730ff48e872",
+                  "0xbbbe6a6b537ef9e1d161df43ccfcd71def9518a71e2a8cb937a6483a469a0295"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "11250000000000000000",
+                "allocationId": 4,
+                "trancheId": 1,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x5b7f9447d33f276b8df0bd794d31a34f8c4d8ce8dd4f553a16c7a1c54fae104f",
+                "proof": [
+                  "0x58755e8977c872c0910becab92dfe5c34a84ebd7fd4a2e7b104c2577835b9c22",
+                  "0x4be4187db2b6238e48c01924bf9f33e39c73b0f3e4f9a7ec6acad9d5e726e51d",
+                  "0xcd182299e36fbb300117be4d0b44ac6ee65d3d8843559da2496a2ba5b4dc10ff",
+                  "0x4e47791dc47b8bb88cc3804353e3c2a23afccb36520c5112eb70f9284f18cc30"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "11250000000000000000",
+                "allocationId": 4,
+                "trancheId": 2,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xb674e15a1a727583f6ec8c3960f2359398a924404e74c92a2a197674a4a205e4",
+                "proof": [
+                  "0xd029690f31b680182d18abe3f36f3cf5a61712b4194a8920ad19f4ea34e144de",
+                  "0x52a1fe24d95ae380aca9d4d3697a8d51595a5e572f8d35f8946f3730ff48e872",
+                  "0xbbbe6a6b537ef9e1d161df43ccfcd71def9518a71e2a8cb937a6483a469a0295"
+                ]
+              }
+            ]
+          },
+          {
+            "rootId": 2,
+            "protocolId": 1,
+            "bucket": "LaunchApp",
+            "bucketIndex": 3,
+            "amountAtoms": "200000000000000000000",
+            "userPoolAtoms": "140000000000000000000",
+            "operatorShareAtoms": "60000000000000000000",
+            "splitDustAtoms": "0",
+            "userDustAtoms": "2",
+            "dustAtoms": "2",
+            "totalAtoms": "199999999999999999998",
+            "leafCount": 15,
+            "merkleRoot": "0xc7721cba841bbd020f404aec4ade55d51fe3b564c95e9fe2fb92fc2e22b8b6c6",
+            "assetTotalsHash": "0x994cdf70d8a25c7581a34788c8c12e4d56f62c53414932c018575b43e6906753",
+            "leaves": [
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "16333333333333333335",
+                "allocationId": 0,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x393fdad4ba106a71072d0de1479fa8ef7b91ead2d66a18e703e84496b1a0d9ac",
+                "proof": [
+                  "0x2e14c406aad19f20ade1077343287455c05fb1b0b971481c4dfb1ea21a977852",
+                  "0xd2f74ca4be7053ade7ab7108c18e3e7477d91eb667d5c703c676aea1aaaf7ccf",
+                  "0xe3b2754fcc2ad174b1f73937f9381df5d80521f8f5dd4ea96ca7ca878fc8bf1e",
+                  "0x927a589e040dca242c8a8656fa1856654c88bdc02fd130d0a6d3eda96a200a9e"
+                ]
+              },
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "8166666666666666667",
+                "allocationId": 0,
+                "trancheId": 1,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xf1a78cf9184c901f695b4b486c7ad2523ac3dec7822c16b3be32189432017798",
+                "proof": [
+                  "0x808e7c5e1f672e230898ef40f639b9720f80264870476356b8173d43e6788d51",
+                  "0x701c46520e001ca605e37b984eda41f36bd1d625009659fab03f16e1fe230eeb",
+                  "0x21442e08c9a1e35bb14ea4cb638c6e992634cb7e9e81e7c0aad085ca229d4241"
+                ]
+              },
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "8166666666666666668",
+                "allocationId": 0,
+                "trancheId": 2,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x4ed50bc77a7dc9d31e4bba23ce3b9dd4541c69006c793c2ab94599c50d599db9",
+                "proof": [
+                  "0x7eee13e8cf6e74ffb17bf795b4d82b5505ab20a2693eea468bf1cec24d57aacc",
+                  "0xe90ea446e3217c4faa335c465cbb78874ceb2bbe5d82157bf521a2d6d6944005",
+                  "0xec1c65129f4573f7a37a47d5fe49552d8290940dfb9f64098b64d2abe4c8d74a",
+                  "0x927a589e040dca242c8a8656fa1856654c88bdc02fd130d0a6d3eda96a200a9e"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000ca01",
+                "role": "user",
+                "rawAmountAtoms": "6999999999999999997",
+                "allocationId": 1,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x7eee13e8cf6e74ffb17bf795b4d82b5505ab20a2693eea468bf1cec24d57aacc",
+                "proof": [
+                  "0x4ed50bc77a7dc9d31e4bba23ce3b9dd4541c69006c793c2ab94599c50d599db9",
+                  "0xe90ea446e3217c4faa335c465cbb78874ceb2bbe5d82157bf521a2d6d6944005",
+                  "0xec1c65129f4573f7a37a47d5fe49552d8290940dfb9f64098b64d2abe4c8d74a",
+                  "0x927a589e040dca242c8a8656fa1856654c88bdc02fd130d0a6d3eda96a200a9e"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000ca01",
+                "role": "user",
+                "rawAmountAtoms": "3499999999999999998",
+                "allocationId": 1,
+                "trancheId": 1,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x3bffe92c0a634c2c9c1a423c7a7a3e185224046e78733559d4fd961fb29bafda",
+                "proof": [
+                  "0x406aebe7ef8709ee1961057a4529c21e7e9bbd84e19a9faaca821d50290afc68",
+                  "0x405ce365d70eff049c5d0ec791edbf67846d0bcf4c85e310f1061cd5b8f7436f",
+                  "0xec1c65129f4573f7a37a47d5fe49552d8290940dfb9f64098b64d2abe4c8d74a",
+                  "0x927a589e040dca242c8a8656fa1856654c88bdc02fd130d0a6d3eda96a200a9e"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000ca01",
+                "role": "user",
+                "rawAmountAtoms": "3499999999999999999",
+                "allocationId": 1,
+                "trancheId": 2,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x1b3f784189a735c7b286b41e6e0f2b5a66fd574d4f751121daf0148374b0cbab",
+                "proof": [
+                  "0x1fe5f19ba22973d8dac1be0ec718f280124045996ae3ccba083733f2366161e1",
+                  "0x6acaee0524a51bc7b6cc79ff1317a95d95dab176b89643ef1ac6db9a7939d00f",
+                  "0xe3b2754fcc2ad174b1f73937f9381df5d80521f8f5dd4ea96ca7ca878fc8bf1e",
+                  "0x927a589e040dca242c8a8656fa1856654c88bdc02fd130d0a6d3eda96a200a9e"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000da3e",
+                "role": "user",
+                "rawAmountAtoms": "2",
+                "allocationId": 2,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x406aebe7ef8709ee1961057a4529c21e7e9bbd84e19a9faaca821d50290afc68",
+                "proof": [
+                  "0x3bffe92c0a634c2c9c1a423c7a7a3e185224046e78733559d4fd961fb29bafda",
+                  "0x405ce365d70eff049c5d0ec791edbf67846d0bcf4c85e310f1061cd5b8f7436f",
+                  "0xec1c65129f4573f7a37a47d5fe49552d8290940dfb9f64098b64d2abe4c8d74a",
+                  "0x927a589e040dca242c8a8656fa1856654c88bdc02fd130d0a6d3eda96a200a9e"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000da3e",
+                "role": "user",
+                "rawAmountAtoms": "1",
+                "allocationId": 2,
+                "trancheId": 1,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x1fe5f19ba22973d8dac1be0ec718f280124045996ae3ccba083733f2366161e1",
+                "proof": [
+                  "0x1b3f784189a735c7b286b41e6e0f2b5a66fd574d4f751121daf0148374b0cbab",
+                  "0x6acaee0524a51bc7b6cc79ff1317a95d95dab176b89643ef1ac6db9a7939d00f",
+                  "0xe3b2754fcc2ad174b1f73937f9381df5d80521f8f5dd4ea96ca7ca878fc8bf1e",
+                  "0x927a589e040dca242c8a8656fa1856654c88bdc02fd130d0a6d3eda96a200a9e"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000da3e",
+                "role": "user",
+                "rawAmountAtoms": "1",
+                "allocationId": 2,
+                "trancheId": 2,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x9af93f40dada5e6697310862a72b3e47b8d526dc54f0f90396c67002929ca0e2",
+                "proof": [
+                  "0x9a67f49cc0a918020029f4b36b4a7a0dc3c0e7dc88b46375f32126b57bb54a14",
+                  "0x141dff03fe64a0c3d18924558e788af07498215e00a1eda5fb131d831d4dae60",
+                  "0xea4ba2bd13e12313e1c3c02cc48e975e4dc4a97b648d73552ac7ac2c69d7d4d6",
+                  "0x21442e08c9a1e35bb14ea4cb638c6e992634cb7e9e81e7c0aad085ca229d4241"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "46666666666666666665",
+                "allocationId": 3,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xa6ad510e9f78bfc6b6d97f35baef9173805bfb9db0b11dfc4667119d6e08ee8b",
+                "proof": [
+                  "0xa64743809f9a365355fc67d8053b74c341f0cd457fd9af01192d51455067cd98",
+                  "0x2daa470e1c8bbb01151a31d7fcb026da053ca05da53ed92bb8fc9f5ec0c33904",
+                  "0xea4ba2bd13e12313e1c3c02cc48e975e4dc4a97b648d73552ac7ac2c69d7d4d6",
+                  "0x21442e08c9a1e35bb14ea4cb638c6e992634cb7e9e81e7c0aad085ca229d4241"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "23333333333333333332",
+                "allocationId": 3,
+                "trancheId": 1,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xe656c8a5c9216ac5c6c8f5e1bbffc6daccbb6000e39073e9089eff7e6743ae18",
+                "proof": [
+                  "0xca4999d2c8e345551eefa7ec22ee8cfdafdf4aa74e587a52658ca3341488a815",
+                  "0xf1a78cf9184c901f695b4b486c7ad2523ac3dec7822c16b3be32189432017798",
+                  "0x701c46520e001ca605e37b984eda41f36bd1d625009659fab03f16e1fe230eeb",
+                  "0x21442e08c9a1e35bb14ea4cb638c6e992634cb7e9e81e7c0aad085ca229d4241"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "23333333333333333333",
+                "allocationId": 3,
+                "trancheId": 2,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xca4999d2c8e345551eefa7ec22ee8cfdafdf4aa74e587a52658ca3341488a815",
+                "proof": [
+                  "0xe656c8a5c9216ac5c6c8f5e1bbffc6daccbb6000e39073e9089eff7e6743ae18",
+                  "0xf1a78cf9184c901f695b4b486c7ad2523ac3dec7822c16b3be32189432017798",
+                  "0x701c46520e001ca605e37b984eda41f36bd1d625009659fab03f16e1fe230eeb",
+                  "0x21442e08c9a1e35bb14ea4cb638c6e992634cb7e9e81e7c0aad085ca229d4241"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "30000000000000000000",
+                "allocationId": 4,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xa64743809f9a365355fc67d8053b74c341f0cd457fd9af01192d51455067cd98",
+                "proof": [
+                  "0xa6ad510e9f78bfc6b6d97f35baef9173805bfb9db0b11dfc4667119d6e08ee8b",
+                  "0x2daa470e1c8bbb01151a31d7fcb026da053ca05da53ed92bb8fc9f5ec0c33904",
+                  "0xea4ba2bd13e12313e1c3c02cc48e975e4dc4a97b648d73552ac7ac2c69d7d4d6",
+                  "0x21442e08c9a1e35bb14ea4cb638c6e992634cb7e9e81e7c0aad085ca229d4241"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "15000000000000000000",
+                "allocationId": 4,
+                "trancheId": 1,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x2e14c406aad19f20ade1077343287455c05fb1b0b971481c4dfb1ea21a977852",
+                "proof": [
+                  "0x393fdad4ba106a71072d0de1479fa8ef7b91ead2d66a18e703e84496b1a0d9ac",
+                  "0xd2f74ca4be7053ade7ab7108c18e3e7477d91eb667d5c703c676aea1aaaf7ccf",
+                  "0xe3b2754fcc2ad174b1f73937f9381df5d80521f8f5dd4ea96ca7ca878fc8bf1e",
+                  "0x927a589e040dca242c8a8656fa1856654c88bdc02fd130d0a6d3eda96a200a9e"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "15000000000000000000",
+                "allocationId": 4,
+                "trancheId": 2,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x9a67f49cc0a918020029f4b36b4a7a0dc3c0e7dc88b46375f32126b57bb54a14",
+                "proof": [
+                  "0x9af93f40dada5e6697310862a72b3e47b8d526dc54f0f90396c67002929ca0e2",
+                  "0x141dff03fe64a0c3d18924558e788af07498215e00a1eda5fb131d831d4dae60",
+                  "0xea4ba2bd13e12313e1c3c02cc48e975e4dc4a97b648d73552ac7ac2c69d7d4d6",
+                  "0x21442e08c9a1e35bb14ea4cb638c6e992634cb7e9e81e7c0aad085ca229d4241"
+                ]
+              }
+            ]
+          }
+        ],
+        "proposals": [
+          {
+            "rootId": 1,
+            "epochId": 1,
+            "protocolId": 1,
+            "bucket": 0,
+            "total": "149999999999999999998",
+            "leafCount": 14,
+            "merkleRoot": "0xfdadae322a5a9893bf52603590c931e70cd7e6260e8618ee12625264327a1522",
+            "snapshotHash": "0x4d30501627beac40e3330046da9312ca7c3c052e359294cd6c67cd5de9c11767",
+            "calculationVersion": "0xcf6e4c3e1375145279e634283536e2a124adf10254cdb2b58c0340375dad7b56",
+            "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+            "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+            "scheduleId": 2,
+            "expectedLedgerVersion": 7
+          },
+          {
+            "rootId": 2,
+            "epochId": 1,
+            "protocolId": 1,
+            "bucket": 3,
+            "total": "199999999999999999998",
+            "leafCount": 15,
+            "merkleRoot": "0xc7721cba841bbd020f404aec4ade55d51fe3b564c95e9fe2fb92fc2e22b8b6c6",
+            "snapshotHash": "0x4d30501627beac40e3330046da9312ca7c3c052e359294cd6c67cd5de9c11767",
+            "calculationVersion": "0xcf6e4c3e1375145279e634283536e2a124adf10254cdb2b58c0340375dad7b56",
+            "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+            "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+            "scheduleId": 2,
+            "expectedLedgerVersion": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "V10",
+      "title": "v2 with one tranche is V1: same leaves and roots, its own snapshot hash and calculation version",
+      "input": {
+        "engineVersion": "pol-engine-v2",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 1,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "distributor": "0x9b98b0750d71dbdbd651ca63eb989b020a249d58",
+        "asset": "0x0000000000000000000000000000000000000907",
+        "nextRootId": 1,
+        "ledgerVersion": 7,
+        "scheduleId": 1,
+        "rightsVersion": "dailypot-user-rules-v1",
+        "eligibilityVersion": "pol-eligibility-v1",
+        "units": {
+          "potUnit": "1000000000000000000",
+          "stablecoinUnit": "1000000",
+          "priceScale": "1000000"
+        },
+        "price": {
+          "marketReferencePriceScaled": "10000",
+          "marketBlock": 1990,
+          "navScaled": "4000",
+          "navBlock": 1995,
+          "maxAgeBlocks": 100
+        },
+        "budget": {
+          "appBudgetAtoms": "1000000000000000000000",
+          "launchAppBudgetAtoms": "200000000000000000000",
+          "launchAppProtocolId": 1,
+          "marketCapBps": 5000,
+          "navCapBps": 2500,
+          "singleDappCapBps": 2500,
+          "affiliatedCapBps": 2000
+        },
+        "protocols": [
+          {
+            "protocolId": 1,
+            "label": "dailypot",
+            "affiliated": true,
+            "userShareBps": 7000,
+            "operator": "0x00000000000000000000000000000000000d0be1",
+            "contributions": [
+              {
+                "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "amountAtoms": "9000000"
+              },
+              {
+                "txHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+                "amountAtoms": "6000000"
+              }
+            ],
+            "history": [],
+            "participation": [
+              {
+                "roundId": 1,
+                "entries": [
+                  {
+                    "wallet": "0x00000000000000000000000000000000000a11ce",
+                    "eligibleAtoms": "40000000"
+                  },
+                  {
+                    "wallet": "0x0000000000000000000000000000000000000b0b",
+                    "eligibleAtoms": "30000000"
+                  }
+                ]
+              },
+              {
+                "roundId": 2,
+                "entries": [
+                  {
+                    "wallet": "0x000000000000000000000000000000000000ca01",
+                    "eligibleAtoms": "10000000"
+                  },
+                  {
+                    "wallet": "0x00000000000000000000000000000000000a11ce",
+                    "eligibleAtoms": "20000000"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tranchesBps": [
+          10000
+        ]
+      },
+      "expected": {
+        "engineVersion": "pol-engine-v2",
+        "designVersion": "playpot-technical-plan-v0.4-20260917",
+        "chainId": 46630,
+        "epochId": 1,
+        "blockRange": {
+          "fromBlock": 1000,
+          "toBlock": 2000
+        },
+        "snapshotHash": "0x13aa2020ab709c3d4d51bb74fda67d1b3ae3dbbebbcd0d1d5ecb4a810fa2e38f",
+        "calculationVersion": "0xcf6e4c3e1375145279e634283536e2a124adf10254cdb2b58c0340375dad7b56",
+        "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+        "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+        "status": "computed",
+        "pauseReason": null,
+        "contributionAtoms": "15000000",
+        "effectivePriceScaled": "10000",
+        "marketTermAtoms": "750000000000000000000",
+        "navTermAtoms": "937500000000000000000",
+        "eAppAtoms": "750000000000000000000",
+        "bindingTerm": "market",
+        "weights": [
+          {
+            "protocolId": 1,
+            "contributionAtoms": "15000000",
+            "historyMeanAtoms": "15000000",
+            "weightAtoms": "15000000"
+          }
+        ],
+        "protocols": [
+          {
+            "protocolId": 1,
+            "rawShareAtoms": "750000000000000000000",
+            "effectiveCapBps": 2000,
+            "cappedRewardAtoms": "150000000000000000000",
+            "launchFillAtoms": "200000000000000000000"
+          }
+        ],
+        "retainedAtoms": "600000000000000000000",
+        "launchUnusedAtoms": "0",
+        "roots": [
+          {
+            "rootId": 1,
+            "protocolId": 1,
+            "bucket": "App",
+            "bucketIndex": 0,
+            "amountAtoms": "150000000000000000000",
+            "userPoolAtoms": "105000000000000000000",
+            "operatorShareAtoms": "45000000000000000000",
+            "splitDustAtoms": "0",
+            "userDustAtoms": "0",
+            "dustAtoms": "0",
+            "totalAtoms": "150000000000000000000",
+            "leafCount": 4,
+            "merkleRoot": "0x9f51c6471c4b81f97ebfb6816c8acea040eac0be3dfae9f2dc1aefb03ec7069b",
+            "assetTotalsHash": "0x718c734a2587902ef00144d632908262ecca40988dad1dae0945edcd87a5176d",
+            "leaves": [
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "31500000000000000000",
+                "allocationId": 0,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xc2dcb9338066e78e46ed71d5edb47058d51607ec6d971ca2d61178faf4b28e03",
+                "proof": [
+                  "0x64f8fe4a84f1e27628fe36751db19a4024cf26ed0ffb97c3ec6e5f26a3d5d156",
+                  "0xd41f44b42deb8b5877c6417acb325040e5b02018b745252adaaf75f82cdc1682"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000ca01",
+                "role": "user",
+                "rawAmountAtoms": "10500000000000000000",
+                "allocationId": 1,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x5761c18b4380b86b6b0184059862e4095bfd1be4b79a887e6c483d19a948d3d8",
+                "proof": [
+                  "0x0930df4a7560a526d77e1549ceb9bd7986c36d40cd740ea7f79899c1e51f35df",
+                  "0x92757ead9751364a729710719ca77502189e669eab786130f115bc8c0a0727ea"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "63000000000000000000",
+                "allocationId": 2,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x0930df4a7560a526d77e1549ceb9bd7986c36d40cd740ea7f79899c1e51f35df",
+                "proof": [
+                  "0x5761c18b4380b86b6b0184059862e4095bfd1be4b79a887e6c483d19a948d3d8",
+                  "0x92757ead9751364a729710719ca77502189e669eab786130f115bc8c0a0727ea"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "45000000000000000000",
+                "allocationId": 3,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0x64f8fe4a84f1e27628fe36751db19a4024cf26ed0ffb97c3ec6e5f26a3d5d156",
+                "proof": [
+                  "0xc2dcb9338066e78e46ed71d5edb47058d51607ec6d971ca2d61178faf4b28e03",
+                  "0xd41f44b42deb8b5877c6417acb325040e5b02018b745252adaaf75f82cdc1682"
+                ]
+              }
+            ]
+          },
+          {
+            "rootId": 2,
+            "protocolId": 1,
+            "bucket": "LaunchApp",
+            "bucketIndex": 3,
+            "amountAtoms": "200000000000000000000",
+            "userPoolAtoms": "140000000000000000000",
+            "operatorShareAtoms": "60000000000000000000",
+            "splitDustAtoms": "0",
+            "userDustAtoms": "0",
+            "dustAtoms": "0",
+            "totalAtoms": "200000000000000000000",
+            "leafCount": 4,
+            "merkleRoot": "0xbf43c98d3f351311f138d0e09deea3fe8cadec71ca4161179cdfe586b49da4e8",
+            "assetTotalsHash": "0x0c9a4e09891252b35f52a19115b8c07851e30226d2594df6c0dffd808fd2c23e",
+            "leaves": [
+              {
+                "beneficiary": "0x0000000000000000000000000000000000000b0b",
+                "role": "user",
+                "rawAmountAtoms": "42000000000000000000",
+                "allocationId": 0,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xcc660fbe8c1f43af9868030def296b9198fe018891fe3d5d89ba327456208a2d",
+                "proof": [
+                  "0xcd8cedc119a16995fdc35bd7482c5dfdfafe0e5a53fe1215482f4049802d7189",
+                  "0x297b67efc661137d737b55824c110821e684fa643ba8760f3c863a6fb1dd21fc"
+                ]
+              },
+              {
+                "beneficiary": "0x000000000000000000000000000000000000ca01",
+                "role": "user",
+                "rawAmountAtoms": "14000000000000000000",
+                "allocationId": 1,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xd71f5f76ad36618412ccec094c2cb4b30af4bb472702f03d554572168c6db088",
+                "proof": [
+                  "0xef9f83e33c1fbc9386ea0e985aaffa4167fa6e55988c6216994b537849a92f22",
+                  "0x4b40a6165a8bd0fee07e92195aedd80db43c76c5a918043195703a23e86444b1"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000a11ce",
+                "role": "user",
+                "rawAmountAtoms": "84000000000000000000",
+                "allocationId": 2,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xef9f83e33c1fbc9386ea0e985aaffa4167fa6e55988c6216994b537849a92f22",
+                "proof": [
+                  "0xd71f5f76ad36618412ccec094c2cb4b30af4bb472702f03d554572168c6db088",
+                  "0x4b40a6165a8bd0fee07e92195aedd80db43c76c5a918043195703a23e86444b1"
+                ]
+              },
+              {
+                "beneficiary": "0x00000000000000000000000000000000000d0be1",
+                "role": "operator",
+                "rawAmountAtoms": "60000000000000000000",
+                "allocationId": 3,
+                "trancheId": 0,
+                "houseId": 0,
+                "asset": "0x0000000000000000000000000000000000000907",
+                "leafHash": "0xcd8cedc119a16995fdc35bd7482c5dfdfafe0e5a53fe1215482f4049802d7189",
+                "proof": [
+                  "0xcc660fbe8c1f43af9868030def296b9198fe018891fe3d5d89ba327456208a2d",
+                  "0x297b67efc661137d737b55824c110821e684fa643ba8760f3c863a6fb1dd21fc"
+                ]
+              }
+            ]
+          }
+        ],
+        "proposals": [
+          {
+            "rootId": 1,
+            "epochId": 1,
+            "protocolId": 1,
+            "bucket": 0,
+            "total": "150000000000000000000",
+            "leafCount": 4,
+            "merkleRoot": "0x9f51c6471c4b81f97ebfb6816c8acea040eac0be3dfae9f2dc1aefb03ec7069b",
+            "snapshotHash": "0x13aa2020ab709c3d4d51bb74fda67d1b3ae3dbbebbcd0d1d5ecb4a810fa2e38f",
+            "calculationVersion": "0xcf6e4c3e1375145279e634283536e2a124adf10254cdb2b58c0340375dad7b56",
+            "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+            "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+            "scheduleId": 1,
+            "expectedLedgerVersion": 7
+          },
+          {
+            "rootId": 2,
+            "epochId": 1,
+            "protocolId": 1,
+            "bucket": 3,
+            "total": "200000000000000000000",
+            "leafCount": 4,
+            "merkleRoot": "0xbf43c98d3f351311f138d0e09deea3fe8cadec71ca4161179cdfe586b49da4e8",
+            "snapshotHash": "0x13aa2020ab709c3d4d51bb74fda67d1b3ae3dbbebbcd0d1d5ecb4a810fa2e38f",
+            "calculationVersion": "0xcf6e4c3e1375145279e634283536e2a124adf10254cdb2b58c0340375dad7b56",
+            "rightsVersion": "0xc5e453ee0b6281196b80952caac5cb838e0243ffcb8844444bf451f639a0e535",
+            "eligibilityVersion": "0xb7b183acdb04bf00bbb5ce33d0ad486894bd770940322056ac17280d84b64d63",
+            "scheduleId": 1,
+            "expectedLedgerVersion": 7
+          }
+        ]
+      }
+    }
+  ]
+}

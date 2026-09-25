@@ -1,0 +1,15 @@
+{
+  "initializationId": "batch08-explicit-fixture",
+  "initializedAtMs": 1000,
+  "accounts": [{ "accountId": "alice" }, { "accountId": "bob" }],
+  "assets": [
+    { "assetId": "test-six", "symbol": "TEST6", "decimals": 6 },
+    { "assetId": "test-eighteen", "symbol": "TEST18", "decimals": 18 }
+  ],
+  "balances": [
+    { "accountId": "alice", "assetId": "test-six", "amountAtoms": "1234567" },
+    { "accountId": "bob", "assetId": "test-six", "amountAtoms": "0" },
+    { "accountId": "alice", "assetId": "test-eighteen", "amountAtoms": "9007199254740993123456789" },
+    { "accountId": "bob", "assetId": "test-eighteen", "amountAtoms": "11" }
+  ]
+}

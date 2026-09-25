@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "label": "Governance decisions after the mainnet deployment: PROPOSAL of 2026-09-23 (MAINNET-PARAMS-PROPOSAL.md), not decisions. A null input is supplied by people or computed on the day; every complete input builds through tests/platform-rehearsal/deploy/proposals.ts.",
+  "decisions": [
+    {
+      "action": "register-reward-schedule",
+      "when": "with the first batch after the governance batch",
+      "section": "7",
+      "input": {
+        "delays": [
+          0,
+          2592000,
+          5184000
+        ]
+      }
+    },
+    {
+      "action": "set-buyback-limits",
+      "when": "with the first batch",
+      "section": "9",
+      "input": {
+        "maxBatch": "1000000000",
+        "minDepth": "2000000000",
+        "maxSlippageBps": 250,
+        "maxParticipationBps": 1000,
+        "maxPriceAge": 90000
+      }
+    },
+    {
+      "action": "set-issuance-limits",
+      "when": "with the first batch; issuance stays shut until the guard is set",
+      "section": "11",
+      "input": {
+        "monthlyCapBps": 200,
+        "referenceMultipleBps": 13000,
+        "floorMultipleBps": 11500,
+        "maxDiscountBps": 800,
+        "minObservationWindow": 2592000,
+        "navMaxAge": "3024000"
+      }
+    },
+    {
+      "action": "set-play-price-source",
+      "input": {
+        "factory": "0x1f7d7550b1b028f7571e69a784071f0205fd2efa",
+        "quote": null,
+        "fee": null,
+        "windowSeconds": 1800,
+        "referenceWindowSeconds": 14400,
+        "maxDeviationBps": 500,
+        "minDepth": null,
+        "depthBandBps": 200,
+        "maxQuietSeconds": 86400,
+        "quoteUsdFeed": null,
+        "unitUsdFeed": null,
+        "maxFeedAgeSeconds": null,
+        "sequencerFeed": "none",
+        "sequencerGraceSeconds": 0
+      },
+      "when": "once the PLAY pool exists and remembers the reference window; before the season's first round ends",
+      "section": "10"
+    },
+    {
+      "action": "open-play-season",
+      "when": "once the PLAY pricing is in place (MAINNET-PARAMS-PROPOSAL.md section 10)",
+      "section": "10",
+      "input": {
+        "id": 1,
+        "budgetAtoms": "578880000000000000000000",
+        "reservedAtoms": "578879999999999999999970",
+        "rewardBasisPoints": 900
+      }
+    },
+    {
+      "action": "freeze-sale-terms",
+      "when": "with the first batch; the sale opens after the delay",
+      "section": "8",
+      "input": {
+        "priceWeiPerSeat": "300000000000000000",
+        "seatsForSale": "1500",
+        "softCapSeats": "600",
+        "saleStart": null,
+        "saleEnd": null,
+        "settleBy": null,
+        "activationTime": null,
+        "eligibilityRoot": null,
+        "termsHash": null,
+        "uses": [
+          {
+            "to": null,
+            "bps": 3300
+          },
+          {
+            "to": null,
+            "bps": 3400
+          },
+          {
+            "to": null,
+            "bps": 2300
+          },
+          {
+            "to": null,
+            "bps": 1000
+          }
+        ]
+      }
+    },
+    {
+      "action": "freeze-pool-terms",
+      "when": "after the sale settles and the LP ETH is wrapped into the vault",
+      "section": "5",
+      "input": {
+        "token0": null,
+        "token1": null,
+        "fee": 10000,
+        "tickLower": -887200,
+        "tickUpper": 887200,
+        "amount0": null,
+        "amount1": null,
+        "amount0Min": null,
+        "amount1Min": null,
+        "sqrtPriceX96": null,
+        "sqrtPriceMinX96": null,
+        "sqrtPriceMaxX96": null,
+        "observationCardinalityNext": 500,
+        "termsHash": null
+      }
+    },
+    {
+      "action": "set-period-policy",
+      "when": "before the first capital period starts",
+      "section": "9",
+      "input": {
+        "periodId": 1,
+        "buybackBudget": null,
+        "partnerBudget": null,
+        "carryOverBps": 5000
+      }
+    },
+    {
+      "action": "initialise-guard",
+      "when": "after the first confirmed NAV following the settlement",
+      "section": "11",
+      "input": {
+        "guard": null
+      }
+    },
+    {
+      "action": "open-bond-program",
+      "when": "stage 5: once the oracle holds thirty days and depth clears minDepth",
+      "section": "11",
+      "input": {
+        "asset": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+        "assetDecimals": 6,
+        "discountBps": 500,
+        "vestingSeconds": 1209600,
+        "capacity": "25000000000000000000000",
+        "opensAt": null,
+        "closesAt": null
+      }
+    },
+    {
+      "action": "set-strategy-limits",
+      "when": "stage 4: once a Stock Token is verified and approved",
+      "section": "11",
+      "input": {
+        "totalBps": 2000,
+        "perUnderlyingBps": 500,
+        "cashFloorBps": 3000,
+        "maxPriceDeviationBps": 200,
+        "maxExitSlippageBps": 300,
+        "minRebalanceInterval": 86400,
+        "cashFloorAbsolute": null,
+        "maxTicket": "10000000000",
+        "navMaxAge": "3024000"
+      }
+    }
+  ]
+}

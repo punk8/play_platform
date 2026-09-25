@@ -1,0 +1,64 @@
+{
+  "engineVersion": "pol-engine-v2",
+  "designVersion": "playpot-technical-plan-v0.4-20260917",
+  "chainId": 46630,
+  "epochId": 2,
+  "blockRange": { "fromBlock": 120000, "toBlock": 250000 },
+  "distributor": "0x9b98b0750d71dbdbd651ca63eb989b020a249d58",
+  "asset": "0x0000000000000000000000000000000000000907",
+  "nextRootId": 3,
+  "ledgerVersion": 12,
+  "scheduleId": 2,
+  "tranchesBps": [5000, 2500, 2500],
+  "rightsVersion": "dailypot-user-rules-v1",
+  "eligibilityVersion": "pol-eligibility-v1",
+  "units": { "potUnit": "1000000000000000000", "stablecoinUnit": "1000000", "priceScale": "1000000" },
+  "price": {
+    "marketReferencePriceScaled": "12500",
+    "marketBlock": 249990,
+    "navScaled": "6000",
+    "navBlock": 249980,
+    "maxAgeBlocks": 300
+  },
+  "budget": {
+    "appBudgetAtoms": "40000000000000000000000",
+    "launchAppBudgetAtoms": "20000000000000000000000",
+    "launchAppProtocolId": 1,
+    "marketCapBps": 5000,
+    "navCapBps": 2500,
+    "singleDappCapBps": 2500,
+    "affiliatedCapBps": 2000
+  },
+  "protocols": [
+    {
+      "protocolId": 1,
+      "label": "dailypot (illustrative snapshot, not a decision)",
+      "affiliated": true,
+      "userShareBps": 7000,
+      "operator": "0x00000000000000000000000000000000000d0be1",
+      "contributions": [
+        { "txHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "amountAtoms": "2250000000" },
+        { "txHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "amountAtoms": "2250000000" }
+      ],
+      "history": [{ "epochId": 1, "contributionAtoms": "3000000000" }],
+      "participation": [
+        {
+          "roundId": 31,
+          "entries": [
+            { "wallet": "0x00000000000000000000000000000000000a11ce", "eligibleAtoms": "5000000000" },
+            { "wallet": "0x0000000000000000000000000000000000000b0b", "eligibleAtoms": "3000000000" },
+            { "wallet": "0x000000000000000000000000000000000000ca01", "eligibleAtoms": "1000000000" }
+          ]
+        },
+        {
+          "roundId": 32,
+          "entries": [
+            { "wallet": "0x00000000000000000000000000000000000a11ce", "eligibleAtoms": "7000000000" },
+            { "wallet": "0x000000000000000000000000000000000000da3e", "eligibleAtoms": "9000000001" },
+            { "wallet": "0x000000000000000000000000000000000000e5e5", "eligibleAtoms": "4999999999" }
+          ]
+        }
+      ]
+    }
+  ]
+}
