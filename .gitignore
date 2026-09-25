@@ -9,6 +9,7 @@
 **/.local/
 **/.vercel/
 **/coverage/
+**/__pycache__/
 **/*.tsbuildinfo
 **/next-env.d.ts
 .DS_Store

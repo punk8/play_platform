@@ -389,7 +389,7 @@ export async function runPlatformRehearsal(options: RehearsalOptions): Promise<R
   const treasury = treasuryView(ledger, symbols);
   const distributions = distributionsView(ledger, symbols);
   check('the three views render from the ledger', overview.state === 'ready' && treasury.state === 'ready' && distributions.state === 'ready', `${overview.state} ${treasury.state} ${distributions.state}`);
-  if (overview.state === 'ready') check('the overview lists Dailypot first with its contribution rate', overview.dapps[0]?.name === 'Dailypot' && overview.dapps[0]?.contributionRate === '15.00%', JSON.stringify(overview.dapps[0]));
+  if (overview.state === 'ready') check('the overview lists Rollpot first with its contribution rate', overview.dapps[0]?.name === 'Rollpot' && overview.dapps[0]?.contributionRate === '15.00%', JSON.stringify(overview.dapps[0]));
 
   return Object.freeze({
     mode: 'local-anvil', executionKind: 'no-funds-rehearsal', chainId, rpcUrl: options.rpcUrl,
