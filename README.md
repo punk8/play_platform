@@ -2,6 +2,18 @@
 
 Playpot is the platform. Its daily draw is a separate app in [roll_pot](https://github.com/punk8/roll_pot), branded **Rollpot**.
 
+## Screenshots
+
+These screenshots show the local demo environment. Balances, dates and rewards are sample chain data, not a live deployment.
+
+**Platform overview** — dApp contributions and rewards across epochs.
+
+![Playpot platform overview with contribution and reward charts](docs/screenshots/platform-overview.png)
+
+**Treasury** — recorded revenue, asset balances and POT supply.
+
+![Playpot treasury showing vault balance, reward reserve and POT supply](docs/screenshots/platform-treasury.png)
+
 ## Repository layout
 
 - `playpot/` — Next.js platform site and public ledger API. Deploy this directory as the web project.
