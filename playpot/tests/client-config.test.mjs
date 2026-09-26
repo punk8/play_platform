@@ -85,16 +85,14 @@ test('CC02 the chain, RPC, explorer and contract addresses reach the browser onl
   assert.deepEqual(offenders, []);
 });
 
-test('CC03 the wallet Providers are mounted once, in the root layout, with the request-time configuration', () => {
+test('CC03 the public introduction does not mount wallet Providers', () => {
   const mounts = walk(SRC).flatMap(file => {
     const source = readFileSync(file, 'utf8');
     return [...source.matchAll(/<Providers\b([^>]*)>/g)].map(match => ({ file: name(file), attributes: match[1] }));
   });
-  // One JSX mount for the whole site (the provider module and comments only name it): a connection carries across
-  // pages, and the top bar shows the same wallet the panels use.
+  // Keep wallet initialization out of the prelaunch experience. Legacy panels stay available in source.
   const jsx = mounts.filter(mount => mount.file.endsWith('.tsx') && mount.file !== 'src/components/site/providers.tsx');
-  assert.deepEqual(jsx.map(mount => mount.file), ['src/app/layout.tsx']);
-  for (const mount of mounts) assert.match(mount.attributes, /config=\{publicConfig\(\)\}/, `${mount.file} mounts Providers without the public config`);
+  assert.deepEqual(jsx.map(mount => mount.file), []);
 });
 
 test('CC04 the wallet knows the platform chain whenever one is configured', () => {

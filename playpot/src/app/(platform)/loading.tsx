@@ -1,16 +1,6 @@
-import { PageHead } from '@/components/platform/ledger-blocks';
-import { PlatformShell } from '@/components/platform/platform-shell';
+import { SiteShell } from '@/components/public/site-shell';
 
-/**
- * Shown the moment a platform page is opened, while it reads the ledger and the chain (a slow node can take seconds).
- * The frame stays in place; only the page body waits, and it says what it is doing.
- */
+/** Keep the public introduction free of financial panels while a route loads. */
 export default function Loading() {
-  return <PlatformShell current="">
-    <PageHead title="Reading the ledger…" />
-    <div className="notice" role="status" aria-live="polite">
-      <span className="lbl">One moment</span>
-      <p>The figures on this page are read from the public ledger and the chain when it opens; nothing is shown before they arrive.</p>
-    </div>
-  </PlatformShell>;
+  return <SiteShell><div className="public-page-intro" role="status"><p className="public-eyebrow">PLAYPOT</p><p>Opening the next chapter…</p></div></SiteShell>;
 }

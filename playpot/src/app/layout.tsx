@@ -1,24 +1,20 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Providers } from '@/components/site/providers';
 import { site } from '@/lib/config';
-import { publicConfig } from '@/lib/platform/config';
 import './globals.css';
 
-// Site-wide defaults for the Playpot platform. Product pages (Rollpot at /rollpot) set their own title and share card.
-// The wallet providers are mounted once here, with the configuration the server read, so a connection carries
-// across every page instead of reconnecting on each navigation.
+// The public introduction does not request a wallet or initialize financial app providers.
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: 'Playpot',
-  description: 'Playpot is the platform behind Rollpot, the daily draw.',
+  description: 'A kingdom built through real activity, shared reserves, and verified contribution. Meet the Playpot ecosystem.',
   applicationName: 'Playpot',
   icons: { icon: '/playpot/brand-icon.png', apple: '/playpot/brand-icon.png' },
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: '#0b0c09', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#081711', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="en"><body><Providers config={publicConfig()}>{children}</Providers></body></html>;
+  return <html lang="en"><body>{children}</body></html>;
 }

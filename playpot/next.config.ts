@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  // Keep the future financial platform reversible while the public introduction is live.
+  async redirects() {
+    return ['kingdom', 'founding', 'house', 'distributions', 'support', 'treasury', 'bond'].map(path => ({
+      source: `/${path}/:path*`, destination: '/', permanent: false,
+    }));
+  },
   // Wallet SDKs pull optional React Native / logger modules that do not exist in a web build.
   webpack: (config) => {
     config.resolve.fallback = { ...config.resolve.fallback, "@react-native-async-storage/async-storage": false, "pino-pretty": false };
