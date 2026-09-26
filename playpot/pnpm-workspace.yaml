@@ -1,0 +1,11 @@
+overrides:
+  # The Wagmi 2 connector pins an older provider with vulnerable URI decoding.
+  '@wagmi/connectors>@walletconnect/ethereum-provider': 2.25.0
+  # 1.1.1 only raises Node's minimum to 22; 1.1.0 has identical type exports.
+  '@wallet-standard/wallet@1.1.0>@wallet-standard/base': 1.1.0
+  # Keep the CommonJS-compatible UUID security backport for legacy MetaMask SDKs.
+  '@metamask/sdk>uuid': 11.1.1
+  '@metamask/sdk-communication-layer>uuid': 11.1.1
+  '@metamask/utils>uuid': 11.1.1
+  # Some wallet SDKs pin older viem releases that in turn pin vulnerable ws 8.x.
+  'ws@>=8.0.0 <8.21.3': 8.21.3
