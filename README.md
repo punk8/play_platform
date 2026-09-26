@@ -32,6 +32,8 @@ The public introduction (`/`, `/apps`, `/whitepaper` and `/rollpot`) needs no da
 
 The retained ledger APIs need separate setup before use: start from `playpot/.env.example`, apply `playpot/sql/platform_ledger.sql` to a platform database, configure the platform contract addresses, and set `PLATFORM_INDEXER_SECRET` for `POST /api/platform/index`. The legacy `GET /api/integrations/rollpot/events` route remains in source; the independent Rollpot app now indexes its own chain events through Goldsky and does not depend on that route.
 
+The public Vercel deployment has no scheduled platform indexer because the platform ledger is not configured. The old ten-minute Vercel cron is incompatible with a Hobby plan. Reintroduce scheduling only when the platform database, contracts, indexer secret and a suitable job runner are ready.
+
 Set `NEXT_PUBLIC_ROLLPOT_URL` to the separately deployed Rollpot website so the platform app tile links to it. `/rollpot` is a local preview until that URL is configured.
 
 The original mixed repository had committed environment files. This repository starts with fresh Git history and includes templates only. Create new deployment secrets; do not reuse any credential from the old repository.

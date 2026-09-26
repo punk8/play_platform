@@ -14,15 +14,11 @@ test('SC01 the indexing step answers the method a scheduled job actually sends',
   assert.equal(/export async function (GET|POST)\(/.test(route), false, 'one implementation, two methods');
 });
 
-test('SC02 the schedule is declared, and it points at the route that exists', () => {
+test('SC02 the public site does not schedule the unconfigured platform indexer', () => {
   const config = JSON.parse(source('vercel.json'));
   assert.equal(Array.isArray(config.crons), true, 'a cron list');
-  assert.equal(config.crons.length, 1);
-  const [cron] = config.crons;
-  assert.equal(cron.path, '/api/platform/index');
-  // The path has to be a real route, or the schedule fires into nothing.
-  assert.doesNotThrow(() => source(`src/app${cron.path}/route.ts`), 'the declared path is a route in this app');
-  assert.match(cron.schedule, /^(\*|[0-9,\-/*]+)(\s+[0-9,\-/*]+){4}$/, 'five cron fields');
+  assert.deepEqual(config.crons, []);
+  assert.doesNotThrow(() => source('src/app/api/platform/index/route.ts'), 'the manual route remains available');
 });
 
 test('SC03 the secret is required, and its absence is a refusal rather than an open door', () => {
