@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Playpot launch site: Round #1 early tickets, reserved by wallet signature, shown live in the 3D raffle drum.",
+  "description": "Playpot public introduction: the ecosystem mechanism, shared external reserves, whitepaper, and app directory beginning with Rollpot.",
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",

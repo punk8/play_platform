@@ -1,13 +1,10 @@
 import Link from 'next/link';
-import { PlatformShell } from '@/components/platform/platform-shell';
-import { site } from '@/lib/config';
+import Image from 'next/image';
+import { Arrow, SiteShell } from '@/components/public/site-shell';
+import { rollpotLink, X_URL } from '@/lib/public-site';
 
-export const metadata = { title: 'Rollpot on Playpot' };
+export const metadata = { title: 'Rollpot — The first app on Playpot', description: 'Meet Rollpot, the daily draw and the first app planned for the Playpot ecosystem.' };
 
 export default function RollpotPage() {
-  return <PlatformShell current="/rollpot">
-    <h1>Rollpot</h1>
-    <p>The daily draw on Playpot is opening soon.</p>
-    {site.rollpotPath !== '/rollpot' && <Link href={site.rollpotPath}>Visit Rollpot</Link>}
-  </PlatformShell>;
+  return <SiteShell current="rollpot"><section className="rollpot-intro"><Link href="/apps" className="public-text-link back-link">← All apps</Link><div className="rollpot-preview"><div><p className="public-eyebrow">THE FIRST APP IN THE KINGDOM</p><h1>Rollpot<em>A little anticipation.<br />A daily possibility.</em></h1><span className="public-status"><i />{rollpotLink.status}</span><p className="rollpot-description">A daily draw designed around a simple idea: a shared moment of play can be part of something larger.</p><div className="public-actions">{rollpotLink.external ? <a className="public-button gold" href={rollpotLink.href} target="_blank" rel="noopener noreferrer">Visit Rollpot <Arrow diagonal /></a> : <a className="public-button gold" href={X_URL} target="_blank" rel="noopener noreferrer">Follow the launch on X <Arrow diagonal /></a>}</div></div><div className="rollpot-art"><div className="rollpot-arch" /><Image src="/playpot/step-drum.png" width={1000} height={750} preload alt="An illustrated raffle drum filled with Rollpot tickets." /><span className="rollpot-art-label">A NEW CHAPTER IN PLAY</span></div></div></section><section className="rollpot-notes public-section"><div><span className="public-eyebrow">01 / THE EXPERIENCE</span><h2>Simple by design.</h2><p>One daily draw, built around the anticipation of a shared round. The app will publish its full rules and availability when it opens.</p></div><div><span className="public-eyebrow">02 / THE CONNECTION</span><h2>Part of the kingdom.</h2><p>Rollpot is intended to contribute a share of real app revenue to the Playpot ecosystem, beginning the shared reserve cycle.</p></div><div><span className="public-eyebrow">03 / THE NEXT STEP</span><h2>Follow the story.</h2><p>{rollpotLink.external ? 'Explore the Rollpot app for its current rules and availability.' : 'Opening details and app rules will be shared on Playpot’s official X account. Follow along as the first chapter takes shape.'}</p><Link className="public-text-link" href="/#mechanism">See the mechanism <Arrow /></Link></div></section></SiteShell>;
 }

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 
-// The platform route group: Kingdom Overview at the root plus the six platform pages. Each page renders its own
-// shell with the active navigation entry, so this layout only scopes metadata defaults.
+// Home uses the public shell. Future platform routes remain in source behind temporary redirects.
 export default function PlatformLayout({ children }: Readonly<{ children: ReactNode }>) {
   return children;
 }
