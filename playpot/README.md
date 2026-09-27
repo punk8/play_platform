@@ -4,7 +4,7 @@ This Next.js app serves Playpot's prelaunch introduction, interactive mechanism,
 
 Use the pinned package manager (`pnpm@10.10.0`): run `pnpm install --frozen-lockfile`, `pnpm test`, then `pnpm build`. The public pages do not require a wallet connection, contracts or a database. Run `pnpm dev` for local development.
 
-The public routes are `/`, `/apps`, `/whitepaper` and `/rollpot`. Set `NEXT_PUBLIC_ROLLPOT_URL` to the separate Rollpot site's HTTP(S) URL when available; otherwise its entry opens the local preview. X links point to [PlayPotFun](https://x.com/PlayPotFun).
+The public routes are `/`, `/apps`, `/whitepaper` and `/rollpot`. Set `NEXT_PUBLIC_ROLLPOT_URL=https://rollpot.playpot.fun/` to open the independent Rollpot site; otherwise its entry opens the local preview. X links point to [PlayPotFun](https://x.com/PlayPotFun).
 
 The previous Kingdom dashboard, Founding, House, Distributions, Support, Treasury and Bond routes temporarily redirect to the introduction. Their implementation and the ledger APIs are retained for later integration; restoring those pages also requires restoring their wallet-provider boundary. Public pages do not load that wallet provider.
 
