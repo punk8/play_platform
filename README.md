@@ -34,7 +34,7 @@ The retained ledger APIs need separate setup before use: start from `playpot/.en
 
 The public Vercel deployment has no scheduled platform indexer because the platform ledger is not configured. The old ten-minute Vercel cron is incompatible with a Hobby plan. Reintroduce scheduling only when the platform database, contracts, indexer secret and a suitable job runner are ready.
 
-Set `NEXT_PUBLIC_ROLLPOT_URL` to the separately deployed Rollpot website so the platform app tile links to it. `/rollpot` is a local preview until that URL is configured.
+Set `NEXT_PUBLIC_ROLLPOT_URL=https://rollpot.playpot.fun/` so the platform app tile opens the independent Rollpot website. `/rollpot` is a local preview until that URL is configured.
 
 The original mixed repository had committed environment files. This repository starts with fresh Git history and includes templates only. Create new deployment secrets; do not reuse any credential from the old repository.
 
