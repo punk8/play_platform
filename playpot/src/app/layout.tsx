@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'Playpot',
   description: 'A kingdom built through real activity, shared reserves, and verified contribution. Meet the Playpot ecosystem.',
   applicationName: 'Playpot',
-  icons: { icon: '/playpot/brand-icon.png', apple: '/playpot/brand-icon.png' },
+  icons: { icon: '/playpot/logo.png', apple: '/playpot/logo.png' },
   robots: { index: true, follow: true },
 };
 
