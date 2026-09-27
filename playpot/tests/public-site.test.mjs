@@ -32,6 +32,20 @@ test('PUBLIC03 the root and home loading boundary do not initialize wallet or le
   }
 });
 
+test('PUBLIC05 links to X end with the X logo in place of the word, labelled for screen readers', () => {
+  for (const file of ['../src/components/public/site-shell.tsx', '../src/app/rollpot/page.tsx']) {
+    const source = readFileSync(new URL(file, import.meta.url), 'utf8');
+    const links = [...source.matchAll(/<a [^>]*href=\{X_URL\}[^>]*>([\s\S]*?)<\/a>/g)].map(match => match[1]);
+    assert.ok(links.length > 0, `${file} links to X`);
+    for (const content of links) {
+      assert.match(content, /^Follow (the launch )?on <XLogo label="X" \/>$/, `${file}: ${content}`);
+      assert.doesNotMatch(content, /<Arrow/, `${file}: ${content}`);
+    }
+  }
+  const shell = readFileSync(new URL('../src/components/public/site-shell.tsx', import.meta.url), 'utf8');
+  assert.match(shell, /role: 'img', 'aria-label': label/, 'a labelled logo is announced as the word it replaces');
+});
+
 test('PUBLIC04 the public links point to the official account and a real PDF document', () => {
   assert.equal(X_URL, 'https://x.com/PlayPotFun');
   const pdf = readFileSync(new URL(`../public${WHITEPAPER_PDF}`, import.meta.url));

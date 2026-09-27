@@ -1,0 +1,10 @@
+/*
+ * The picture and the live model fill the whole art panel, so the soft shadow reaches the card edge uncropped,
+ * and crossfade once the model has drawn.
+ * The box must not start a stacking context, or the picture's multiply blend stops at it instead of reaching the card.
+ */
+.drum-canvas{position:absolute;inset:0}
+.drum-picture{position:absolute;inset:0;width:100%;height:100%;padding:4% 6% 10%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .6s}
+.drum-webgl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.drum-canvas.is-model .drum-webgl{opacity:1}
+.drum-canvas.is-model .drum-picture{opacity:0}

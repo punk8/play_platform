@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { AppFeature } from '@/components/public/app-feature';
+import { HeroScene } from '@/components/public/hero-scene';
 import { Mechanism } from '@/components/public/mechanism';
 import { Arrow, SiteShell } from '@/components/public/site-shell';
 import { BrandMark } from '@/components/site/brand-mark';
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return <SiteShell>
     <section className="public-hero">
-      <div className="hero-art"><Image src="/playpot/kingdom-journey.webp" fill sizes="(max-width: 760px) 100vw, 70vw" preload alt="An engraved mountain kingdom with a moonlit citadel, forest paths, bridges and a winding river." /></div>
-      <div className="hero-copy"><p className="public-eyebrow"><span className="eyebrow-line" />THE KINGDOM OF PLAY</p><h1>Small moments.<br /><em>A lasting<br />kingdom.</em></h1><p className="hero-description">Apps contribute real revenue. Revenue builds a shared reserve of external assets. Verified contributions can earn bounded POT incentives, helping the ecosystem grow.</p><div className="public-actions"><Link href="/#mechanism" className="public-button gold">Discover the mechanism <Arrow /></Link><Link href="/whitepaper" className="public-text-link">Read the whitepaper <Arrow diagonal /></Link></div><p className="hero-footnote"><i />A kingdom in the making. The story starts here.</p></div>
-      <div className="hero-edition" aria-hidden="true"><span>PLAYPOT</span><span>FIELD NOTES · 01</span></div>
+      <HeroScene />
+      <div className="hero-copy"><h1><span className="hero-line line-1">Small moments.</span><br /><em><span className="hero-line line-2">A lasting</span><br /><span className="hero-line line-3">kingdom.</span></em></h1><p className="hero-description">Apps contribute real revenue. Revenue builds a shared reserve of external assets. Verified contributions can earn bounded POT incentives, helping the ecosystem grow.</p><div className="public-actions"><Link href="/#mechanism" className="public-button gold">Discover the mechanism <Arrow /></Link><Link href="/whitepaper" className="public-text-link">Read the whitepaper <Arrow diagonal /></Link></div><p className="hero-footnote"><i />A kingdom in the making. The story starts here.</p></div>
+      <div className="hero-scroll-cue" aria-hidden="true"><span>BEGIN THE JOURNEY</span><i /></div>
     </section>
     <div className="public-principles" aria-label="Playpot principles"><span>Rooted in real activity</span><i>✦</i><span>Built on shared reserves</span><i>✦</i><span>Recognizing real contribution</span></div>
     <section id="mechanism" className="public-section mechanism-section">

@@ -1,0 +1,27 @@
+/*
+ * Playpot type system: three families, seven sizes, nothing below 12px.
+ * Every text style on the public site is one of these roles. Headings scale fluidly, so no breakpoint resizes text.
+ * Layout, colour and weight stay with each component; size, leading, tracking and family live only here.
+ */
+.public-site{--font-serif:Georgia,'Times New Roman',serif;--font-sans:Playpot Sans,Arial,sans-serif;--font-mono:Playpot Mono,monospace;--type-label:12px;--type-small:14px;--type-body:16px;--type-lead:20px;--type-title:28px;--type-heading:clamp(40px,4.6vw,60px);--type-display:clamp(60px,min(7vw,11vh),96px);font-size:var(--type-body);line-height:1.75}
+
+/* Label: mono capitals for eyebrows, kickers, status, counters and captions. */
+.public-site .public-eyebrow,.public-site .public-brand small,.public-site .app-kicker,.public-site .public-status,.public-site .app-art-caption,.public-site .directory-heading,.public-site .footer-bottom,.public-site .rollpot-art-label,.public-site .whitepaper-contents nav a>span,.public-site .whitepaper-chapter h3,.public-site .hero-scroll-cue,.public-site .mechanism-topline,.public-site .map-label,.public-site .mechanism-tabs button>span,.public-site .mechanism-result{font-family:var(--font-mono);font-size:var(--type-label);font-weight:400;line-height:1.5;letter-spacing:.12em;text-transform:uppercase}
+
+/* Small: navigation, actions and supporting notes. */
+.public-site .public-nav,.public-site .public-button,.public-site .public-text-link,.public-site .hero-footnote,.public-site .mechanism-disclosure,.public-site .app-story>.app-small,.public-site .footer-links,.public-site .whitepaper-contents nav a,.public-site .back-link,.public-site .mechanism-tabs button{font-size:var(--type-small);line-height:1.6;letter-spacing:0}
+
+/* Body: every paragraph. */
+.public-site .hero-description,.public-site .public-principles,.public-site .section-heading>p,.public-site .app-story>p,.public-site .public-paper-banner>p:not(.public-eyebrow),.public-site .public-page-intro>p:not(.public-eyebrow),.public-site .directory-future p,.public-site .whitepaper-chapter>p:not(.public-eyebrow),.public-site .rollpot-description,.public-site .rollpot-notes p,.public-site .story-copy>p:not(.public-eyebrow){font-size:var(--type-body);line-height:1.75;letter-spacing:0}
+
+/* Lead: serif passages that open or close a document. */
+.public-site .document-preface>p:not(.public-eyebrow),.public-site .document-end>p{font-family:var(--font-serif);font-size:var(--type-lead);line-height:1.6;letter-spacing:0}
+
+/* Title: serif names of steps, chapters and cards, and the wordmark. */
+.public-site .public-brand>span,.public-site .footer-brand span,.public-site .app-story h3>span,.public-site .directory-future h2,.public-site .whitepaper-chapter h2,.public-site .rollpot-preview h1 em,.public-site .rollpot-notes h2,.public-site .story-copy h3{font-family:var(--font-serif);font-size:var(--type-title);line-height:1.25;letter-spacing:-.015em}
+
+/* Heading: section and page headings. */
+.public-site .section-heading h2,.public-site .app-story h3,.public-site .public-paper-banner h2,.public-site .public-page-intro h1{font-family:var(--font-serif);font-size:var(--type-heading);line-height:1.1;letter-spacing:-.03em}
+
+/* Display: the one headline per page that sets the tone. */
+.public-site .public-hero h1,.public-site .rollpot-preview h1{font-family:var(--font-serif);font-size:var(--type-display);line-height:1;letter-spacing:-.045em}
