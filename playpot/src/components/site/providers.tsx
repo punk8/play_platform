@@ -38,7 +38,7 @@ function walletConfig(config: PublicChainConfig) {
     appName: 'Playpot',
     appDescription: 'A little ticket. A big possibility. Reserve an early ticket for Round #1.',
     appUrl: site.url,
-    appIcon: `${site.url}/playpot/brand-icon.png`,
+    appIcon: `${site.url}/playpot/logo.png`,
     projectId: site.walletConnectProjectId || 'missing-walletconnect-project-id',
     chains,
     // The generic browser-wallet entry keeps less common extensions usable alongside the named ones.

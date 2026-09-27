@@ -7,6 +7,7 @@ import { rollpotConfig } from '@/lib/rollpot/config';
 import { Icon, type IconName } from './icons';
 import { MobileNav } from './mobile-nav';
 import { WalletButton } from './wallet-button';
+import { BrandMark } from '@/components/site/brand-mark';
 import './vault.css';
 
 const ICONS: Record<string, IconName> = { '/kingdom': 'kingdom', '/founding': 'founding', '/house': 'house', '/distributions': 'distributions', '/support': 'support', '/treasury': 'treasury', '/bond': 'coins' };
@@ -21,7 +22,7 @@ const ROLLPOT_LINKS: readonly Readonly<{ href: string; label: string }>[] = roll
 /** The platform's frame: an icon rail with the six pages, the apps that run on the platform as tiles, and the wallet at the bottom. */
 export function Rail({ current }: { current: string }) {
   return <nav className="rail" aria-label="Playpot platform">
-    <Link className="logo" href="/" aria-label="Playpot"><Image unoptimized src="/playpot/brand-icon.png" width={34} height={35} alt="" /></Link>
+    <Link className="logo" href="/" aria-label="Playpot"><BrandMark width={34} height={35} /></Link>
     {PLATFORM_NAV.filter(item => item.href !== '/rollpot').map(item => <Link key={item.href} href={item.href} className={`item${item.href === current ? ' active' : ''}`} aria-current={item.href === current ? 'page' : undefined}>
       <Icon name={ICONS[item.href] ?? 'kingdom'} size={20} />{RAIL_LABELS[item.href] ?? item.label}
     </Link>)}
@@ -56,7 +57,7 @@ export function DrawerNav({ current }: { current: string }) {
 function Footer({ line }: { line?: string }) {
   return <footer className="site-footer">
     <div className="cols">
-      <div><Link className="brand" href="/" aria-label="Playpot"><Image unoptimized src="/playpot/brand-icon.png" width={28} height={29} alt="" /><Image unoptimized src="/playpot/brand-wordmark.png" width={87} height={24} alt="Playpot" /></Link><p className="line">Real dApps. Real contributions. One public ledger.</p></div>
+      <div><Link className="brand" href="/" aria-label="Playpot"><BrandMark width={28} height={29} /><Image unoptimized src="/playpot/brand-wordmark.png" width={87} height={24} alt="Playpot" /></Link><p className="line">Real dApps. Real contributions. One public ledger.</p></div>
       <div><h4>Platform</h4><ul>{PLATFORM_NAV.filter(item => item.href !== '/rollpot').map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul></div>
       <div><h4>Rollpot</h4><ul>{ROLLPOT_LINKS.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul></div>
       <div><h4>Ledger</h4><ul><li><a href="/api/platform/ledger">Public ledger API</a></li>{site.links.map(link => <li key={link.label}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a></li>)}</ul></div>
