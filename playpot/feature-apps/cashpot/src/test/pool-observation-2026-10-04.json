@@ -1,0 +1,352 @@
+{
+  "schemaVersion": "alm.pool-observation-record.v1",
+  "purpose": "historical-observation-not-runtime-state",
+  "recordedAt": "2026-10-04T01:45:10.020Z",
+  "requestPath": "/v1/pool-candidates/fables-spy-usdg-mainnet/observation",
+  "httpStatus": 200,
+  "response": {
+    "schemaVersion": "alm.read.v1",
+    "provenance": "chain",
+    "snapshot": {
+      "chainId": 4663,
+      "blockNumber": "79556339",
+      "blockHash": "0x0c05d7e9858693e1d370a6dbeb0dacfc0f6b550fcfa7a6cb488856f7b1d790d7",
+      "parentHash": "0xae843417d525267a8a2dfca658ad91707f9894a7c5028d2a5d6d23eb94eae1cd",
+      "blockTimestamp": "2026-10-04T01:45:05.000Z",
+      "observedAt": "2026-10-04T01:45:10.018Z",
+      "sourceUpdatedAt": "2026-10-04T01:45:05.000Z",
+      "finality": "observed",
+      "canonical": "verified",
+      "freshness": "current",
+      "source": "https://rpc.mainnet.chain.robinhood.com/",
+      "verification": "single-provider-block-reread"
+    },
+    "configVersion": "spy-usdg-2026-10-03.v1",
+    "reasons": [
+      "ALM_NOT_DEPLOYED",
+      "CUSTODY_PATH_NOT_SELECTED",
+      "ADAPTER_PRINCIPAL_EXIT_NOT_PROVEN",
+      "LP_FEE_ATTRIBUTION_NOT_RECONCILED",
+      "AUTHORITY_AND_DEPENDENCY_REVIEW_PENDING",
+      "RANGE_DEPTH_AND_BOUNDED_EXECUTION_UNVERIFIED",
+      "INITIALIZATION_HISTORY_UNRESOLVED",
+      "CORE_AND_PERIPHERY_SOURCE_REVIEW_PENDING",
+      "ISSUER_TERMS_REVIEW_PENDING",
+      "TOKEN_TRANSFER_AND_PAUSE_REVIEW_PENDING",
+      "CORPORATE_ACTION_POLICY_UNVERIFIED",
+      "ORACLE_SESSION_AND_SEQUENCER_UNVERIFIED",
+      "ISSUER_AND_REDEMPTION_REVIEW_PENDING",
+      "INDEPENDENT_QUOTE_ORACLE_UNVERIFIED",
+      "POOL_CANDIDATE_NOT_ADMITTED",
+      "EXECUTION_DISABLED"
+    ],
+    "actions": {
+      "deposit": {
+        "allowed": false,
+        "reasons": [
+          "ALM_NOT_DEPLOYED",
+          "CUSTODY_PATH_NOT_SELECTED",
+          "ADAPTER_PRINCIPAL_EXIT_NOT_PROVEN",
+          "LP_FEE_ATTRIBUTION_NOT_RECONCILED",
+          "AUTHORITY_AND_DEPENDENCY_REVIEW_PENDING",
+          "RANGE_DEPTH_AND_BOUNDED_EXECUTION_UNVERIFIED",
+          "INITIALIZATION_HISTORY_UNRESOLVED",
+          "CORE_AND_PERIPHERY_SOURCE_REVIEW_PENDING",
+          "ISSUER_TERMS_REVIEW_PENDING",
+          "TOKEN_TRANSFER_AND_PAUSE_REVIEW_PENDING",
+          "CORPORATE_ACTION_POLICY_UNVERIFIED",
+          "ORACLE_SESSION_AND_SEQUENCER_UNVERIFIED",
+          "ISSUER_AND_REDEMPTION_REVIEW_PENDING",
+          "INDEPENDENT_QUOTE_ORACLE_UNVERIFIED",
+          "POOL_CANDIDATE_NOT_ADMITTED",
+          "EXECUTION_DISABLED"
+        ],
+        "validUntil": null
+      },
+      "redeemInKind": {
+        "allowed": false,
+        "reasons": [
+          "ALM_NOT_DEPLOYED",
+          "CUSTODY_PATH_NOT_SELECTED",
+          "ADAPTER_PRINCIPAL_EXIT_NOT_PROVEN",
+          "LP_FEE_ATTRIBUTION_NOT_RECONCILED",
+          "AUTHORITY_AND_DEPENDENCY_REVIEW_PENDING",
+          "RANGE_DEPTH_AND_BOUNDED_EXECUTION_UNVERIFIED",
+          "INITIALIZATION_HISTORY_UNRESOLVED",
+          "CORE_AND_PERIPHERY_SOURCE_REVIEW_PENDING",
+          "ISSUER_TERMS_REVIEW_PENDING",
+          "TOKEN_TRANSFER_AND_PAUSE_REVIEW_PENDING",
+          "CORPORATE_ACTION_POLICY_UNVERIFIED",
+          "ORACLE_SESSION_AND_SEQUENCER_UNVERIFIED",
+          "ISSUER_AND_REDEMPTION_REVIEW_PENDING",
+          "INDEPENDENT_QUOTE_ORACLE_UNVERIFIED",
+          "POOL_CANDIDATE_NOT_ADMITTED",
+          "EXECUTION_DISABLED"
+        ],
+        "validUntil": null
+      },
+      "zap": {
+        "allowed": false,
+        "reasons": [
+          "ALM_NOT_DEPLOYED",
+          "CUSTODY_PATH_NOT_SELECTED",
+          "ADAPTER_PRINCIPAL_EXIT_NOT_PROVEN",
+          "LP_FEE_ATTRIBUTION_NOT_RECONCILED",
+          "AUTHORITY_AND_DEPENDENCY_REVIEW_PENDING",
+          "RANGE_DEPTH_AND_BOUNDED_EXECUTION_UNVERIFIED",
+          "INITIALIZATION_HISTORY_UNRESOLVED",
+          "CORE_AND_PERIPHERY_SOURCE_REVIEW_PENDING",
+          "ISSUER_TERMS_REVIEW_PENDING",
+          "TOKEN_TRANSFER_AND_PAUSE_REVIEW_PENDING",
+          "CORPORATE_ACTION_POLICY_UNVERIFIED",
+          "ORACLE_SESSION_AND_SEQUENCER_UNVERIFIED",
+          "ISSUER_AND_REDEMPTION_REVIEW_PENDING",
+          "INDEPENDENT_QUOTE_ORACLE_UNVERIFIED",
+          "POOL_CANDIDATE_NOT_ADMITTED",
+          "EXECUTION_DISABLED"
+        ],
+        "validUntil": null
+      },
+      "rebalance": {
+        "allowed": false,
+        "reasons": [
+          "ALM_NOT_DEPLOYED",
+          "CUSTODY_PATH_NOT_SELECTED",
+          "ADAPTER_PRINCIPAL_EXIT_NOT_PROVEN",
+          "LP_FEE_ATTRIBUTION_NOT_RECONCILED",
+          "AUTHORITY_AND_DEPENDENCY_REVIEW_PENDING",
+          "RANGE_DEPTH_AND_BOUNDED_EXECUTION_UNVERIFIED",
+          "INITIALIZATION_HISTORY_UNRESOLVED",
+          "CORE_AND_PERIPHERY_SOURCE_REVIEW_PENDING",
+          "ISSUER_TERMS_REVIEW_PENDING",
+          "TOKEN_TRANSFER_AND_PAUSE_REVIEW_PENDING",
+          "CORPORATE_ACTION_POLICY_UNVERIFIED",
+          "ORACLE_SESSION_AND_SEQUENCER_UNVERIFIED",
+          "ISSUER_AND_REDEMPTION_REVIEW_PENDING",
+          "INDEPENDENT_QUOTE_ORACLE_UNVERIFIED",
+          "POOL_CANDIDATE_NOT_ADMITTED",
+          "EXECUTION_DISABLED"
+        ],
+        "validUntil": null
+      },
+      "claimRewards": {
+        "allowed": false,
+        "reasons": [
+          "ALM_NOT_DEPLOYED",
+          "CUSTODY_PATH_NOT_SELECTED",
+          "ADAPTER_PRINCIPAL_EXIT_NOT_PROVEN",
+          "LP_FEE_ATTRIBUTION_NOT_RECONCILED",
+          "AUTHORITY_AND_DEPENDENCY_REVIEW_PENDING",
+          "RANGE_DEPTH_AND_BOUNDED_EXECUTION_UNVERIFIED",
+          "INITIALIZATION_HISTORY_UNRESOLVED",
+          "CORE_AND_PERIPHERY_SOURCE_REVIEW_PENDING",
+          "ISSUER_TERMS_REVIEW_PENDING",
+          "TOKEN_TRANSFER_AND_PAUSE_REVIEW_PENDING",
+          "CORPORATE_ACTION_POLICY_UNVERIFIED",
+          "ORACLE_SESSION_AND_SEQUENCER_UNVERIFIED",
+          "ISSUER_AND_REDEMPTION_REVIEW_PENDING",
+          "INDEPENDENT_QUOTE_ORACLE_UNVERIFIED",
+          "POOL_CANDIDATE_NOT_ADMITTED",
+          "EXECUTION_DISABLED"
+        ],
+        "validUntil": null
+      }
+    },
+    "data": {
+      "schemaVersion": "alm.pool-candidate.v1",
+      "candidateId": "fables-spy-usdg-mainnet",
+      "configVersion": "spy-usdg-2026-10-03.v1",
+      "classification": "existing-pool-candidate",
+      "chainId": "4663",
+      "poolManager": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+      "stateView": "0xf3334192d15450cdd385c8b70e03f9a6bd9e673b",
+      "poolId": "0x8674c1c5544f3c9563565b5d4bd5916701d90b3559b072acf7cef5b4fc5b8dcd",
+      "poolKey": {
+        "currency0": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+        "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+        "fee": "8388608",
+        "tickSpacing": 10,
+        "hooks": "0xa0e8fbff13e24af2b5e61a72800e08a161bde080"
+      },
+      "currencies": [
+        {
+          "address": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+          "symbol": "SPY",
+          "decimals": "18",
+          "kind": "stock-token",
+          "admission": "unresolved",
+          "reasons": [
+            "ISSUER_TERMS_REVIEW_PENDING",
+            "TOKEN_TRANSFER_AND_PAUSE_REVIEW_PENDING",
+            "CORPORATE_ACTION_POLICY_UNVERIFIED",
+            "ORACLE_SESSION_AND_SEQUENCER_UNVERIFIED"
+          ]
+        },
+        {
+          "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+          "symbol": "USDG",
+          "decimals": "6",
+          "kind": "quote-token",
+          "admission": "unresolved",
+          "reasons": [
+            "ISSUER_AND_REDEMPTION_REVIEW_PENDING",
+            "TOKEN_TRANSFER_AND_PAUSE_REVIEW_PENDING",
+            "INDEPENDENT_QUOTE_ORACLE_UNVERIFIED"
+          ]
+        }
+      ],
+      "admission": {
+        "status": "unresolved",
+        "reasons": [
+          "ALM_NOT_DEPLOYED",
+          "CUSTODY_PATH_NOT_SELECTED",
+          "ADAPTER_PRINCIPAL_EXIT_NOT_PROVEN",
+          "LP_FEE_ATTRIBUTION_NOT_RECONCILED",
+          "AUTHORITY_AND_DEPENDENCY_REVIEW_PENDING",
+          "RANGE_DEPTH_AND_BOUNDED_EXECUTION_UNVERIFIED",
+          "INITIALIZATION_HISTORY_UNRESOLVED",
+          "CORE_AND_PERIPHERY_SOURCE_REVIEW_PENDING"
+        ]
+      },
+      "source": {
+        "url": "https://www.fables.fi/docs/contracts",
+        "observedAt": "2026-10-04T01:28:53.953Z",
+        "evidencePath": "ops/evidence/mainnet-spy-pool-2026-10-03.json"
+      },
+      "executionAllowed": false,
+      "actions": {
+        "deposit": {
+          "allowed": false,
+          "reasons": [
+            "POOL_CANDIDATE_NOT_ADMITTED",
+            "EXECUTION_DISABLED"
+          ],
+          "validUntil": null
+        },
+        "redeemInKind": {
+          "allowed": false,
+          "reasons": [
+            "POOL_CANDIDATE_NOT_ADMITTED",
+            "EXECUTION_DISABLED"
+          ],
+          "validUntil": null
+        },
+        "zap": {
+          "allowed": false,
+          "reasons": [
+            "POOL_CANDIDATE_NOT_ADMITTED",
+            "EXECUTION_DISABLED"
+          ],
+          "validUntil": null
+        },
+        "rebalance": {
+          "allowed": false,
+          "reasons": [
+            "POOL_CANDIDATE_NOT_ADMITTED",
+            "EXECUTION_DISABLED"
+          ],
+          "validUntil": null
+        },
+        "claimRewards": {
+          "allowed": false,
+          "reasons": [
+            "POOL_CANDIDATE_NOT_ADMITTED",
+            "EXECUTION_DISABLED"
+          ],
+          "validUntil": null
+        }
+      },
+      "provenance": "chain",
+      "status": "observed",
+      "snapshot": {
+        "chainId": 4663,
+        "blockNumber": "79556339",
+        "blockHash": "0x0c05d7e9858693e1d370a6dbeb0dacfc0f6b550fcfa7a6cb488856f7b1d790d7",
+        "parentHash": "0xae843417d525267a8a2dfca658ad91707f9894a7c5028d2a5d6d23eb94eae1cd",
+        "blockTimestamp": "2026-10-04T01:45:05.000Z",
+        "observedAt": "2026-10-04T01:45:10.018Z",
+        "sourceUpdatedAt": "2026-10-04T01:45:05.000Z",
+        "finality": "observed",
+        "canonical": "verified",
+        "freshness": "current",
+        "source": "https://rpc.mainnet.chain.robinhood.com/",
+        "verification": "single-provider-block-reread"
+      },
+      "observation": {
+        "initialized": true,
+        "sqrtPriceX96": "2201850981395871066483334",
+        "tick": -209827,
+        "activeLiquidityRaw": "3664583854706239161",
+        "readBinding": {
+          "blockHash": "0x0c05d7e9858693e1d370a6dbeb0dacfc0f6b550fcfa7a6cb488856f7b1d790d7",
+          "blockTagMethod": "eip1898-requireCanonical"
+        },
+        "fees": {
+          "unit": "millionths",
+          "storedLpFeeRaw": "0",
+          "protocolFeePackedRaw": "0",
+          "protocolFeeEncoding": "packed-directional-12-bit",
+          "dynamic": true,
+          "currentHookFee": {
+            "zeroForOne": {
+              "valueRaw": "250",
+              "percent": "0.025",
+              "status": "observed",
+              "reasonCodes": []
+            },
+            "oneForZero": {
+              "valueRaw": "250",
+              "percent": "0.025",
+              "status": "observed",
+              "reasonCodes": []
+            }
+          },
+          "quoteType": "mutable-block-observation",
+          "executionFeeRaw": null,
+          "feeSource": {
+            "kind": "hook-currentFee",
+            "address": "0xa0e8fbff13e24af2b5e61a72800e08a161bde080",
+            "signature": "currentFee(bytes32,bool)",
+            "unit": "millionths"
+          },
+          "reasonCodes": [
+            "DYNAMIC_HOOK_FEE_OVERRIDE",
+            "TOTAL_EXECUTION_FEE_NOT_QUOTED"
+          ]
+        },
+        "runtimeCodeSha256": {
+          "poolManager": "0x6eb21c69298b064e37fcf8089a941ae096fe08c0f179b2d399567aef1b10585b",
+          "stateView": "0x60cd24035661345b74c14895a641420f2598f910e376fb3f115bbd6bf504c8c0",
+          "hooks": "0xbe836dbf8b52c665a88944704fb122decfaa958bc5894e0b01d22f7498372549"
+        },
+        "managerBindings": {
+          "stateView": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+          "hooks": "0x8366a39cc670b4001a1121b8f6a443a643e40951"
+        }
+      },
+      "reasonCodes": [
+        "ALM_NOT_DEPLOYED",
+        "CUSTODY_PATH_NOT_SELECTED",
+        "ADAPTER_PRINCIPAL_EXIT_NOT_PROVEN",
+        "LP_FEE_ATTRIBUTION_NOT_RECONCILED",
+        "AUTHORITY_AND_DEPENDENCY_REVIEW_PENDING",
+        "RANGE_DEPTH_AND_BOUNDED_EXECUTION_UNVERIFIED",
+        "INITIALIZATION_HISTORY_UNRESOLVED",
+        "CORE_AND_PERIPHERY_SOURCE_REVIEW_PENDING",
+        "ISSUER_TERMS_REVIEW_PENDING",
+        "TOKEN_TRANSFER_AND_PAUSE_REVIEW_PENDING",
+        "CORPORATE_ACTION_POLICY_UNVERIFIED",
+        "ORACLE_SESSION_AND_SEQUENCER_UNVERIFIED",
+        "ISSUER_AND_REDEMPTION_REVIEW_PENDING",
+        "INDEPENDENT_QUOTE_ORACLE_UNVERIFIED",
+        "POOL_CANDIDATE_NOT_ADMITTED",
+        "EXECUTION_DISABLED"
+      ]
+    }
+  },
+  "limits": [
+    "Single-provider read-only evidence; no independent finality or custody proof",
+    "Freshness applies only at observation time; archive is never loaded as current state",
+    "No signer, balance ownership, transactions, funding or deployment"
+  ]
+}

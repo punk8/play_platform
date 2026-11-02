@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { AppFeature } from '@/components/public/app-feature';
+import { CashpotFeature } from '@/components/public/cashpot-feature';
 import { HeroScene } from '@/components/public/hero-scene';
 import { Mechanism } from '@/components/public/mechanism';
 import { Arrow, SiteShell } from '@/components/public/site-shell';
@@ -8,7 +9,7 @@ import { BrandMark } from '@/components/site/brand-mark';
 
 export const metadata: Metadata = {
   title: 'Playpot — A kingdom built through play',
-  description: 'Discover the Playpot ecosystem: real app activity, shared external reserves, and incentives grounded in verified contribution. Start with the mechanism, the whitepaper, and Rollpot.',
+  description: 'Discover the Playpot ecosystem: real app activity, shared external reserves, and incentives grounded in verified contribution. Start with the mechanism, the whitepaper, Rollpot, and CashPot.',
 };
 
 export default function HomePage() {
@@ -24,7 +25,7 @@ export default function HomePage() {
       <Mechanism />
       <p className="mechanism-disclosure">An illustration of the proposed mechanism. Asset eligibility, verification rules and incentive limits will be defined by published policies.</p>
     </section>
-    <section className="public-section public-apps-section"><div className="section-heading"><div><p className="public-eyebrow">02 / THE APPS</p><h2>A kingdom begins<br /><em>with its first story.</em></h2></div><Link className="public-text-link" href="/apps">Explore the app directory <Arrow /></Link></div><AppFeature compact /></section>
+    <section className="public-section public-apps-section"><div className="section-heading"><div><p className="public-eyebrow">02 / THE APPS</p><h2>A kingdom begins<br /><em>with useful apps.</em></h2></div><Link className="public-text-link" href="/apps">Explore the app directory <Arrow /></Link></div><AppFeature compact /><CashpotFeature compact /></section>
     <section className="public-paper-banner"><div className="paper-seal"><BrandMark width={42} height={47} /></div><p className="public-eyebrow">THE IDEAS BEHIND THE KINGDOM</p><h2>Built with intention.<br /><em>Written in the open.</em></h2><p>Go deeper into the shared reserve, the role of POT,<br className="desktop-break" /> and Real + Fair Proof of Liquidity.</p><Link className="public-button ink" href="/whitepaper">Open the whitepaper <Arrow /></Link><span className="paper-corner corner-left" aria-hidden="true" /><span className="paper-corner corner-right" aria-hidden="true" /></section>
   </SiteShell>;
 }

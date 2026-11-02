@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  // CashPot keeps its hash routes and styles in its own built document.
+  async rewrites() {
+    return [{ source: '/cashpot', destination: '/cashpot/index.html' }];
+  },
   // Keep the future financial platform reversible while the public introduction is live.
   async redirects() {
     return ['kingdom', 'founding', 'house', 'distributions', 'support', 'treasury', 'bond'].map(path => ({
