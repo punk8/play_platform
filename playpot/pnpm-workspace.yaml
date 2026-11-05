@@ -1,3 +1,6 @@
+packages:
+  - feature-apps/*
+
 overrides:
   # The Wagmi 2 connector pins an older provider with vulnerable URI decoding.
   '@wagmi/connectors>@walletconnect/ethereum-provider': 2.25.0

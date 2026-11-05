@@ -29,3 +29,7 @@
 .whitepaper-chapter>p:not(.public-eyebrow){white-space:pre-line}
 .whitepaper-chapter h3{color:#796238;margin-top:28px}
 .whitepaper-chapter p a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+
+/* CashPot uses the existing app card layout without a second animated canvas. */
+.public-app-feature + .public-app-feature{margin-top:32px}
+.cashpot-mark{width:180px;height:180px;color:#183328}

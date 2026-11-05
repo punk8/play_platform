@@ -28,7 +28,7 @@ cd x402 && forge build && forge test
 cd ../playpot && pnpm install --frozen-lockfile && pnpm test && pnpm build
 ```
 
-The public introduction (`/`, `/apps`, `/whitepaper` and `/rollpot`) needs no database, platform contracts or wallet connection. For Vercel, set the project root to `playpot/`, `NEXT_PUBLIC_SITE_URL` to the assigned site URL, `NEXT_PUBLIC_ROLLPOT_URL` to the separate Rollpot website and `NEXT_PUBLIC_PLATFORM_DEMO=off`. The web project alone does not deploy the platform Solidity contracts or operator.
+The public introduction (`/`, `/apps`, `/whitepaper`, `/rollpot` and `/cashpot`) needs no database, platform contracts or wallet connection. For Vercel, set the project root to `playpot/`, `NEXT_PUBLIC_SITE_URL` to the assigned site URL, `NEXT_PUBLIC_ROLLPOT_URL` to the separate Rollpot website and `NEXT_PUBLIC_PLATFORM_DEMO=off`. The web project alone does not deploy the platform Solidity contracts or operator.
 
 The retained ledger APIs need separate setup before use: start from `playpot/.env.example`, apply `playpot/sql/platform_ledger.sql` to a platform database, configure the platform contract addresses, and set `PLATFORM_INDEXER_SECRET` for `POST /api/platform/index`. The legacy `GET /api/integrations/rollpot/events` route remains in source; the independent Rollpot app now indexes its own chain events through Goldsky and does not depend on that route.
 
@@ -39,3 +39,8 @@ Set `NEXT_PUBLIC_ROLLPOT_URL=https://rollpot.playpot.fun/` so the platform app t
 The original mixed repository had committed environment files. This repository starts with fresh Git history and includes templates only. Create new deployment secrets; do not reuse any credential from the old repository.
 
 `play402_FE` contains historical cross-app rehearsal and operator code. Its full legacy test suite expects root audit documents, combined contract artifacts and Node 20; it has not been migrated as a standalone release gate. The active platform web and Solidity tests are the verified split. When running a historical rehearsal, provide artifacts for both repositories and review its config before deployment.
+
+CashPot is included as an isolated frontend workspace in
+`playpot/feature-apps/cashpot/` and linked from the featured apps and app directory.
+The normal Playpot build includes its assets. Run `pnpm test:cashpot` inside
+`playpot/` for its imported checks. See the [integration notes](playpot/feature-apps/cashpot/README.md).

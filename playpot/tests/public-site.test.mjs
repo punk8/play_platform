@@ -25,6 +25,12 @@ test('PUBLIC02 future platform entry points and their subpaths redirect temporar
   }
 });
 
+test('PUBLIC06 CashPot resolves to its own document while public pages stay on Next.js', async () => {
+  assert.deepEqual(await nextConfig.rewrites(), [
+    { source: '/cashpot', destination: '/cashpot/index.html' },
+  ]);
+});
+
 test('PUBLIC03 the root and home loading boundary do not initialize wallet or ledger panels', () => {
   for (const file of ['../src/app/layout.tsx', '../src/app/(platform)/loading.tsx']) {
     const source = readFileSync(new URL(file, import.meta.url), 'utf8');

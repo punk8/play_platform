@@ -1,0 +1,29 @@
+name: Frontend
+
+on:
+  pull_request:
+    paths: ['playpot/**', '.github/workflows/frontend.yml']
+  push:
+    branches: [main]
+    paths: ['playpot/**', '.github/workflows/frontend.yml']
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: playpot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.10.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: playpot/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:cashpot
+      - run: pnpm test
+      - run: pnpm build

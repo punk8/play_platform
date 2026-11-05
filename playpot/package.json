@@ -5,14 +5,16 @@
   "type": "module",
   "description": "Playpot public introduction: the ecosystem mechanism, shared external reserves, whitepaper, and app directory beginning with Rollpot.",
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "dev": "pnpm build:cashpot && next dev --webpack",
+    "build": "pnpm build:cashpot && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.mjs",
     "test:postgres": "tsx --test tests/postgres/*.test.mjs",
-    "test:all-local": "tsx --test tests/*.test.mjs tests/postgres/*.test.mjs"
+    "test:all-local": "tsx --test tests/*.test.mjs tests/postgres/*.test.mjs",
+    "build:cashpot": "pnpm --filter @playpot/cashpot build",
+    "test:cashpot": "pnpm --filter @playpot/cashpot test"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.20.0",

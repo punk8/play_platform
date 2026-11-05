@@ -5,5 +5,6 @@ import nextTs from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  // CashPot is a separately checked Vite workspace, not a Next.js component tree.
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "feature-apps/**", "public/cashpot/**"]),
 ]);
